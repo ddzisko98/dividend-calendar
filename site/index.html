@@ -141,6 +141,7 @@ footer{margin-top:36px;color:var(--mute);font-size:13px;max-width:70ch}
   </div>
   <div class="legend">
     <span><b style="color:var(--est)">~</b> дату не оголошено, це оцінка за історією виплат</span>
+    <span><b>≈</b> дата підтверджена, але суму ще не оголошено: взято останню виплату</span>
   </div>
 
   <div class="monthbar"><button id="prev" aria-label="Попередній місяць">‹</button><b id="title"></b><button id="next2" aria-label="Наступний місяць">›</button></div>
@@ -215,7 +216,7 @@ function render(){
   for(let d=1;d<=dim;d++){
     const key=`${pre}-${String(d).padStart(2,"0")}`;
     h+=`<div class="day${key===TODAY?" today":""}"><div class="n">${d}</div>`+
-      ev.filter(e=>e.date===key).map(e=>`<button class="ev${e.estimated?" est":""}" data-id="${esc(e.symbol+"|"+e.date)}" aria-expanded="false"><span class="row"><b>${e.estimated?"~":""}${esc(e.symbol)}</b><span class="pc">${e.yield!=null?e.yield+"%":""}</span></span><i style="width:${Math.min(100,(e.yield||0)*40)}%"></i></button>`).join("")+`</div>`;
+      ev.filter(e=>e.date===key).map(e=>`<button class="ev${e.estimated?" est":""}" data-id="${esc(e.symbol+"|"+e.date)}" aria-expanded="false"><span class="row"><b>${e.estimated?"~":""}${esc(e.symbol)}</b><span class="pc">${e.yield!=null?((!e.estimated&&e.amountSource!=="declared")?"≈":"")+e.yield+"%":""}</span></span><i style="width:${Math.min(100,(e.yield||0)*40)}%"></i></button>`).join("")+`</div>`;
   }
   $("cal").innerHTML=h;
 
@@ -238,7 +239,7 @@ function show(btn){
   const ys=e.yahoo||e.symbol,us=/^[A-Za-z]{1,5}$/.test(ys);
   const ver=`<div class="ver">Перевірити вручну: ${us?`<a href="https://www.nasdaq.com/market-activity/stocks/${esc(ys.toLowerCase())}/dividend-history" target="_blank" rel="noopener">Nasdaq</a> `:""}<a href="https://finance.yahoo.com/quote/${encodeURIComponent(ys)}/history/?filter=div" target="_blank" rel="noopener">Yahoo</a> <a href="https://www.google.com/search?hl=uk&lr=lang_uk&q=${encodeURIComponent("Дата ex-dividend і сума наступного дивіденду "+e.name+" ("+e.symbol+")")}" target="_blank" rel="noopener">Google</a></div>`;
   pop.innerHTML=`<div class="h"><b>${esc(e.symbol)}</b><span class="nm">${esc(e.date)}<button class="x" aria-label="Закрити">×</button></span></div><div class="nm">${esc(e.name)}</div>`+
-    `<dl><dt>${SRC(e)}</dt><dd>${e.amount!=null?e.amount+" "+esc(e.currency):"–"}</dd><dt>Джерело дати</dt><dd>${DSRC[e.dateSource]||"–"}</dd><dt>За виплату</dt><dd>${e.yield!=null?e.yield+"%":"–"}</dd><dt>Річних</dt><dd>${e.annualYield!=null?e.annualYield+"%":"–"}</dd></dl>`+
+    `<dl><dt>${SRC(e)}</dt><dd>${e.amount!=null?e.amount+" "+esc(e.currency):"–"}</dd><dt>Джерело дати</dt><dd>${DSRC[e.dateSource]||"–"}</dd><dt>За виплату (за поточною ціною)</dt><dd>${e.yield!=null?e.yield+"%":"–"}</dd><dt>Річних (прогноз)</dt><dd>${e.annualYield!=null?e.annualYield+"%":"–"}</dd></dl>`+
     (e.estimated?`<p class="est-note">Дату ще не оголошено. Це оцінка за історією виплат, точність кілька днів.${e.basis&&e.basis.length?`<br>Останні ex-дати: ${e.basis.slice().reverse().map(esc).join(", ")}`:""}</p>`:"")+
     (e.exchanges.some(x=>x.name==="Binance")?`<a class="go" href="${esc(link("Binance",e.symbol))}" target="_blank" rel="noopener">Відкрити ${esc(e.symbol)}USDT на Binance</a>`:"")+
     ver;

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13 14:24 UTC",
+ "generated": "2026-12-13 14:33 UTC",
  "stale_exchanges": [],
  "policies": {
   "checked": "2026-12-13",
@@ -38,25 +38,21 @@
  },
  "events": [
   {
-   "symbol": "EWZ",
-   "yahoo": "EWZ",
+   "symbol": "LRCX",
+   "yahoo": "LRCX",
    "estimated": true,
    "date": "2026-12-14",
-   "name": "iShares MSCI Brazil ETF",
+   "name": "Lam Research Corporation",
    "currency": "USD",
-   "amount": 0.331,
-   "annual": 0.902,
-   "price": 30.239999771118164,
-   "yield": 1.095,
-   "annualYield": 2.98,
+   "amount": 0.33,
+   "annual": 1.32,
+   "price": 182.14999389648438,
+   "yield": 0.181,
+   "annualYield": 0.72,
    "exchanges": [
     {
      "name": "Binance",
      "pays": "yes"
-    },
-    {
-     "name": "GRVT",
-     "pays": "unknown"
     }
    ]
   },
@@ -107,6 +103,29 @@
    ]
   },
   {
+   "symbol": "WMT",
+   "yahoo": "WMT",
+   "estimated": true,
+   "date": "2026-12-14",
+   "name": "Walmart Inc.",
+   "currency": "USD",
+   "amount": 0.248,
+   "annual": 0.99,
+   "price": 124.16999816894531,
+   "yield": 0.2,
+   "annualYield": 0.8,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    },
+    {
+     "name": "GRVT",
+     "pays": "unknown"
+    }
+   ]
+  },
+  {
    "symbol": "BYD",
    "yahoo": "BYD",
    "estimated": false,
@@ -126,29 +145,6 @@
    ]
   },
   {
-   "symbol": "IWM",
-   "yahoo": "IWM",
-   "estimated": true,
-   "date": "2026-12-15",
-   "name": "iShares Russell 2000 Index Fund",
-   "currency": "USD",
-   "amount": 0.75,
-   "annual": 2.017,
-   "price": 263.25,
-   "yield": 0.285,
-   "annualYield": 0.77,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "GRVT",
-     "pays": "unknown"
-    }
-   ]
-  },
-  {
    "symbol": "MRK",
    "yahoo": "MRK",
    "estimated": false,
@@ -160,25 +156,6 @@
    "price": 139.1699981689453,
    "yield": 0.611,
    "annualYield": 2.53,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    }
-   ]
-  },
-  {
-   "symbol": "SOXX",
-   "yahoo": "SOXX",
-   "estimated": true,
-   "date": "2026-12-15",
-   "name": "iShares PHLX SOX Semiconductor ",
-   "currency": "USD",
-   "amount": 0.108333,
-   "annual": 3.135,
-   "price": 133.75,
-   "yield": 0.081,
-   "annualYield": 2.34,
    "exchanges": [
     {
      "name": "Binance",
@@ -229,6 +206,117 @@
    ]
   },
   {
+   "symbol": "EWJ",
+   "yahoo": "EWJ",
+   "estimated": true,
+   "date": "2026-12-16",
+   "name": "iShares MSCI Japan Index Fund",
+   "currency": "USD",
+   "amount": 0.501,
+   "annual": 0.702,
+   "price": 87.2300033569336,
+   "yield": 0.574,
+   "annualYield": 0.8,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    },
+    {
+     "name": "GRVT",
+     "pays": "unknown"
+    }
+   ]
+  },
+  {
+   "symbol": "EWT",
+   "yahoo": "EWT",
+   "estimated": true,
+   "date": "2026-12-16",
+   "name": "iShares MSCI Taiwan ETF",
+   "currency": "USD",
+   "amount": 2.816,
+   "annual": 0.973,
+   "price": 82.38999938964844,
+   "yield": 3.418,
+   "annualYield": 1.18,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    },
+    {
+     "name": "GRVT",
+     "pays": "unknown"
+    }
+   ]
+  },
+  {
+   "symbol": "EWY",
+   "yahoo": "EWY",
+   "estimated": true,
+   "date": "2026-12-16",
+   "name": "iShares MSCI South Korea ETF",
+   "currency": "USD",
+   "amount": 2.037,
+   "annual": 0.63,
+   "price": 142.38999938964844,
+   "yield": 1.431,
+   "annualYield": 0.44,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    },
+    {
+     "name": "GRVT",
+     "pays": "unknown"
+    }
+   ]
+  },
+  {
+   "symbol": "IWM",
+   "yahoo": "IWM",
+   "estimated": true,
+   "date": "2026-12-16",
+   "name": "iShares Russell 2000 Index Fund",
+   "currency": "USD",
+   "amount": 0.75,
+   "annual": 2.017,
+   "price": 263.25,
+   "yield": 0.285,
+   "annualYield": 0.77,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    },
+    {
+     "name": "GRVT",
+     "pays": "unknown"
+    }
+   ]
+  },
+  {
+   "symbol": "SOXX",
+   "yahoo": "SOXX",
+   "estimated": true,
+   "date": "2026-12-16",
+   "name": "iShares PHLX SOX Semiconductor ",
+   "currency": "USD",
+   "amount": 0.108333,
+   "annual": 3.135,
+   "price": 133.75,
+   "yield": 0.081,
+   "annualYield": 2.34,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    }
+   ]
+  },
+  {
    "symbol": "CRM",
    "yahoo": "CRM",
    "estimated": false,
@@ -248,6 +336,25 @@
     {
      "name": "GRVT",
      "pays": "unknown"
+    }
+   ]
+  },
+  {
+   "symbol": "HPE",
+   "yahoo": "HPE",
+   "estimated": true,
+   "date": "2026-12-18",
+   "name": "Hewlett Packard Enterprise Comp",
+   "currency": "USD",
+   "amount": 0.17,
+   "annual": 0.68,
+   "price": 42.13999938964844,
+   "yield": 0.403,
+   "annualYield": 1.61,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
     }
    ]
   },
@@ -298,17 +405,17 @@
    ]
   },
   {
-   "symbol": "QQQ",
-   "yahoo": "QQQ",
+   "symbol": "BABA",
+   "yahoo": "BABA",
    "estimated": true,
    "date": "2026-12-21",
-   "name": "Invesco QQQ Trust, Series 1",
+   "name": "Alibaba Group Holding Limited",
    "currency": "USD",
-   "amount": 0.751,
-   "annual": 1.77,
-   "price": 640.5700073242188,
-   "yield": 0.117,
-   "annualYield": 0.28,
+   "amount": 1.05,
+   "annual": 1.05,
+   "price": 87.22000122070312,
+   "yield": 1.204,
+   "annualYield": 1.2,
    "exchanges": [
     {
      "name": "Binance",
@@ -321,17 +428,17 @@
    ]
   },
   {
-   "symbol": "XLE",
-   "yahoo": "XLE",
+   "symbol": "QQQ",
+   "yahoo": "QQQ",
    "estimated": true,
-   "date": "2026-12-21",
-   "name": "State Street Energy Select Sect",
+   "date": "2026-12-22",
+   "name": "Invesco QQQ Trust, Series 1",
    "currency": "USD",
-   "amount": 0.38,
-   "annual": 2.16,
-   "price": 58.81999969482422,
-   "yield": 0.646,
-   "annualYield": 3.67,
+   "amount": 0.751,
+   "annual": 1.77,
+   "price": 640.5700073242188,
+   "yield": 0.117,
+   "annualYield": 0.28,
    "exchanges": [
     {
      "name": "Binance",
@@ -363,6 +470,29 @@
    ]
   },
   {
+   "symbol": "XLE",
+   "yahoo": "XLE",
+   "estimated": true,
+   "date": "2026-12-22",
+   "name": "State Street Energy Select Sect",
+   "currency": "USD",
+   "amount": 0.38,
+   "annual": 2.16,
+   "price": 58.81999969482422,
+   "yield": 0.646,
+   "annualYield": 3.67,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    },
+    {
+     "name": "GRVT",
+     "pays": "unknown"
+    }
+   ]
+  },
+  {
    "symbol": "MDT",
    "yahoo": "MDT",
    "estimated": false,
@@ -382,6 +512,140 @@
    ]
   },
   {
+   "symbol": "COST",
+   "yahoo": "COST",
+   "estimated": true,
+   "date": "2026-12-28",
+   "name": "Costco Wholesale Corporation",
+   "currency": "USD",
+   "amount": 30.0,
+   "annual": 5.88,
+   "price": 1048.8800048828125,
+   "yield": 2.86,
+   "annualYield": 0.56,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    }
+   ]
+  },
+  {
+   "symbol": "HYUNDAI",
+   "yahoo": "005380.KS",
+   "estimated": true,
+   "date": "2026-12-28",
+   "name": "HyundaiMtr",
+   "currency": "KRW",
+   "amount": 2500.0,
+   "annual": 10000.0,
+   "price": 271500.0,
+   "yield": 0.921,
+   "annualYield": 3.68,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    },
+    {
+     "name": "GRVT",
+     "pays": "unknown"
+    }
+   ]
+  },
+  {
+   "symbol": "LGELECTRONICS",
+   "yahoo": "066570.KS",
+   "estimated": true,
+   "date": "2026-12-28",
+   "name": "LGELECTRONICS",
+   "currency": "KRW",
+   "amount": 500.0,
+   "annual": 1350.0,
+   "price": 145700.0,
+   "yield": 0.343,
+   "annualYield": 0.93,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    },
+    {
+     "name": "GRVT",
+     "pays": "unknown"
+    }
+   ]
+  },
+  {
+   "symbol": "NAVER",
+   "yahoo": "035420.KS",
+   "estimated": true,
+   "date": "2026-12-28",
+   "name": "NAVER",
+   "currency": "KRW",
+   "amount": 2630.0,
+   "annual": 2630.0,
+   "price": 159000.0,
+   "yield": 1.654,
+   "annualYield": 1.65,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    },
+    {
+     "name": "GRVT",
+     "pays": "unknown"
+    }
+   ]
+  },
+  {
+   "symbol": "SKHYNIX",
+   "yahoo": "000660.KS",
+   "estimated": true,
+   "date": "2026-12-28",
+   "name": "SK hynix",
+   "currency": "KRW",
+   "amount": 20000.0,
+   "annual": 22625.0,
+   "price": 1165000.0,
+   "yield": 1.717,
+   "annualYield": 1.94,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    },
+    {
+     "name": "GRVT",
+     "pays": "unknown"
+    }
+   ]
+  },
+  {
+   "symbol": "MU",
+   "yahoo": "MU",
+   "estimated": true,
+   "date": "2026-12-29",
+   "name": "Micron Technology, Inc.",
+   "currency": "USD",
+   "amount": 0.15,
+   "annual": 0.6,
+   "price": 756.75,
+   "yield": 0.02,
+   "annualYield": 0.08,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    },
+    {
+     "name": "GRVT",
+     "pays": "unknown"
+    }
+   ]
+  },
+  {
    "symbol": "SAMSUNG",
    "yahoo": "005930.KS",
    "estimated": true,
@@ -393,6 +657,29 @@
    "price": 175900.0,
    "yield": 2.616,
    "annualYield": 10.46,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    },
+    {
+     "name": "GRVT",
+     "pays": "unknown"
+    }
+   ]
+  },
+  {
+   "symbol": "EWZ",
+   "yahoo": "EWZ",
+   "estimated": true,
+   "date": "2026-12-30",
+   "name": "iShares MSCI Brazil ETF",
+   "currency": "USD",
+   "amount": 0.331,
+   "annual": 0.902,
+   "price": 30.239999771118164,
+   "yield": 1.095,
+   "annualYield": 2.98,
    "exchanges": [
     {
      "name": "Binance",
@@ -424,6 +711,25 @@
     {
      "name": "GRVT",
      "pays": "unknown"
+    }
+   ]
+  },
+  {
+   "symbol": "GEV",
+   "yahoo": "GEV",
+   "estimated": true,
+   "date": "2027-01-05",
+   "name": "GE Vernova Inc.",
+   "currency": "USD",
+   "amount": 0.5,
+   "annual": 2.0,
+   "price": 684.9299926757812,
+   "yield": 0.073,
+   "annualYield": 0.29,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
     }
    ]
   },
@@ -497,10 +803,29 @@
    ]
   },
   {
+   "symbol": "ABBV",
+   "yahoo": "ABBV",
+   "estimated": false,
+   "date": "2027-01-15",
+   "name": "AbbVie Inc.",
+   "currency": "USD",
+   "amount": 1.73,
+   "annual": 6.92,
+   "price": 290.7799987792969,
+   "yield": 0.595,
+   "annualYield": 2.38,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    }
+   ]
+  },
+  {
    "symbol": "ACN",
    "yahoo": "ACN",
    "estimated": true,
-   "date": "2027-01-12",
+   "date": "2027-01-15",
    "name": "Accenture plc",
    "currency": "USD",
    "amount": 1.71,
@@ -512,29 +837,6 @@
     {
      "name": "Binance",
      "pays": "yes"
-    }
-   ]
-  },
-  {
-   "symbol": "MU",
-   "yahoo": "MU",
-   "estimated": true,
-   "date": "2027-01-13",
-   "name": "Micron Technology, Inc.",
-   "currency": "USD",
-   "amount": 0.15,
-   "annual": 0.6,
-   "price": 756.75,
-   "yield": 0.02,
-   "annualYield": 0.08,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "GRVT",
-     "pays": "unknown"
     }
    ]
   },
@@ -558,6 +860,25 @@
     {
      "name": "GRVT",
      "pays": "unknown"
+    }
+   ]
+  },
+  {
+   "symbol": "CAT",
+   "yahoo": "CAT",
+   "estimated": true,
+   "date": "2027-01-20",
+   "name": "Caterpillar, Inc.",
+   "currency": "USD",
+   "amount": 1.63,
+   "annual": 6.52,
+   "price": 530.0,
+   "yield": 0.308,
+   "annualYield": 1.23,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
     }
    ]
   },
@@ -596,67 +917,6 @@
    "price": 27.81999969482422,
    "yield": 1.546,
    "annualYield": 6.18,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    }
-   ]
-  },
-  {
-   "symbol": "CAT",
-   "yahoo": "CAT",
-   "estimated": true,
-   "date": "2027-01-25",
-   "name": "Caterpillar, Inc.",
-   "currency": "USD",
-   "amount": 1.63,
-   "annual": 6.52,
-   "price": 530.0,
-   "yield": 0.308,
-   "annualYield": 1.23,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    }
-   ]
-  },
-  {
-   "symbol": "ASML",
-   "yahoo": "ASML",
-   "estimated": true,
-   "date": "2027-01-26",
-   "name": "ASML Holding N.V. - New York Re",
-   "currency": "USD",
-   "amount": 2.096,
-   "annual": 9.31,
-   "price": 1313.1099853515625,
-   "yield": 0.16,
-   "annualYield": 0.71,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "GRVT",
-     "pays": "unknown"
-    }
-   ]
-  },
-  {
-   "symbol": "GEV",
-   "yahoo": "GEV",
-   "estimated": true,
-   "date": "2027-01-26",
-   "name": "GE Vernova Inc.",
-   "currency": "USD",
-   "amount": 0.5,
-   "annual": 2.0,
-   "price": 684.9299926757812,
-   "yield": 0.073,
-   "annualYield": 0.29,
    "exchanges": [
     {
      "name": "Binance",
@@ -756,7 +1016,6 @@
  "no_dividend_or_unmapped": [
   "AAOI",
   "AAPL",
-  "ABBV",
   "ADBE",
   "AGPU",
   "AKAM",
@@ -774,9 +1033,9 @@
   "ARM",
   "ARTY",
   "ASE",
+  "ASML",
   "ASTS",
   "AXTI",
-  "BABA",
   "BAC",
   "BBX",
   "BE",
@@ -796,7 +1055,6 @@
   "COHR",
   "COIN",
   "COPPER",
-  "COST",
   "CRCL",
   "CRDO",
   "CRML",
@@ -816,9 +1074,6 @@
   "EIDO",
   "EQT",
   "ETN",
-  "EWJ",
-  "EWT",
-  "EWY",
   "EWZS",
   "FLEX",
   "FLNC",
@@ -839,7 +1094,6 @@
   "HK0625",
   "HK1888",
   "HOOD",
-  "HPE",
   "HUT",
   "IBIT",
   "IBKR",
@@ -857,7 +1111,6 @@
   "KSTR",
   "LITE",
   "LLY",
-  "LRCX",
   "LYTE",
   "MARA",
   "MCD",
@@ -953,7 +1206,6 @@
   "VRT",
   "WDC",
   "WEN",
-  "WMT",
   "XAG",
   "XAU",
   "XBI",

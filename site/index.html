@@ -125,7 +125,7 @@ footer{margin-top:36px;color:var(--mute);font-size:13px;max-width:70ch}
 <div class="page">
   <header>
     <h1>Календар дивідендів</h1>
-    <p>Акції та ETF, які торгуються як безстрокові ф'ючерси на Binance, GRVT, ApeX, Variational і LBank. Дата — ex-dividend: щоб отримати корекцію, позицію треба тримати до неї.</p>
+    <p>Акції та ETF, які торгуються як безстрокові ф'ючерси на Binance. Дата — ex-dividend: щоб отримати дивідендну корекцію, позицію треба тримати до неї.</p>
     <p id="gen"></p>
     <div id="warn"></div>
   </header>
@@ -136,15 +136,10 @@ footer{margin-top:36px;color:var(--mute);font-size:13px;max-width:70ch}
   </section>
 
   <div class="tools">
-    <label>Біржа <select id="ex"><option value="">Усі</option></select></label>
-    <label>Нараховує дивіденд <select id="pay"><option value="">Не важливо</option><option value="yes">Так</option></select></label>
     <label>Від, % за виплату <input id="miny" type="number" step="0.1" min="0" value="0" style="width:84px"></label>
     <label><input id="noest" type="checkbox"> Лише підтверджені дати</label>
   </div>
   <div class="legend">
-    <span><b style="color:var(--accent)">✓</b> біржа нараховує або списує дивіденд</span>
-    <span><b style="color:var(--no)">✗</b> не нараховує</span>
-    <span><b>–</b> біржа не опублікувала правил</span>
     <span><b style="color:var(--est)">~</b> дату не оголошено, це оцінка за історією виплат</span>
   </div>
 
@@ -175,14 +170,14 @@ let D,cur=new Date();cur.setDate(1);
 
 fetch("data.json?"+Date.now()).then(r=>r.json()).then(d=>{D=d;init()}).catch(()=>{$("gen").textContent="Не вдалося завантажити дані. Оновіть сторінку за хвилину."});
 
-const URLS={Binance:"https://www.binance.com/en/futures/{T}USDT",GRVT:"https://grvt.io",ApeX:"https://omni.apex.exchange",Variational:"https://variational.io",LBank:"https://www.lbank.com"};
+const URLS={Binance:"https://www.binance.com/en/futures/{T}USDT"};
 function link(name,sym){const p=D.policies&&D.policies.exchanges&&D.policies.exchanges[name];const u=(p&&p.url)||URLS[name];return u?u.replace("{T}",encodeURIComponent(sym)):""}
 function note(name){return (D.policies&&D.policies.exchanges&&D.policies.exchanges[name]&&D.policies.exchanges[name].note)||""}
 
 function init(){
   $("gen").textContent="Дані оновлено "+D.generated;
   if((D.stale_exchanges||[]).length)$("warn").innerHTML=`<div class="warn">Не вдалося оновити списки: ${esc(D.stale_exchanges.join(", "))}. Показано попередні дані.</div>`;
-  [...new Set(D.events.flatMap(e=>e.exchanges.map(x=>x.name)))].sort().forEach(x=>{const o=document.createElement("option");o.value=o.textContent=x;$("ex").appendChild(o)});
+  D.events=D.events.filter(e=>e.exchanges.some(x=>x.name==="Binance"));
   const up=D.events.filter(e=>e.date>=TODAY);
   const first=up[0]||D.events[0];
   if(first){const f=new Date(first.date);cur=new Date(f.getFullYear(),f.getMonth(),1)}
@@ -190,8 +185,8 @@ function init(){
 }
 
 function filt(){
-  const x=$("ex").value,m=parseFloat($("miny").value)||0,p=$("pay").value;
-  return D.events.filter(e=>(!x||e.exchanges.some(a=>a.name===x))&&(!p||e.exchanges.some(a=>pays(a.pays)==="yes"&&(!x||a.name===x)))&&((e.yield||0)>=m)&&!($("noest").checked&&e.estimated));
+  const m=parseFloat($("miny").value)||0;
+  return D.events.filter(e=>((e.yield||0)>=m)&&!($("noest").checked&&e.estimated));
 }
 
 function days(from,to){return Math.round((new Date(to)-new Date(from))/864e5)}
@@ -225,8 +220,8 @@ function render(){
   const month=ev.filter(e=>e.date.startsWith(pre)).sort((a,b)=>a.date.localeCompare(b.date)||(b.yield||0)-(a.yield||0));
   $("ltitle").textContent="Виплати: "+MN[m].toLowerCase();
   $("rows").innerHTML=month.length?
-    `<div class="lrow head"><span>Ex-дата</span><span>Тікер</span><span>Компанія</span><span>Сума</span><span>За виплату</span><span>Річних</span><span>Де торгувати</span></div>`+
-    month.map(e=>`<div class="lrow"><span>${e.estimated?"~":""}${e.date}${e.estimated?`<span class="est-tag">оцінка</span>`:""}</span><span class="tk">${e.exchanges.some(x=>x.name==="Binance")?`<a href="${esc(link("Binance",e.symbol))}" target="_blank" rel="noopener" title="Відкрити на Binance">${esc(e.symbol)}</a>`:esc(e.symbol)}</span><span>${esc(e.name)}</span><span data-l="Сума">${e.amount!=null?e.amount+" "+esc(e.currency)+`<small class="srcn">${e.amountSource==="declared"?"оголошена":e.estimated?"торішня":"остання виплата"}</small>`:"–"}</span><span data-l="За виплату">${e.yield!=null?e.yield+"%":"–"}</span><span data-l="Річних">${e.annualYield!=null?e.annualYield+"%":"–"}</span><span class="c-ex">${chips(e,true)}</span></div>`).join(""):
+    `<div class="lrow head"><span>Ex-дата</span><span>Тікер</span><span>Компанія</span><span>Сума</span><span>За виплату</span><span>Річних</span><span>Binance</span></div>`+
+    month.map(e=>`<div class="lrow"><span>${e.estimated?"~":""}${e.date}${e.estimated?`<span class="est-tag">оцінка</span>`:""}</span><span class="tk">${e.exchanges.some(x=>x.name==="Binance")?`<a href="${esc(link("Binance",e.symbol))}" target="_blank" rel="noopener" title="Відкрити на Binance">${esc(e.symbol)}</a>`:esc(e.symbol)}</span><span>${esc(e.name)}</span><span data-l="Сума">${e.amount!=null?e.amount+" "+esc(e.currency)+`<small class="srcn">${e.amountSource==="declared"?"оголошена":e.estimated?"торішня":"остання виплата"}</small>`:"–"}</span><span data-l="За виплату">${e.yield!=null?e.yield+"%":"–"}</span><span data-l="Річних">${e.annualYield!=null?e.annualYield+"%":"–"}</span><span class="c-ex"><a class="ex" href="${esc(link("Binance",e.symbol))}" target="_blank" rel="noopener">${esc(e.symbol)}USDT</a></span></div>`).join(""):
     `<div class="empty">У цьому місяці немає виплат за обраними фільтрами. Спробуйте інший місяць або зніміть фільтр.</div>`;
 }
 
@@ -239,12 +234,12 @@ function show(btn){
     const body=`<span><b>${esc(x.name)}</b></span><span>${SYM[p]} ${WORD[p]}</span>`;
     return u?`<a class="lk ${p}" href="${esc(u)}" target="_blank" rel="noopener" title="${esc(note(x.name))}">${body}</a>`:`<div class="lk ${p}">${body}</div>`}).join("");
   const ys=e.yahoo||e.symbol,us=/^[A-Za-z]{1,5}$/.test(ys);
-  const ver=`<div class="ver">Перевірити вручну: ${us?`<a href="https://www.nasdaq.com/market-activity/stocks/${esc(ys.toLowerCase())}/dividend-history" target="_blank" rel="noopener">Nasdaq</a> `:""}<a href="https://finance.yahoo.com/quote/${encodeURIComponent(ys)}/history/?filter=div" target="_blank" rel="noopener">Yahoo</a> <a href="https://www.google.com/search?q=${encodeURIComponent(e.symbol+" ex-dividend date")}" target="_blank" rel="noopener">Google</a></div>`;
+  const ver=`<div class="ver">Перевірити вручну: ${us?`<a href="https://www.nasdaq.com/market-activity/stocks/${esc(ys.toLowerCase())}/dividend-history" target="_blank" rel="noopener">Nasdaq</a> `:""}<a href="https://finance.yahoo.com/quote/${encodeURIComponent(ys)}/history/?filter=div" target="_blank" rel="noopener">Yahoo</a> <a href="https://www.google.com/search?hl=uk&lr=lang_uk&q=${encodeURIComponent("Дата ex-dividend і сума наступного дивіденду "+e.name+" ("+e.symbol+")")}" target="_blank" rel="noopener">Google</a></div>`;
   pop.innerHTML=`<div class="h"><b>${esc(e.symbol)}</b><span class="nm">${esc(e.date)}<button class="x" aria-label="Закрити">×</button></span></div><div class="nm">${esc(e.name)}</div>`+
     `<dl><dt>${SRC(e)}</dt><dd>${e.amount!=null?e.amount+" "+esc(e.currency):"–"}</dd><dt>За виплату</dt><dd>${e.yield!=null?e.yield+"%":"–"}</dd><dt>Річних</dt><dd>${e.annualYield!=null?e.annualYield+"%":"–"}</dd></dl>`+
     (e.estimated?`<p class="est-note">Дату ще не оголошено. Це оцінка за історією виплат, точність кілька днів.${e.basis&&e.basis.length?`<br>Останні ex-дати: ${e.basis.slice().reverse().map(esc).join(", ")}`:""}</p>`:"")+
     (e.exchanges.some(x=>x.name==="Binance")?`<a class="go" href="${esc(link("Binance",e.symbol))}" target="_blank" rel="noopener">Відкрити ${esc(e.symbol)}USDT на Binance</a>`:"")+
-    (links||`<div class="none-ex">Немає на жодній з обраних бірж.</div>`)+ver;
+    ver;
   pop.classList.add("on");pop.classList.toggle("pin",pinned);place();
 }
 /* вікно стикається з плиткою без зазору, тож курсор переходить у нього напряму */
@@ -279,7 +274,7 @@ addEventListener("scroll",place,{passive:true});addEventListener("resize",place)
 
 $("prev").onclick=()=>{cur.setMonth(cur.getMonth()-1);hide();render()};
 $("next2").onclick=()=>{cur.setMonth(cur.getMonth()+1);hide();render()};
-$("ex").onchange=$("pay").onchange=$("noest").onchange=$("miny").oninput=()=>{hide();render()};
+$("noest").onchange=$("miny").oninput=()=>{hide();render()};
 </script>
 </body>
 </html>

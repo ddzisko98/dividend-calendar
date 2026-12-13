@@ -261,6 +261,8 @@ def yahoo_event(ysym, today, nas=None, trace=None, est_days=None):
 
 def main():
     cfg = json.load(open(P("tickers.json")))
+    global BINANCE_PROXY
+    BINANCE_PROXY = cfg.get("binance_proxy", BINANCE_PROXY)
     pol = json.load(open(P("exchanges.json")))
     cache_path = P("listings.json")
     cache = json.load(open(cache_path)) if os.path.exists(cache_path) else {}
@@ -315,7 +317,7 @@ def main():
     for sym, ysym, ev, trace in results:
         if not ev or (ev["yield"] or 0) < cfg.get("min_yield_percent", 1.0):
             continue
-        where = [{"name": n, "pays": pol["exchanges"].get(n, {}).get("pays", "unknown")}
+        where = [{"name": n, "pays": pol["exchanges"].get(n, {}).get("pays", "none")}
                  for n, m in listings.items() if sym in m]
         events.append({"symbol": sym, "yahoo": ysym, **ev, "exchanges": where})
     # ручні події з tickers.json -> manual_events (коли жодне джерело не знає дату)
@@ -334,7 +336,7 @@ def main():
         except Exception:
             price, currency, info = None, "USD", {}
         amt = m.get("amount")
-        where = [{"name": n, "pays": pol["exchanges"].get(n, {}).get("pays", "unknown")}
+        where = [{"name": n, "pays": pol["exchanges"].get(n, {}).get("pays", "none")}
                  for n, mm in listings.items() if sym in mm]
         events.append({"symbol": sym, "yahoo": ysym, "date": m["date"], "name": info.get("shortName") or ysym + " (вручну)",
                        "currency": currency or "USD", "amount": amt, "annual": None, "price": price,

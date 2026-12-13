@@ -1,7 +1,23 @@
 {
-  "_help": "Тікер на біржі -> тікер на Yahoo Finance. Для американських акцій заповнювати не треба. Додавай неамериканські, напр. \"SAMSUNG\": \"005930.KS\"",
+  "_help": "Тікер на біржі -> тікер на Yahoo Finance (для неамериканських акцій, напр. SAMSUNG -> 005930.KS). manual_listings: тікери акцій на біржах без автопідключення. min_yield_percent: показувати лише дивіденди від цього % за одну виплату.",
   "map": {
-    "SAMSUNG": "005930.KS"
+    "SAMSUNG": "005930.KS",
+    "HYUNDAI": "005380.KS",
+    "SKHYNIX": "000660.KS",
+    "LGELECTRONICS": "066570.KS",
+    "NAVER": "035420.KS",
+    "TENCENT": "0700.HK",
+    "HK0700": "0700.HK",
+    "XIAOMI": "1810.HK",
+    "HK1810": "1810.HK",
+    "HK0992": "0992.HK",
+    "KUAISHOU": "1024.HK"
   },
-  "extra_symbols": []
+  "extra_symbols": [],
+  "blocklist": [],
+  "min_yield_percent": 1.0,
+  "manual_listings": {
+    "Variational": [],
+    "LBank": []
+  }
 }

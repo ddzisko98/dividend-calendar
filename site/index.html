@@ -163,6 +163,7 @@ const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 const SYM={yes:"✓",no:"✗",none:"–"};
 const WORD={yes:"нараховує",no:"не нараховує",none:"правил немає"};
 const SRC=e=>e.amountSource==="declared"?"Оголошена сума":e.estimated?"Сума (торішня)":"Остання виплата";
+const DSRC={massive:"Massive (підтверджена)",nasdaq:"Nasdaq",yahoo:"Yahoo",estimate:"оцінка"};
 const pays=p=>p==="yes"||p==="no"?p:"none";
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 const TODAY=iso(new Date());
@@ -176,7 +177,8 @@ function note(name){return (D.policies&&D.policies.exchanges&&D.policies.exchang
 
 function init(){
   $("gen").textContent="Дані оновлено "+D.generated;
-  if((D.stale_exchanges||[]).length)$("warn").innerHTML=`<div class="warn">Не вдалося оновити списки: ${esc(D.stale_exchanges.join(", "))}. Показано попередні дані.</div>`;
+  if((D.kept_from_previous||[]).length)$("warn").insertAdjacentHTML("beforeend",`<div class="warn">Не вдалося оновити дані для: ${esc(D.kept_from_previous.join(", "))}. Показано попередні значення.</div>`);
+  if((D.stale_exchanges||[]).length)$("warn").insertAdjacentHTML("beforeend",`<div class="warn">Не вдалося оновити списки: ${esc(D.stale_exchanges.join(", "))}. Показано попередні дані.</div>`);
   D.events=D.events.filter(e=>e.exchanges.some(x=>x.name==="Binance"));
   const up=D.events.filter(e=>e.date>=TODAY);
   const first=up[0]||D.events[0];
@@ -236,7 +238,7 @@ function show(btn){
   const ys=e.yahoo||e.symbol,us=/^[A-Za-z]{1,5}$/.test(ys);
   const ver=`<div class="ver">Перевірити вручну: ${us?`<a href="https://www.nasdaq.com/market-activity/stocks/${esc(ys.toLowerCase())}/dividend-history" target="_blank" rel="noopener">Nasdaq</a> `:""}<a href="https://finance.yahoo.com/quote/${encodeURIComponent(ys)}/history/?filter=div" target="_blank" rel="noopener">Yahoo</a> <a href="https://www.google.com/search?hl=uk&lr=lang_uk&q=${encodeURIComponent("Дата ex-dividend і сума наступного дивіденду "+e.name+" ("+e.symbol+")")}" target="_blank" rel="noopener">Google</a></div>`;
   pop.innerHTML=`<div class="h"><b>${esc(e.symbol)}</b><span class="nm">${esc(e.date)}<button class="x" aria-label="Закрити">×</button></span></div><div class="nm">${esc(e.name)}</div>`+
-    `<dl><dt>${SRC(e)}</dt><dd>${e.amount!=null?e.amount+" "+esc(e.currency):"–"}</dd><dt>За виплату</dt><dd>${e.yield!=null?e.yield+"%":"–"}</dd><dt>Річних</dt><dd>${e.annualYield!=null?e.annualYield+"%":"–"}</dd></dl>`+
+    `<dl><dt>${SRC(e)}</dt><dd>${e.amount!=null?e.amount+" "+esc(e.currency):"–"}</dd><dt>Джерело дати</dt><dd>${DSRC[e.dateSource]||"–"}</dd><dt>За виплату</dt><dd>${e.yield!=null?e.yield+"%":"–"}</dd><dt>Річних</dt><dd>${e.annualYield!=null?e.annualYield+"%":"–"}</dd></dl>`+
     (e.estimated?`<p class="est-note">Дату ще не оголошено. Це оцінка за історією виплат, точність кілька днів.${e.basis&&e.basis.length?`<br>Останні ex-дати: ${e.basis.slice().reverse().map(esc).join(", ")}`:""}</p>`:"")+
     (e.exchanges.some(x=>x.name==="Binance")?`<a class="go" href="${esc(link("Binance",e.symbol))}" target="_blank" rel="noopener">Відкрити ${esc(e.symbol)}USDT на Binance</a>`:"")+
     ver;

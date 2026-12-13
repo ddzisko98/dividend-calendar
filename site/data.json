@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13 12:55 UTC",
+ "generated": "2026-12-13 13:04 UTC",
  "stale_exchanges": [],
  "policies": {
   "checked": "2026-12-13",
@@ -10,39 +10,361 @@
     "note": "Дивідендна корекція для нетто-позицій на момент ex-date",
     "source": "https://ventureburn.com/binance-samsungusdt-dividend-adjustment/"
    },
-   "Bybit": {
-    "type": "CEX",
-    "pays": "yes",
-    "note": "Лонги отримують суму дивіденду, шорти платять",
-    "source": "https://www.bybit.com/en/help-center/article/Cash-Dividend-Settlement-for-TradFi-Perpetual-Contracts"
-   },
-   "OKX": {
-    "type": "CEX",
-    "pays": "no",
-    "note": "Дивідендна корекція не застосовується",
-    "source": "https://okx-api.aperture.finance/nb/help/stock-perpetuals-faq"
-   },
-   "BingX": {
-    "type": "CEX",
-    "pays": "yes",
-    "note": "Через одноразову спеціальну комісію фандингу; не для контрактів не 24/7 та левередж-ETF",
-    "source": "https://bingx.com/en/support/articles/18079409985423"
-   },
-   "HTX": {
-    "type": "CEX",
-    "pays": "yes",
-    "note": "Механізм розрахунку дивідендів з 28.09",
-    "source": "https://www.htx.com/support/105044222712813/"
-   },
-   "Hyperliquid": {
+   "GRVT": {
     "type": "DEX",
     "pays": "unknown",
-    "note": "Ринки HIP-3 створюють різні команди, правила треба перевіряти по кожному ринку",
+    "note": "Правила щодо дивідендів на акційних перпетуалах треба перевірити",
+    "source": ""
+   },
+   "ApeX": {
+    "type": "DEX",
+    "pays": "unknown",
+    "note": "Правила щодо дивідендів треба перевірити",
+    "source": ""
+   },
+   "Variational": {
+    "type": "DEX",
+    "pays": "unknown",
+    "note": "Список контрактів додається вручну; правила треба перевірити",
+    "source": ""
+   },
+   "LBank": {
+    "type": "CEX",
+    "pays": "unknown",
+    "note": "Список контрактів додається вручну; правила треба перевірити",
     "source": ""
    }
   }
  },
  "events": [
+  {
+   "symbol": "META",
+   "yahoo": "META",
+   "date": "2026-12-14",
+   "name": "Meta Platforms, Inc.",
+   "currency": "USD",
+   "amount": 0.525,
+   "annual": 2.1,
+   "price": 687.34,
+   "yield": 0.076,
+   "annualYield": 0.31,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    },
+    {
+     "name": "GRVT",
+     "pays": "unknown"
+    }
+   ]
+  },
+  {
+   "symbol": "STRC",
+   "yahoo": "STRC",
+   "date": "2026-12-14",
+   "name": "Strategy Inc - Variable Rate Se",
+   "currency": "USD",
+   "amount": 0.1,
+   "annual": 12.0,
+   "price": 91.96,
+   "yield": 0.109,
+   "annualYield": 13.05,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    },
+    {
+     "name": "GRVT",
+     "pays": "unknown"
+    }
+   ]
+  },
+  {
+   "symbol": "BYD",
+   "yahoo": "BYD",
+   "date": "2026-12-15",
+   "name": "Boyd Gaming Corporation",
+   "currency": "USD",
+   "amount": 0.2,
+   "annual": 0.8,
+   "price": 77.42,
+   "yield": 0.258,
+   "annualYield": 1.03,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    }
+   ]
+  },
+  {
+   "symbol": "MRK",
+   "yahoo": "MRK",
+   "date": "2026-12-15",
+   "name": "Merck & Company, Inc.",
+   "currency": "USD",
+   "amount": 0.85,
+   "annual": 3.52,
+   "price": 139.17,
+   "yield": 0.611,
+   "annualYield": 2.53,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    }
+   ]
+  },
+  {
+   "symbol": "STM",
+   "yahoo": "STM",
+   "date": "2026-12-15",
+   "name": "STMicroelectronics N.V.",
+   "currency": "USD",
+   "amount": 0.09,
+   "annual": 0.36,
+   "price": 41.29,
+   "yield": 0.218,
+   "annualYield": 0.87,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    }
+   ]
+  },
+  {
+   "symbol": "DIS",
+   "yahoo": "DIS",
+   "date": "2026-12-16",
+   "name": "Walt Disney Company (The)",
+   "currency": "USD",
+   "amount": 0.75,
+   "annual": 2.0,
+   "price": 131.7,
+   "yield": 0.569,
+   "annualYield": 1.52,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    },
+    {
+     "name": "GRVT",
+     "pays": "unknown"
+    }
+   ]
+  },
+  {
+   "symbol": "CRM",
+   "yahoo": "CRM",
+   "date": "2026-12-17",
+   "name": "Salesforce, Inc.",
+   "currency": "USD",
+   "amount": 0.44,
+   "annual": 1.76,
+   "price": 164.55,
+   "yield": 0.267,
+   "annualYield": 1.07,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    },
+    {
+     "name": "GRVT",
+     "pays": "unknown"
+    }
+   ]
+  },
+  {
+   "symbol": "AVGO",
+   "yahoo": "AVGO",
+   "date": "2026-12-21",
+   "name": "Broadcom Inc.",
+   "currency": "USD",
+   "amount": 0.65,
+   "annual": 2.88,
+   "price": 350.8,
+   "yield": 0.185,
+   "annualYield": 0.82,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    },
+    {
+     "name": "GRVT",
+     "pays": "unknown"
+    }
+   ]
+  },
+  {
+   "symbol": "VST",
+   "yahoo": "VST",
+   "date": "2026-12-22",
+   "name": "Vistra Corp.",
+   "currency": "USD",
+   "amount": 0.23,
+   "annual": 0.92,
+   "price": 125.45,
+   "yield": 0.183,
+   "annualYield": 0.73,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    }
+   ]
+  },
+  {
+   "symbol": "MDT",
+   "yahoo": "MDT",
+   "date": "2026-12-23",
+   "name": "Medtronic plc.",
+   "currency": "USD",
+   "amount": 0.72,
+   "annual": 2.88,
+   "price": 91.3,
+   "yield": 0.789,
+   "annualYield": 3.15,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    }
+   ]
+  },
+  {
+   "symbol": "CSCO",
+   "yahoo": "CSCO",
+   "date": "2027-01-04",
+   "name": "Cisco Systems, Inc.",
+   "currency": "USD",
+   "amount": 0.42,
+   "annual": 1.68,
+   "price": 117.58,
+   "yield": 0.357,
+   "annualYield": 1.43,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    },
+    {
+     "name": "GRVT",
+     "pays": "unknown"
+    }
+   ]
+  },
+  {
+   "symbol": "JPM",
+   "yahoo": "JPM",
+   "date": "2027-01-06",
+   "name": "JP Morgan Chase & Co.",
+   "currency": "USD",
+   "amount": 1.65,
+   "annual": 6.6,
+   "price": 302.9,
+   "yield": 0.545,
+   "annualYield": 2.18,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    },
+    {
+     "name": "GRVT",
+     "pays": "unknown"
+    }
+   ]
+  },
+  {
+   "symbol": "MRVL",
+   "yahoo": "MRVL",
+   "date": "2027-01-08",
+   "name": "Marvell Technology, Inc.",
+   "currency": "USD",
+   "amount": 0.06,
+   "annual": 0.24,
+   "price": 148.86,
+   "yield": 0.04,
+   "annualYield": 0.16,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    },
+    {
+     "name": "GRVT",
+     "pays": "unknown"
+    }
+   ]
+  },
+  {
+   "symbol": "ABBV",
+   "yahoo": "ABBV",
+   "date": "2027-01-15",
+   "name": "AbbVie Inc.",
+   "currency": "USD",
+   "amount": 1.73,
+   "annual": 6.92,
+   "price": 290.78,
+   "yield": 0.595,
+   "annualYield": 2.38,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    }
+   ]
+  },
+  {
+   "symbol": "DELL",
+   "yahoo": "DELL",
+   "date": "2027-01-19",
+   "name": "Dell Technologies Inc.",
+   "currency": "USD",
+   "amount": 0.63,
+   "annual": 2.52,
+   "price": 300.8,
+   "yield": 0.209,
+   "annualYield": 0.84,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    },
+    {
+     "name": "GRVT",
+     "pays": "unknown"
+    }
+   ]
+  },
+  {
+   "symbol": "CL",
+   "yahoo": "CL",
+   "date": "2027-01-21",
+   "name": "Colgate-Palmolive Company",
+   "currency": "USD",
+   "amount": 0.53,
+   "annual": 2.12,
+   "price": 96.65,
+   "yield": 0.548,
+   "annualYield": 2.19,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    },
+    {
+     "name": "GRVT",
+     "pays": "unknown"
+    }
+   ]
+  },
   {
    "symbol": "PFE",
    "yahoo": "PFE",
@@ -60,22 +382,103 @@
      "pays": "yes"
     }
    ]
+  },
+  {
+   "symbol": "AMGN",
+   "yahoo": "AMGN",
+   "date": "2027-02-12",
+   "name": "Amgen Inc.",
+   "currency": "USD",
+   "amount": 2.52,
+   "annual": 10.56,
+   "price": 472.32,
+   "yield": 0.534,
+   "annualYield": 2.24,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    }
+   ]
+  },
+  {
+   "symbol": "MSFT",
+   "yahoo": "MSFT",
+   "date": "2027-02-18",
+   "name": "Microsoft Corporation",
+   "currency": "USD",
+   "amount": 0.98,
+   "annual": 3.92,
+   "price": 439.91,
+   "yield": 0.223,
+   "annualYield": 0.89,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    },
+    {
+     "name": "GRVT",
+     "pays": "unknown"
+    }
+   ]
+  },
+  {
+   "symbol": "AMAT",
+   "yahoo": "AMAT",
+   "date": "2027-02-25",
+   "name": "Applied Materials, Inc.",
+   "currency": "USD",
+   "amount": 0.53,
+   "annual": 2.12,
+   "price": 309.87,
+   "yield": 0.171,
+   "annualYield": 0.68,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    },
+    {
+     "name": "GRVT",
+     "pays": "unknown"
+    }
+   ]
+  },
+  {
+   "symbol": "TSM",
+   "yahoo": "TSM",
+   "date": "2027-03-11",
+   "name": "Taiwan Semiconductor Manufactur",
+   "currency": "USD",
+   "amount": 1.06,
+   "annual": 4.03,
+   "price": 330.97,
+   "yield": 0.32,
+   "annualYield": 1.22,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    },
+    {
+     "name": "GRVT",
+     "pays": "unknown"
+    }
+   ]
   }
  ],
  "no_dividend_or_unmapped": [
   "AAOI",
   "AAPL",
-  "ABBV",
   "ACN",
   "ADBE",
   "AGPU",
   "AKAM",
   "ALAB",
-  "AMAT",
   "AMC",
   "AMD",
   "AMDL",
-  "AMGN",
   "AMZN",
   "ANDD",
   "ANET",
@@ -88,7 +491,6 @@
   "ASE",
   "ASML",
   "ASTS",
-  "AVGO",
   "AXTI",
   "BABA",
   "BAC",
@@ -102,25 +504,21 @@
   "BSP",
   "BWET",
   "BX",
-  "BYD",
   "BZ",
   "CAT",
   "CBRS",
   "CCJ",
   "CEG",
   "CIEN",
-  "CL",
   "COHR",
   "COIN",
   "COPPER",
   "COST",
   "CRCL",
   "CRDO",
-  "CRM",
   "CRML",
   "CRWD",
   "CRWV",
-  "CSCO",
   "CSOPSAMSUNG2L",
   "CSOPSKHYNIX2L",
   "CVNA",
@@ -128,8 +526,6 @@
   "CYPH",
   "DAMD",
   "DDOG",
-  "DELL",
-  "DIS",
   "DJT",
   "DKNG",
   "DRAM",
@@ -174,7 +570,6 @@
   "IREN",
   "IWM",
   "JNJ",
-  "JPM",
   "KLAC",
   "KO",
   "KODEX200",
@@ -187,18 +582,13 @@
   "MARA",
   "MCD",
   "MDB",
-  "MDT",
   "MEDIATEK",
   "MEITUAN",
   "MELI",
-  "META",
   "MINIMAX",
   "MOONSHOT",
   "MP",
-  "MRK",
   "MRNA",
-  "MRVL",
-  "MSFT",
   "MSTR",
   "MSTU",
   "MU",
@@ -262,8 +652,6 @@
   "SPCX",
   "SPY",
   "SQQQ",
-  "STM",
-  "STRC",
   "STXX",
   "TBT",
   "TEAM",
@@ -273,7 +661,6 @@
   "TQQQ",
   "TSLA",
   "TSLL",
-  "TSM",
   "TTWO",
   "TWST",
   "TXN",
@@ -289,7 +676,6 @@
   "V",
   "VKTX",
   "VRT",
-  "VST",
   "WDC",
   "WEN",
   "WMT",

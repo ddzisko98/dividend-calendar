@@ -23,10 +23,20 @@ export default {
         tried[host] = r.status;
         if (!r.ok) continue;
         const d = await r.json();
+        if (url.searchParams.has("debug")) {  // діагностика: які типи контрактів є
+          const c = {};
+          for (const s of d.symbols) {
+            const k = `${s.contractType} | ${s.underlyingType} | ${(s.underlyingSubType || []).join(",")}`;
+            c[k] = (c[k] || 0) + 1;
+          }
+          return new Response(JSON.stringify(c, null, 1), { headers: { "content-type": "application/json" } });
+        }
         const out = {};
         for (const s of d.symbols) {
-          if (s.quoteAsset === "USDT" && s.status === "TRADING" && s.contractType === "PERPETUAL") {
-            out[s.baseAsset] = (s.underlyingSubType || []).some((x) => String(x).toUpperCase() === "TRADFI");
+          const ct = String(s.contractType || "").toUpperCase();
+          if (s.quoteAsset === "USDT" && s.status === "TRADING" && ct.includes("PERPETUAL")) {
+            const sub = (s.underlyingSubType || []).map((x) => String(x).toUpperCase());
+            out[s.baseAsset] = ct.startsWith("TRADIFI") || sub.includes("TRADFI") || sub.includes("TRADIFI");
           }
         }
         return new Response(JSON.stringify(out), {

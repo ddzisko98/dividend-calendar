@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13 15:09 UTC",
+ "generated": "2026-12-13 15:16 UTC",
  "stale_exchanges": [
   "Binance"
  ],
@@ -201,75 +201,6 @@
    "price": 131.6999969482422,
    "yield": 0.569,
    "annualYield": 1.52,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "GRVT",
-     "pays": "no"
-    }
-   ]
-  },
-  {
-   "symbol": "EWJ",
-   "yahoo": "EWJ",
-   "estimated": true,
-   "date": "2026-12-16",
-   "name": "iShares MSCI Japan Index Fund",
-   "currency": "USD",
-   "amount": 0.501,
-   "annual": 0.702,
-   "price": 87.2300033569336,
-   "yield": 0.574,
-   "annualYield": 0.8,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "GRVT",
-     "pays": "no"
-    }
-   ]
-  },
-  {
-   "symbol": "EWT",
-   "yahoo": "EWT",
-   "estimated": true,
-   "date": "2026-12-16",
-   "name": "iShares MSCI Taiwan ETF",
-   "currency": "USD",
-   "amount": 2.816,
-   "annual": 0.973,
-   "price": 82.38999938964844,
-   "yield": 3.418,
-   "annualYield": 1.18,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "GRVT",
-     "pays": "no"
-    }
-   ]
-  },
-  {
-   "symbol": "EWY",
-   "yahoo": "EWY",
-   "estimated": true,
-   "date": "2026-12-16",
-   "name": "iShares MSCI South Korea ETF",
-   "currency": "USD",
-   "amount": 2.037,
-   "annual": 0.63,
-   "price": 142.38999938964844,
-   "yield": 1.431,
-   "annualYield": 0.44,
    "exchanges": [
     {
      "name": "Binance",
@@ -1081,6 +1012,9 @@
   "EIDO",
   "EQT",
   "ETN",
+  "EWJ",
+  "EWT",
+  "EWY",
   "EWZS",
   "FLEX",
   "FLNC",

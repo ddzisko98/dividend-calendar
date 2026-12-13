@@ -42,6 +42,13 @@ header p{margin:8px 0 0;color:var(--mute);max-width:62ch}
 .tools{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:26px 0 8px}
 .tools label{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:14px}
 select,input[type=number]{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0 0}
+.kpi{padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);min-width:0}
+.kpi .l{color:var(--mute);font-size:13px}
+.kpi .v{font-size:28px;font-weight:700;letter-spacing:-.01em;margin:4px 0 2px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .s{color:var(--mute);font-size:12.5px;min-height:1.2em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kpi.hot{border-color:var(--accent)} .kpi.hot .v{color:var(--accent)}
+@media (max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .an{color:var(--accent);font-size:11px;margin-left:4px;vertical-align:1px}
 .legend b.an{font-size:13px;margin:0}
 #pop .anns{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:13px}
@@ -132,10 +139,12 @@ footer{margin-top:36px;color:var(--mute);font-size:13px;max-width:70ch}
 <div class="page">
   <header>
     <h1>Календар дивідендів</h1>
-    <p>Акції та ETF, які торгуються як безстрокові ф'ючерси на Binance, Bitget, Bybit і OKX. Дата — ex-dividend: щоб отримати дивідендну корекцію, позицію треба тримати до неї.</p>
+    <p>Акції та ETF, які торгуються як безстрокові ф'ючерси на Binance, Bitget, Bybit і OKX. Дата — ex-dividend. Корекцію отримують ті, хто тримає позицію на момент відсічки (час нижче показано за твоїм годинником).</p>
     <p id="gen"></p>
     <div id="warn"></div>
   </header>
+
+  <section class="kpis" id="kpis" aria-label="Підсумки за обраними фільтрами"></section>
 
   <section class="next" id="nextBox" hidden>
     <h2>Найближчі ex-дати</h2>
@@ -162,7 +171,7 @@ footer{margin-top:36px;color:var(--mute);font-size:13px;max-width:70ch}
     <div id="rows"></div>
   </section>
 
-  <footer>Суми беруться з останньої виплати і можуть відрізнятися від наступної. Біржі змінюють правила, тому перед угодою перевір специфікацію контракту. Позначка анонсу ставиться, якщо в заголовку анонсу біржі є тікер і слово dividend, тому відкрий анонс і звір дату та суму.</footer>
+  <footer>% за виплату = сума дивіденду ÷ поточна ціна акції. Binance рахує корекцію як дивіденд ÷ mark-ціна контракту в момент відсічки, тож реальний % трохи відрізняється. Для оцінених дат сума береться з минулої виплати і може відрізнятися від наступної. Біржі змінюють правила, тому перед угодою перевір специфікацію контракту. Позначка анонсу ставиться, якщо в заголовку анонсу біржі є тікер і слово dividend, тому відкрий анонс і звір дату та суму.</footer>
 </div>
 
 <div id="pop" role="dialog" aria-label="Деталі дивіденду"></div>
@@ -185,12 +194,11 @@ fetch("data.json?"+Date.now()).then(r=>r.json()).then(d=>{D=d;init()}).catch(()=
 const URLS={Binance:"https://www.binance.com/en/futures/{T}USDT"};
 function link(name,sym){const p=D.policies&&D.policies.exchanges&&D.policies.exchanges[name];const u=(p&&p.url)||URLS[name];return u?u.replace("{T}",encodeURIComponent(sym)).replace("{t}",encodeURIComponent(sym.toLowerCase())):""}
 const anns=e=>e.announcements||[];
-/* Bitget нараховує дивіденди лише на окремі акції США: ETF та не-американські тікери під правило не підпадають */
-function exPays(e,x){const p=D.policies&&D.policies.exchanges&&D.policies.exchanges[x.name];
-  if(p&&p.scope==="us_single_stocks"&&(e.maybeEtf||(e.yahoo||"").includes(".")))return "no";return pays(x.pays)}
+const exPays=(e,x)=>pays(x.pays);
 const annBy=e=>[...new Set(anns(e).map(a=>a.ex))];
 const annDot=(e,name)=>{const l=anns(e).filter(a=>!name||a.ex===name);return l.length?`<span class="an" title="${esc("Анонс: "+[...new Set(l.map(a=>a.ex))].join(", "))}">●</span>`:""};
 function note(name){return (D.policies&&D.policies.exchanges&&D.policies.exchanges[name]&&D.policies.exchanges[name].note)||""}
+
 
 function init(){
   $("gen").textContent="Дані оновлено "+D.generated;
@@ -204,6 +212,32 @@ function init(){
   const first=up[0]||D.events[0];
   if(first){const f=new Date(first.date);cur=new Date(f.getFullYear(),f.getMonth(),1)}
   render();
+}
+
+/* час відсічки: до якого моменту треба тримати позицію (правила Binance з вторинного джерела, звір зі специфікацією) */
+function zoned(y,m,d,hh,mm,tz){
+  const want=Date.UTC(y,m-1,d,hh,mm);let g=want;
+  const f=new Intl.DateTimeFormat("en-US",{timeZone:tz,hourCycle:"h23",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric"});
+  for(let i=0;i<3;i++){const p=Object.fromEntries(f.formatToParts(new Date(g)).map(x=>[x.type,x.value]));g+=want-Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute)}
+  return g}
+function cutoff(e){
+  const x=e.exchanges.find(z=>z.name==="Binance");if(!x||x.pays!=="yes")return null;
+  const ys=e.yahoo||e.symbol,[y,m,d]=e.date.split("-").map(Number);
+  if(/^[A-Za-z]{1,5}$/.test(ys)){const p=new Date(Date.UTC(y,m-1,d-1));return zoned(p.getUTCFullYear(),p.getUTCMonth()+1,p.getUTCDate(),20,0,"America/New_York")}
+  if(/\.(KS|KQ)$/i.test(ys))return zoned(y,m,d,8,0,"Asia/Seoul");
+  return null}
+const fmtLocal=ms=>new Date(ms).toLocaleString("uk-UA",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+function left(ms){const m=Math.round((ms-Date.now())/6e4);if(m<=0)return "зараз";if(m<60)return m+" хв";const h=Math.floor(m/60);if(h<48)return h+" год "+(m%60)+" хв";return Math.round(h/24)+" дн."}
+function renderKpis(){
+  const up=filt().filter(e=>e.date>=TODAY),withY=up.filter(e=>e.yield!=null);
+  const avg=withY.length?withY.reduce((a,e)=>a+e.yield,0)/withY.length:null;
+  const top=withY.slice().sort((a,b)=>b.yield-a.yield)[0];
+  let near=null;up.forEach(e=>{const c=cutoff(e);if(c&&c>Date.now()&&(!near||c<near.c))near={e,c}});
+  $("kpis").innerHTML=
+    `<div class="kpi"><div class="l">Виплат попереду</div><div class="v">${up.length}</div><div class="s">за поточними фільтрами</div></div>`+
+    `<div class="kpi"><div class="l">Середній % за виплату</div><div class="v">${avg!=null?avg.toFixed(2)+"%":"–"}</div><div class="s">${withY.length} із сумою й ціною</div></div>`+
+    `<div class="kpi"><div class="l">Найбільший %</div><div class="v">${top?top.yield+"%":"–"}</div><div class="s">${top?esc(top.symbol)+" · "+top.date+(top.estimated?" · оцінка":""):""}</div></div>`+
+    `<div class="kpi hot"><div class="l">Найближча відсічка</div><div class="v">${near?(near.e.estimated?"≈ ":"")+left(near.c):"–"}</div><div class="s">${near?esc(near.e.symbol)+" · "+fmtLocal(near.c):"Binance, акції США й Кореї"}</div></div>`;
 }
 
 function filt(){
@@ -222,6 +256,7 @@ function chips(e,asLinks){
 }
 
 function render(){
+  renderKpis();
   const y=cur.getFullYear(),m=cur.getMonth(),ev=filt().sort((a,b)=>(b.yield||0)-(a.yield||0));
   $("title").textContent=MN[m]+" "+y;
   const pre=`${y}-${String(m+1).padStart(2,"0")}`;
@@ -261,8 +296,8 @@ function show(btn){
   const ys=e.yahoo||e.symbol,us=/^[A-Za-z]{1,5}$/.test(ys);
   const ver=`<div class="ver">Перевірити вручну: ${us?`<a href="https://www.nasdaq.com/market-activity/stocks/${esc(ys.toLowerCase())}/dividend-history" target="_blank" rel="noopener">Nasdaq</a> `:""}<a href="https://finance.yahoo.com/quote/${encodeURIComponent(ys)}/history/?filter=div" target="_blank" rel="noopener">Yahoo</a> <a href="https://www.google.com/search?hl=uk&lr=lang_uk&q=${encodeURIComponent("Дата ex-dividend і сума наступного дивіденду "+e.name+" ("+e.symbol+")")}" target="_blank" rel="noopener">Google</a></div>`;
   pop.innerHTML=`<div class="h"><b>${esc(e.symbol)}</b><span class="nm">${esc(e.date)}<button class="x" aria-label="Закрити">×</button></span></div><div class="nm">${esc(e.name)}</div>`+
-    `<dl><dt>${SRC(e)}</dt><dd>${e.amount!=null?e.amount+" "+esc(e.currency):"–"}</dd><dt>Джерело дати</dt><dd>${DSRC[e.dateSource]||"–"}</dd><dt>За виплату (за поточною ціною)</dt><dd>${e.yield!=null?e.yield+"%":"–"}</dd><dt>Річних (прогноз)</dt><dd>${e.annualYield!=null?e.annualYield+"%":"–"}</dd></dl>`+
-    (e.estimated?`<p class="est-note">Дату ще не оголошено. Це оцінка за історією виплат, точність кілька днів.${e.basis&&e.basis.length?`<br>Останні ex-дати: ${e.basis.slice().reverse().map(esc).join(", ")}`:""}</p>`:"")+
+    `<dl><dt>${SRC(e)}</dt><dd>${e.amount!=null?e.amount+" "+esc(e.currency):"–"}</dd><dt>Джерело дати</dt><dd>${DSRC[e.dateSource]||"–"}</dd>${(()=>{const c=cutoff(e);return c?`<dt>Відсічка Binance</dt><dd>${e.estimated?"≈ ":""}${fmtLocal(c)}<small class="srcn">через ${left(c)}</small></dd>`:""})()}<dt>За виплату (за поточною ціною)</dt><dd>${e.yield!=null?e.yield+"%":"–"}</dd><dt>Річних (прогноз)</dt><dd>${e.annualYield!=null?e.annualYield+"%":"–"}</dd></dl>`+
+    (e.estimated?`<p class="est-note">Дату ще не оголошено. Це оцінка за історією виплат, точність кілька днів.${e.maybeEtf?" У грудні ETF часто додають до виплати ще й capital gains, тому реальна сума може бути значно більшою за торішню.":""}${e.basis&&e.basis.length?`<br>Останні ex-дати: ${e.basis.slice().reverse().map(esc).join(", ")}`:""}</p>`:"")+
     `<div class="lks">${links}</div>`+annBox+ver;
   pop.classList.add("on");pop.classList.toggle("pin",pinned);place();
 }

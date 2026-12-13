@@ -33,7 +33,8 @@
     "Binance": [
       49,
       93,
-      48
+      48,
+      161
     ],
     "Bybit": [
       "latest_bybit_news",
@@ -48,5 +49,7 @@
       "product_updates"
     ]
   },
-  "_help_announce": "announce_days: за скільки днів брати анонси; announce_types: категорії анонсів по біржах. Анонс прив'язується до акції, якщо в заголовку є її тікер і слово dividend."
+  "_help_announce": "announce_days: за скільки днів брати анонси; announce_types: категорії анонсів по біржах. Анонс прив'язується до акції, якщо в заголовку є її тікер і слово dividend.",
+  "skip_exchanges": [],
+  "_help_skip": "skip_exchanges: біржі, які треба вимкнути, наприклад [\"Bybit\"], якщо вона блокує запити з наших серверів."
 }

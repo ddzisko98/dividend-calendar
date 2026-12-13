@@ -183,7 +183,7 @@ const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 const SYM={yes:"✓",no:"✗",none:"–"};
 const WORD={yes:"нараховує",no:"не нараховує",none:"правил немає"};
 const SRC=e=>e.amountSource==="declared"?"Оголошена сума":e.estimated?"Сума (торішня)":"Остання виплата";
-const DSRC={massive:"Massive (підтверджена)",nasdaq:"Nasdaq",yahoo:"Yahoo",estimate:"оцінка"};
+const DSRC={binance:"Binance (з анонсу bStocks)",massive:"Massive (підтверджена)",nasdaq:"Nasdaq",yahoo:"Yahoo",estimate:"оцінка"};
 const pays=p=>p==="yes"||p==="no"?p:"none";
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 const TODAY=iso(new Date());
@@ -289,7 +289,7 @@ function show(btn){
   const [sym,date]=btn.dataset.id.split("|"),e=D.events.find(x=>x.symbol===sym&&x.date===date);if(!e)return;
   clearTimeout(hideT);if(anchor)anchor.setAttribute("aria-expanded","false");anchor=btn;btn.setAttribute("aria-expanded","true");
   const links=e.exchanges.map(x=>{const p=exPays(e,x),u=link(x.name,e.symbol),ann=anns(e).some(a=>a.ex===x.name);
-    const body=`<span><b>${esc(x.name)}</b></span><span>${SYM[p]} ${WORD[p]}${ann?` <span class="an" title="Біржа опублікувала анонс">●</span> анонс`:""}</span>`;
+    const body=`<span><b>${esc(x.name)}</b></span><span>${SYM[p]} ${WORD[p]}${ann?` <span class="an" title="Біржа опублікувала анонс">●</span> ${anns(e).filter(a=>a.ex===x.name).every(a=>a.kind==="bStocks")?"анонс bStocks":"анонс"}`:""}</span>`;
     return u?`<a class="lk ${p}" href="${esc(u)}" target="_blank" rel="noopener" title="${esc(note(x.name))}">${body}</a>`:`<div class="lk ${p}">${body}</div>`}).join("");
   const al=anns(e).slice().sort((x,y)=>y.ts-x.ts);
   const annBox=`<div class="anns"><b>Анонси бірж</b>`+(al.length?al.map(a=>`<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.title)}<small>${esc(a.ex)}${a.kind?" · "+esc(a.kind):""}${a.ts?" · "+new Date(a.ts*1000).toISOString().slice(0,10):""}</small></a>`).join(""):`<p class="none-ex">Анонсів бірж по цій акції не знайдено. Це не гарантує, що їх не було: перевір на самій біржі.</p>`)+`</div>`;

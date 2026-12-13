@@ -10,7 +10,7 @@
 <style>
 :root{
   --paper:#f2f4f8; --surface:#ffffff; --ink:#15233f; --mute:#5b6678; --line:#dbe0ea;
-  --accent:#0d8a6a; --accent-soft:#e1f4ee; --est:#b4741a; --est-soft:#fbf1df; --no:#c2413b; --focus:#2b59d6;
+  --accent:#0a7a5d; --accent-soft:#e1f4ee; --est:#b4741a; --est-soft:#fbf1df; --no:#c2413b; --focus:#2b59d6;
   --shadow:0 12px 32px rgba(21,35,63,.16);
 }
 @media (prefers-color-scheme:dark){:root{
@@ -22,7 +22,7 @@
 body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 Onest,system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
-.page{max-width:1180px;margin:0 auto;padding:28px 20px 56px}
+.page{max-width:none;margin:0;padding:28px clamp(16px,3vw,56px) 56px}
 
 header h1{margin:0;font-size:30px;line-height:1.1;font-weight:700;letter-spacing:-.02em}
 header p{margin:8px 0 0;color:var(--mute);max-width:62ch}
@@ -73,6 +73,8 @@ select,input[type=number]{background:var(--surface);color:var(--ink);border:1px 
 .lrow{display:grid;grid-template-columns:110px 90px minmax(0,1.6fr) 110px 90px 90px minmax(0,1.4fr);gap:10px;align-items:center;padding:11px 12px;border-bottom:1px solid var(--line)}
 .lrow.head{color:var(--mute);font-size:13px;padding-top:0}
 .lrow .tk{font-weight:700}
+.lrow .tk a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.lrow .tk a:hover{text-decoration-color:var(--accent);color:var(--accent)}
 .lrow .est-tag{display:inline-block;margin-left:6px;padding:0 6px;border-radius:6px;background:var(--est-soft);color:var(--est);font-size:12px}
 .empty{padding:26px 12px;color:var(--mute)}
 
@@ -93,6 +95,8 @@ a.ex:hover{border-color:var(--accent)}
 #pop .lk:hover{border-color:var(--accent);background:var(--accent-soft)}
 #pop .lk span:last-child{color:var(--mute);font-size:13px}
 #pop .lk.yes span:last-child{color:var(--accent)} #pop .lk.no span:last-child{color:var(--no)}
+#pop .go{display:block;margin:0 0 8px;padding:10px 12px;border-radius:10px;background:var(--accent);color:var(--paper);font-weight:600;text-align:center;text-decoration:none}
+#pop .go:hover{filter:brightness(1.08)}
 #pop .none-ex{color:var(--mute);font-size:13px}
 
 footer{margin-top:36px;color:var(--mute);font-size:13px;max-width:70ch}
@@ -163,7 +167,8 @@ let D,cur=new Date();cur.setDate(1);
 
 fetch("data.json?"+Date.now()).then(r=>r.json()).then(d=>{D=d;init()}).catch(()=>{$("gen").textContent="Не вдалося завантажити дані. Оновіть сторінку за хвилину."});
 
-function link(name,sym){const u=D.policies&&D.policies.exchanges&&D.policies.exchanges[name]&&D.policies.exchanges[name].url;return u?u.replace("{T}",encodeURIComponent(sym)):""}
+const URLS={Binance:"https://www.binance.com/en/futures/{T}USDT",GRVT:"https://grvt.io",ApeX:"https://omni.apex.exchange",Variational:"https://variational.io",LBank:"https://www.lbank.com"};
+function link(name,sym){const p=D.policies&&D.policies.exchanges&&D.policies.exchanges[name];const u=(p&&p.url)||URLS[name];return u?u.replace("{T}",encodeURIComponent(sym)):""}
 function note(name){return (D.policies&&D.policies.exchanges&&D.policies.exchanges[name]&&D.policies.exchanges[name].note)||""}
 
 function init(){
@@ -213,7 +218,7 @@ function render(){
   $("ltitle").textContent="Виплати: "+MN[m].toLowerCase();
   $("rows").innerHTML=month.length?
     `<div class="lrow head"><span>Ex-дата</span><span>Тікер</span><span>Компанія</span><span>Остання сума</span><span>За виплату</span><span>Річних</span><span>Де торгувати</span></div>`+
-    month.map(e=>`<div class="lrow"><span>${e.estimated?"~":""}${e.date}${e.estimated?`<span class="est-tag">оцінка</span>`:""}</span><span class="tk">${esc(e.symbol)}</span><span>${esc(e.name)}</span><span data-l="Сума">${e.amount!=null?e.amount+" "+esc(e.currency):"–"}</span><span data-l="За виплату">${e.yield!=null?e.yield+"%":"–"}</span><span data-l="Річних">${e.annualYield!=null?e.annualYield+"%":"–"}</span><span class="c-ex">${chips(e,true)}</span></div>`).join(""):
+    month.map(e=>`<div class="lrow"><span>${e.estimated?"~":""}${e.date}${e.estimated?`<span class="est-tag">оцінка</span>`:""}</span><span class="tk">${e.exchanges.some(x=>x.name==="Binance")?`<a href="${esc(link("Binance",e.symbol))}" target="_blank" rel="noopener" title="Відкрити на Binance">${esc(e.symbol)}</a>`:esc(e.symbol)}</span><span>${esc(e.name)}</span><span data-l="Сума">${e.amount!=null?e.amount+" "+esc(e.currency):"–"}</span><span data-l="За виплату">${e.yield!=null?e.yield+"%":"–"}</span><span data-l="Річних">${e.annualYield!=null?e.annualYield+"%":"–"}</span><span class="c-ex">${chips(e,true)}</span></div>`).join(""):
     `<div class="empty">У цьому місяці немає виплат за обраними фільтрами. Спробуйте інший місяць або зніміть фільтр.</div>`;
 }
 
@@ -228,6 +233,7 @@ function show(btn){
   pop.innerHTML=`<div class="h"><b>${esc(e.symbol)}</b><span class="nm">${esc(e.date)}</span></div><div class="nm">${esc(e.name)}</div>`+
     `<dl><dt>Остання сума</dt><dd>${e.amount!=null?e.amount+" "+esc(e.currency):"–"}</dd><dt>За виплату</dt><dd>${e.yield!=null?e.yield+"%":"–"}</dd><dt>Річних</dt><dd>${e.annualYield!=null?e.annualYield+"%":"–"}</dd></dl>`+
     (e.estimated?`<p class="est-note">Дату ще не оголошено. Це оцінка за історією виплат, точність кілька днів.</p>`:"")+
+    (e.exchanges.some(x=>x.name==="Binance")?`<a class="go" href="${esc(link("Binance",e.symbol))}" target="_blank" rel="noopener">Відкрити ${esc(e.symbol)}USDT на Binance</a>`:"")+
     (links||`<div class="none-ex">Немає на жодній з обраних бірж.</div>`);
   pop.classList.add("on");
   const r=btn.getBoundingClientRect(),w=pop.offsetWidth,hh=pop.offsetHeight;

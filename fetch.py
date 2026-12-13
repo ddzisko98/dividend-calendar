@@ -15,29 +15,39 @@ def http(url, body=None):
 
 
 # ---- біржі: повертають {SYMBOL: verified_stock_flag} ----
+BINANCE_PROXY = "https://dividend-calendar.ddzisko.workers.dev/api/binance"
+
 def binance():
-    d = http("https://fapi.binance.com/fapi/v1/exchangeInfo")
-    return {s["baseAsset"]: "TRADFI" in [x.upper() for x in s.get("underlyingSubType", [])]
-            for s in d["symbols"] if s.get("quoteAsset") == "USDT" and s.get("status") == "TRADING"
-            and s.get("contractType") == "PERPETUAL"}
+    try:  # напряму (працює з дому), інакше — через наш проксі на Cloudflare (з GitHub)
+        d = http("https://fapi.binance.com/fapi/v1/exchangeInfo")
+        return {s["baseAsset"]: "TRADFI" in [x.upper() for x in s.get("underlyingSubType", [])]
+                for s in d["symbols"] if s.get("quoteAsset") == "USDT" and s.get("status") == "TRADING"
+                and s.get("contractType") == "PERPETUAL"}
+    except Exception as e:
+        print("Binance напряму не вийшло:", e, "-> проксі")
+        return http(BINANCE_PROXY)
 
-def bybit():
-    d = http("https://api.bybit.com/v5/market/tickers?category=linear")
-    return {t["symbol"][:-4]: False for t in d["result"]["list"] if t["symbol"].endswith("USDT")}
-
-def okx():
-    d = http("https://www.okx.com/api/v5/market/tickers?instType=SWAP")
-    return {t["instId"].split("-")[0]: False for t in d["data"] if t["instId"].endswith("-USDT-SWAP")}
-
-def hyperliquid():  # HIP-3 ринки мають вигляд "dex:TICKER"
+def grvt():
+    d = http("https://market-data.grvt.io/full/v1/all_instruments", {"is_active": True, "kinds": ["PERPETUAL"]})
     out = {}
-    for m in http("https://api.hyperliquid.xyz/info", {"type": "allPerpMetas"}):
-        for u in m.get("universe", []):
-            if ":" in u["name"]:
-                out[u["name"].split(":")[1].upper()] = True
+    for i in d.get("result", []):
+        base = i.get("base") or i.get("instrument", "").split("_")[0]
+        if base:
+            out[base.upper()] = False
     return out
 
-FETCHERS = {"Binance": binance, "Bybit": bybit, "OKX": okx, "Hyperliquid": hyperliquid}
+def apex():
+    d = http("https://omni.apex.exchange/api/v3/symbols")["data"]
+    cfg = d.get("contractConfig", d)
+    out = {}
+    for c in cfg.get("perpetualContract", []):
+        sym = c.get("symbol") or c.get("crossSymbolName") or ""
+        if sym:
+            out[sym.split("-")[0].replace("USDT", "").upper()] = False
+    return out
+
+# Variational та LBank: автоматичного підключення поки немає — додавай тікери вручну в tickers.json -> manual_listings
+FETCHERS = {"Binance": binance, "GRVT": grvt, "ApeX": apex}
 
 
 def yahoo_event(ysym, today):
@@ -73,12 +83,14 @@ def main():
             print(name, "ПОМИЛКА (беру з кешу):", e)
             listings[name] = cache.get(name, {})
             stale.append(name)
-    json.dump(listings, open(cache_path, "w"))
+    for name, syms in cfg.get("manual_listings", {}).items():
+        listings.setdefault(name, {}).update({x.upper(): False for x in syms})
+    json.dump({k: v for k, v in listings.items() if k in FETCHERS}, open(cache_path, "w"))
 
     # універсум: підтверджені акції Binance/Hyperliquid + власний список
     universe = set(cfg.get("extra_symbols", [])) | set(cfg["map"])
-    for n in ("Binance", "Hyperliquid"):
-        universe |= {s for s, ok in listings.get(n, {}).items() if ok}
+    universe |= {s for s, ok in listings.get("Binance", {}).items() if ok}
+    universe -= set(cfg.get("blocklist", []))
 
     today = dt.datetime.now(dt.timezone.utc).date()
     events, unmapped = [], []
@@ -89,7 +101,7 @@ def main():
         except Exception as e:
             ev = None
         time.sleep(0.4)
-        if not ev:
+        if not ev or (ev["yield"] or 0) < cfg.get("min_yield_percent", 1.0):
             continue
         where = [{"name": n, "pays": pol["exchanges"].get(n, {}).get("pays", "unknown")}
                  for n, m in listings.items() if sym in m]

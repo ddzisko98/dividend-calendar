@@ -42,6 +42,13 @@ header p{margin:8px 0 0;color:var(--mute);max-width:62ch}
 .tools{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:26px 0 8px}
 .tools label{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:14px}
 select,input[type=number]{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit}
+.an{color:var(--accent);font-size:11px;margin-left:4px;vertical-align:1px}
+.legend b.an{font-size:13px;margin:0}
+#pop .anns{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:13px}
+#pop .anns a{display:block;margin-top:6px;color:var(--ink);text-decoration:none;line-height:1.35}
+#pop .anns a:hover{color:var(--accent)}
+#pop .anns small{display:block;color:var(--mute)}
+#pop .anns .none-ex{margin:4px 0 0}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--mute);font-size:13px;margin:0 0 16px}
 
 .monthbar{display:flex;align-items:center;gap:12px;margin:8px 0 12px}
@@ -84,7 +91,7 @@ a.ex:hover{border-color:var(--accent)}
 .ex .s{font-weight:700}
 .ex.yes .s{color:var(--accent)} .ex.no .s{color:var(--no)} .ex.none .s{color:var(--mute)}
 
-#pop{position:fixed;z-index:20;width:300px;max-width:calc(100vw - 20px);padding:16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);display:none}
+#pop{position:fixed;z-index:20;width:340px;max-width:calc(100vw - 20px);padding:16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);display:none}
 #pop.on{display:block}
 #pop .h{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 #pop .h b{font-size:20px}
@@ -125,7 +132,7 @@ footer{margin-top:36px;color:var(--mute);font-size:13px;max-width:70ch}
 <div class="page">
   <header>
     <h1>Календар дивідендів</h1>
-    <p>Акції та ETF, які торгуються як безстрокові ф'ючерси на Binance. Дата — ex-dividend: щоб отримати дивідендну корекцію, позицію треба тримати до неї.</p>
+    <p>Акції та ETF, які торгуються як безстрокові ф'ючерси на Binance, Bitget, Bybit і OKX. Дата — ex-dividend: щоб отримати дивідендну корекцію, позицію треба тримати до неї.</p>
     <p id="gen"></p>
     <div id="warn"></div>
   </header>
@@ -137,11 +144,14 @@ footer{margin-top:36px;color:var(--mute);font-size:13px;max-width:70ch}
 
   <div class="tools">
     <label>Від, % за виплату <input id="miny" type="number" step="0.1" min="0" value="0" style="width:84px"></label>
+    <label>Біржа <select id="exsel"><option value="">Усі</option></select></label>
     <label><input id="noest" type="checkbox"> Лише підтверджені дати</label>
+    <label><input id="onlyann" type="checkbox"> Лише з анонсом біржі</label>
   </div>
   <div class="legend">
     <span><b style="color:var(--est)">~</b> дату не оголошено, це оцінка за історією виплат</span>
     <span><b>≈</b> дата підтверджена, але суму ще не оголошено: взято останню виплату</span>
+    <span><b class="an">●</b> біржа вже опублікувала анонс про цей дивіденд</span>
   </div>
 
   <div class="monthbar"><button id="prev" aria-label="Попередній місяць">‹</button><b id="title"></b><button id="next2" aria-label="Наступний місяць">›</button></div>
@@ -152,7 +162,7 @@ footer{margin-top:36px;color:var(--mute);font-size:13px;max-width:70ch}
     <div id="rows"></div>
   </section>
 
-  <footer>Суми беруться з останньої виплати і можуть відрізнятися від наступної. Біржі змінюють правила, тому перед угодою перевір специфікацію контракту.</footer>
+  <footer>Суми беруться з останньої виплати і можуть відрізнятися від наступної. Біржі змінюють правила, тому перед угодою перевір специфікацію контракту. Позначка анонсу ставиться, якщо в заголовку анонсу біржі є тікер і слово dividend, тому відкрий анонс і звір дату та суму.</footer>
 </div>
 
 <div id="pop" role="dialog" aria-label="Деталі дивіденду"></div>
@@ -173,14 +183,23 @@ let D,cur=new Date();cur.setDate(1);
 fetch("data.json?"+Date.now()).then(r=>r.json()).then(d=>{D=d;init()}).catch(()=>{$("gen").textContent="Не вдалося завантажити дані. Оновіть сторінку за хвилину."});
 
 const URLS={Binance:"https://www.binance.com/en/futures/{T}USDT"};
-function link(name,sym){const p=D.policies&&D.policies.exchanges&&D.policies.exchanges[name];const u=(p&&p.url)||URLS[name];return u?u.replace("{T}",encodeURIComponent(sym)):""}
+function link(name,sym){const p=D.policies&&D.policies.exchanges&&D.policies.exchanges[name];const u=(p&&p.url)||URLS[name];return u?u.replace("{T}",encodeURIComponent(sym)).replace("{t}",encodeURIComponent(sym.toLowerCase())):""}
+const anns=e=>e.announcements||[];
+/* Bitget нараховує дивіденди лише на окремі акції США: ETF та не-американські тікери під правило не підпадають */
+function exPays(e,x){const p=D.policies&&D.policies.exchanges&&D.policies.exchanges[x.name];
+  if(p&&p.scope==="us_single_stocks"&&(e.maybeEtf||(e.yahoo||"").includes(".")))return "no";return pays(x.pays)}
+const annBy=e=>[...new Set(anns(e).map(a=>a.ex))];
+const annDot=(e,name)=>{const l=anns(e).filter(a=>!name||a.ex===name);return l.length?`<span class="an" title="${esc("Анонс: "+[...new Set(l.map(a=>a.ex))].join(", "))}">●</span>`:""};
 function note(name){return (D.policies&&D.policies.exchanges&&D.policies.exchanges[name]&&D.policies.exchanges[name].note)||""}
 
 function init(){
   $("gen").textContent="Дані оновлено "+D.generated;
   if((D.kept_from_previous||[]).length)$("warn").insertAdjacentHTML("beforeend",`<div class="warn">Не вдалося оновити дані для: ${esc(D.kept_from_previous.join(", "))}. Показано попередні значення.</div>`);
   if((D.stale_exchanges||[]).length)$("warn").insertAdjacentHTML("beforeend",`<div class="warn">Не вдалося оновити списки: ${esc(D.stale_exchanges.join(", "))}. Показано попередні дані.</div>`);
-  D.events=D.events.filter(e=>e.exchanges.some(x=>x.name==="Binance"));
+  D.events=D.events.filter(e=>e.exchanges.length);
+  const cnt={};D.events.forEach(e=>e.exchanges.forEach(x=>cnt[x.name]=(cnt[x.name]||0)+1));
+  Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).forEach(n=>$("exsel").insertAdjacentHTML("beforeend",`<option>${esc(n)}</option>`));
+  if((D.announcements_failed||[]).length)$("warn").insertAdjacentHTML("beforeend",`<div class="warn">Не вдалося отримати анонси: ${esc(D.announcements_failed.join(", "))}. Позначки анонсів для цих бірж можуть бути неповними.</div>`);
   const up=D.events.filter(e=>e.date>=TODAY);
   const first=up[0]||D.events[0];
   if(first){const f=new Date(first.date);cur=new Date(f.getFullYear(),f.getMonth(),1)}
@@ -189,15 +208,16 @@ function init(){
 
 function filt(){
   const m=parseFloat($("miny").value)||0;
-  return D.events.filter(e=>((e.yield||0)>=m)&&!($("noest").checked&&e.estimated));
+  const ex=$("exsel").value;
+  return D.events.filter(e=>((e.yield||0)>=m)&&!($("noest").checked&&e.estimated)&&(!ex||e.exchanges.some(x=>x.name===ex))&&!($("onlyann").checked&&!anns(e).length));
 }
 
 function days(from,to){return Math.round((new Date(to)-new Date(from))/864e5)}
 function when(date){const n=days(TODAY,date);return n===0?"сьогодні":n===1?"завтра":n>1?`через ${n} дн.`:`${-n} дн. тому`}
 
 function chips(e,asLinks){
-  return e.exchanges.map(x=>{const p=pays(x.pays),u=asLinks?link(x.name,e.symbol):"";
-    const inner=`<span class="s">${SYM[p]}</span>${esc(x.name)}`,t=`${x.name}: ${WORD[p]}. ${note(x.name)}`;
+  return e.exchanges.map(x=>{const p=exPays(e,x),u=asLinks?link(x.name,e.symbol):"";
+    const inner=`<span class="s">${SYM[p]}</span>${esc(x.name)}${annDot(e,x.name)}`,t=`${x.name}: ${WORD[p]}. ${note(x.name)}`;
     return u?`<a class="ex ${p}" href="${esc(u)}" target="_blank" rel="noopener" title="${esc(t)}">${inner}</a>`:`<span class="ex ${p}" title="${esc(t)}">${inner}</span>`}).join("")||"–";
 }
 
@@ -216,15 +236,15 @@ function render(){
   for(let d=1;d<=dim;d++){
     const key=`${pre}-${String(d).padStart(2,"0")}`;
     h+=`<div class="day${key===TODAY?" today":""}"><div class="n">${d}</div>`+
-      ev.filter(e=>e.date===key).map(e=>`<button class="ev${e.estimated?" est":""}" data-id="${esc(e.symbol+"|"+e.date)}" aria-expanded="false"><span class="row"><b>${e.estimated?"~":""}${esc(e.symbol)}</b><span class="pc">${e.yield!=null?((!e.estimated&&e.amountSource!=="declared")?"≈":"")+e.yield+"%":""}</span></span><i style="width:${Math.min(100,(e.yield||0)*40)}%"></i></button>`).join("")+`</div>`;
+      ev.filter(e=>e.date===key).map(e=>`<button class="ev${e.estimated?" est":""}" data-id="${esc(e.symbol+"|"+e.date)}" aria-expanded="false"><span class="row"><b>${e.estimated?"~":""}${esc(e.symbol)}${annDot(e)}</b><span class="pc">${e.yield!=null?((!e.estimated&&e.amountSource!=="declared")?"≈":"")+e.yield+"%":""}</span></span><i style="width:${Math.min(100,(e.yield||0)*40)}%"></i></button>`).join("")+`</div>`;
   }
   $("cal").innerHTML=h;
 
   const month=ev.filter(e=>e.date.startsWith(pre)).sort((a,b)=>a.date.localeCompare(b.date)||(b.yield||0)-(a.yield||0));
   $("ltitle").textContent="Виплати: "+MN[m].toLowerCase();
   $("rows").innerHTML=month.length?
-    `<div class="lrow head"><span>Ex-дата</span><span>Тікер</span><span>Компанія</span><span>Сума</span><span>За виплату</span><span>Річних</span><span>Binance</span></div>`+
-    month.map(e=>`<div class="lrow"><span>${e.estimated?"~":""}${e.date}${e.estimated?`<span class="est-tag">оцінка</span>`:""}</span><span class="tk">${e.exchanges.some(x=>x.name==="Binance")?`<a href="${esc(link("Binance",e.symbol))}" target="_blank" rel="noopener" title="Відкрити на Binance">${esc(e.symbol)}</a>`:esc(e.symbol)}</span><span>${esc(e.name)}</span><span data-l="Сума">${e.amount!=null?e.amount+" "+esc(e.currency)+`<small class="srcn">${e.amountSource==="declared"?"оголошена":e.estimated?"торішня":"остання виплата"}</small>`:"–"}</span><span data-l="За виплату">${e.yield!=null?e.yield+"%":"–"}</span><span data-l="Річних">${e.annualYield!=null?e.annualYield+"%":"–"}</span><span class="c-ex"><a class="ex" href="${esc(link("Binance",e.symbol))}" target="_blank" rel="noopener">${esc(e.symbol)}USDT</a></span></div>`).join(""):
+    `<div class="lrow head"><span>Ex-дата</span><span>Тікер</span><span>Компанія</span><span>Сума</span><span>За виплату</span><span>Річних</span><span>Біржі</span></div>`+
+    month.map(e=>`<div class="lrow"><span>${e.estimated?"~":""}${e.date}${e.estimated?`<span class="est-tag">оцінка</span>`:""}</span><span class="tk">${(()=>{const x=e.exchanges.find(z=>z.name==="Binance")||e.exchanges[0],u=x&&link(x.name,e.symbol);return u?`<a href="${esc(u)}" target="_blank" rel="noopener" title="Відкрити на ${esc(x.name)}">${esc(e.symbol)}</a>`:esc(e.symbol)})()}</span><span>${esc(e.name)}</span><span data-l="Сума">${e.amount!=null?e.amount+" "+esc(e.currency)+`<small class="srcn">${e.amountSource==="declared"?"оголошена":e.estimated?"торішня":"остання виплата"}</small>`:"–"}</span><span data-l="За виплату">${e.yield!=null?e.yield+"%":"–"}</span><span data-l="Річних">${e.annualYield!=null?e.annualYield+"%":"–"}</span><span class="c-ex">${chips(e,true)}</span></div>`).join(""):
     `<div class="empty">У цьому місяці немає виплат за обраними фільтрами. Спробуйте інший місяць або зніміть фільтр.</div>`;
 }
 
@@ -233,16 +253,17 @@ const pop=$("pop");let anchor=null,hideT=null,showT=null,pinned=false;
 function show(btn){
   const [sym,date]=btn.dataset.id.split("|"),e=D.events.find(x=>x.symbol===sym&&x.date===date);if(!e)return;
   clearTimeout(hideT);if(anchor)anchor.setAttribute("aria-expanded","false");anchor=btn;btn.setAttribute("aria-expanded","true");
-  const links=e.exchanges.map(x=>{const p=pays(x.pays),u=link(x.name,e.symbol);
-    const body=`<span><b>${esc(x.name)}</b></span><span>${SYM[p]} ${WORD[p]}</span>`;
+  const links=e.exchanges.map(x=>{const p=exPays(e,x),u=link(x.name,e.symbol),ann=anns(e).some(a=>a.ex===x.name);
+    const body=`<span><b>${esc(x.name)}</b></span><span>${SYM[p]} ${WORD[p]}${ann?` <span class="an" title="Біржа опублікувала анонс">●</span> анонс`:""}</span>`;
     return u?`<a class="lk ${p}" href="${esc(u)}" target="_blank" rel="noopener" title="${esc(note(x.name))}">${body}</a>`:`<div class="lk ${p}">${body}</div>`}).join("");
+  const al=anns(e).slice().sort((x,y)=>y.ts-x.ts);
+  const annBox=`<div class="anns"><b>Анонси бірж</b>`+(al.length?al.map(a=>`<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.title)}<small>${esc(a.ex)} · ${new Date(a.ts*1000).toISOString().slice(0,10)}</small></a>`).join(""):`<p class="none-ex">Анонсів бірж по цій акції не знайдено. Це не гарантує, що їх не було: перевір на самій біржі.</p>`)+`</div>`;
   const ys=e.yahoo||e.symbol,us=/^[A-Za-z]{1,5}$/.test(ys);
   const ver=`<div class="ver">Перевірити вручну: ${us?`<a href="https://www.nasdaq.com/market-activity/stocks/${esc(ys.toLowerCase())}/dividend-history" target="_blank" rel="noopener">Nasdaq</a> `:""}<a href="https://finance.yahoo.com/quote/${encodeURIComponent(ys)}/history/?filter=div" target="_blank" rel="noopener">Yahoo</a> <a href="https://www.google.com/search?hl=uk&lr=lang_uk&q=${encodeURIComponent("Дата ex-dividend і сума наступного дивіденду "+e.name+" ("+e.symbol+")")}" target="_blank" rel="noopener">Google</a></div>`;
   pop.innerHTML=`<div class="h"><b>${esc(e.symbol)}</b><span class="nm">${esc(e.date)}<button class="x" aria-label="Закрити">×</button></span></div><div class="nm">${esc(e.name)}</div>`+
     `<dl><dt>${SRC(e)}</dt><dd>${e.amount!=null?e.amount+" "+esc(e.currency):"–"}</dd><dt>Джерело дати</dt><dd>${DSRC[e.dateSource]||"–"}</dd><dt>За виплату (за поточною ціною)</dt><dd>${e.yield!=null?e.yield+"%":"–"}</dd><dt>Річних (прогноз)</dt><dd>${e.annualYield!=null?e.annualYield+"%":"–"}</dd></dl>`+
     (e.estimated?`<p class="est-note">Дату ще не оголошено. Це оцінка за історією виплат, точність кілька днів.${e.basis&&e.basis.length?`<br>Останні ex-дати: ${e.basis.slice().reverse().map(esc).join(", ")}`:""}</p>`:"")+
-    (e.exchanges.some(x=>x.name==="Binance")?`<a class="go" href="${esc(link("Binance",e.symbol))}" target="_blank" rel="noopener">Відкрити ${esc(e.symbol)}USDT на Binance</a>`:"")+
-    ver;
+    `<div class="lks">${links}</div>`+annBox+ver;
   pop.classList.add("on");pop.classList.toggle("pin",pinned);place();
 }
 /* вікно стикається з плиткою без зазору, тож курсор переходить у нього напряму */
@@ -277,7 +298,7 @@ addEventListener("scroll",place,{passive:true});addEventListener("resize",place)
 
 $("prev").onclick=()=>{cur.setMonth(cur.getMonth()-1);hide();render()};
 $("next2").onclick=()=>{cur.setMonth(cur.getMonth()+1);hide();render()};
-$("noest").onchange=$("miny").oninput=()=>{hide();render()};
+$("noest").onchange=$("onlyann").onchange=$("exsel").onchange=$("miny").oninput=()=>{hide();render()};
 </script>
 </body>
 </html>

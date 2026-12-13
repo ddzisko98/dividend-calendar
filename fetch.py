@@ -53,7 +53,7 @@ def apex():
     return out
 
 # Variational та LBank: автоматичного підключення поки немає — додавай тікери вручну в tickers.json -> manual_listings
-FETCHERS = {"Binance": binance, "GRVT": grvt, "ApeX": apex}
+FETCHERS = {"Binance": binance}
 
 
 def nasdaq_calendar(days=45):
@@ -192,12 +192,15 @@ def yahoo_event(ysym, today, nas=None, trace=None, est_days=None):
 
     # 1) дешева перевірка: чи існує тікер (одна історія цін). Немає ціни — не акція/не існує, далі не тратимо час.
     price, currency = None, None
-    try:
-        h = t.history(period="5d")
-        if len(h):
-            price = float(h["Close"].iloc[-1])
-    except Exception:
-        pass
+    for attempt in range(3):  # Yahoo іноді відмовляє через ліміти запитів: пробуємо ще, а не губимо тікер
+        try:
+            h = t.history(period="5d")
+            if len(h):
+                price = float(h["Close"].iloc[-1])
+                break
+        except Exception:
+            pass
+        time.sleep(1.5 * (attempt + 1))
     tr.append(f"price={price}")
     if not price:
         return None
@@ -322,12 +325,26 @@ def main():
         print("УВАГА: не встигли обробити", skipped, "тікерів (ліміт часу)")
     print("Оброблено тікерів:", len(results))
 
+    # якщо запит до Yahoo/Nasdaq збійнув (а не «дивідендів немає»), лишаємо подію з минулого запуску
+    prev = {}
+    try:
+        for pe in json.load(open(P("site", "data.json"))).get("events", []):
+            prev[pe["symbol"]] = pe
+    except Exception:
+        pass
+    kept = []
     for sym, ysym, ev, trace in results:
+        failed = any(("ПОМИЛКА" in x) or x == "price=None" or x == "час вичерпано" for x in trace)
+        if not ev and failed and sym in prev and prev[sym].get("date", "") >= today.isoformat():
+            ev = {k: v for k, v in prev[sym].items() if k not in ("symbol", "yahoo", "exchanges")}
+            kept.append(sym)
         if not ev or (ev["yield"] or 0) < cfg.get("min_yield_percent", 1.0):
             continue
         where = [{"name": n, "pays": pol["exchanges"].get(n, {}).get("pays", "none")}
                  for n, m in listings.items() if sym in m]
         events.append({"symbol": sym, "yahoo": ysym, **ev, "exchanges": where})
+    if kept:
+        print("Yahoo/Nasdaq збійнули, лишив минулі дані для:", ", ".join(kept))
     # ручні події з tickers.json -> manual_events (коли жодне джерело не знає дату)
     for m in cfg.get("manual_events", []):
         sym = m["symbol"].upper()

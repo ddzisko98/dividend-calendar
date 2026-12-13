@@ -562,7 +562,10 @@ def main():
             v = m[sym]
             if n != "Binance" and not (v is True or (v is None and bin_l.get(sym) is True)):
                 continue   # крипта з таким самим тікером (LTC, STX…), а не акція
-            res.append({"name": n, "pays": pol["exchanges"].get(n, {}).get("pays", "none")})
+            pays_ = pol["exchanges"].get(n, {}).get("pays", "none")
+            if n == "Binance" and sym in set(cfg.get("binance_no_adjust", [])):
+                pays_ = "no"   # плечові та крипто-ETF Binance не коригує
+            res.append({"name": n, "pays": pays_})
         return res
 
     ann_items, ann_failed = collect_announcements(cfg, today)

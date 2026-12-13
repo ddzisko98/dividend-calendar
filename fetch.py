@@ -55,17 +55,34 @@ FETCHERS = {"Binance": binance, "GRVT": grvt, "ApeX": apex}
 
 
 def yahoo_event(ysym, today):
-    info = yf.Ticker(ysym).info
+    t = yf.Ticker(ysym)
+    info = t.info
     if info.get("quoteType") not in ("EQUITY", "ETF"):
         return None
-    price = info.get("currentPrice") or info.get("regularMarketPrice")
+    price = info.get("currentPrice") or info.get("regularMarketPrice") or info.get("navPrice")
+    if not price:
+        return None
+    d = None
     exd = info.get("exDividendDate")
-    if not price or not exd:
+    if exd:
+        d = dt.datetime.fromtimestamp(exd, dt.timezone.utc).date()
+    else:  # деякі ETF не мають цього поля в info — пробуємо календар
+        try:
+            v = (t.calendar or {}).get("Ex-Dividend Date")
+            if v:
+                d = v if isinstance(v, dt.date) else dt.date.fromisoformat(str(v)[:10])
+        except Exception:
+            pass
+    if not d or d < today:
         return None
-    d = dt.datetime.fromtimestamp(exd, dt.timezone.utc).date()
-    if d < today:
-        return None
-    last, annual = info.get("lastDividendValue"), info.get("dividendRate")
+    last = info.get("lastDividendValue")
+    if not last:  # для ETF цього поля часто немає — беремо останню виплату з історії
+        try:
+            hist = t.dividends
+            last = float(hist.iloc[-1]) if len(hist) else None
+        except Exception:
+            last = None
+    annual = info.get("dividendRate") or info.get("trailingAnnualDividendRate")
     return {"date": d.isoformat(), "name": info.get("shortName"), "currency": info.get("currency"),
             "amount": last, "annual": annual, "price": price,
             "yield": round(last / price * 100, 3) if last else None,
@@ -105,6 +122,8 @@ def main():
         except Exception as e:
             ev = None
         time.sleep(0.4)
+        if sym in cfg.get("debug_symbols", []):
+            print("DEBUG", sym, ysym, "->", ev)
         if not ev or (ev["yield"] or 0) < cfg.get("min_yield_percent", 1.0):
             continue
         where = [{"name": n, "pays": pol["exchanges"].get(n, {}).get("pays", "unknown")}

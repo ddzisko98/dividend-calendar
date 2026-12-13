@@ -86,6 +86,37 @@ def nasdaq_calendar(days=45):
     return out
 
 
+def massive_calendar(days=45):
+    """Основне джерело (якщо є ключ MASSIVE_API_KEY): офіційний API дивідендів з оголошеними датами та сумами."""
+    key = os.environ.get("MASSIVE_API_KEY", "").strip()
+    if not key:
+        print("Massive: ключа немає, пропускаю")
+        return {}
+    today = dt.datetime.now(dt.timezone.utc).date()
+    end = today + dt.timedelta(days=days)
+    url = ("https://api.massive.com/stocks/v1/dividends?ex_dividend_date.gte=%s&ex_dividend_date.lte=%s"
+           "&sort=ex_dividend_date.asc&limit=5000&apiKey=%s" % (today.isoformat(), end.isoformat(), key))
+    out = {}
+    try:
+        for page in range(8):
+            d = http(url)
+            for r in d.get("results") or []:
+                sym = (r.get("ticker") or "").strip().upper()
+                exd = r.get("ex_dividend_date")
+                if sym and exd and sym not in out:
+                    out[sym] = {"date": exd, "amount": r.get("cash_amount"), "annual": None, "name": None,
+                                "src": "massive", "pay_date": r.get("pay_date")}
+            nxt = d.get("next_url")
+            if not nxt:
+                break
+            url = nxt + ("" if "apiKey=" in nxt else ("&" if "?" in nxt else "?") + "apiKey=" + key)
+            time.sleep(13)  # безкоштовний ліміт: 5 запитів на хвилину
+    except Exception as e:
+        print("Massive ПОМИЛКА:", str(e).replace(key, "***")[:200])
+    print("Massive:", len(out), "тікерів")
+    return out
+
+
 def _num(x):
     try:
         return float(str(x).replace("$", "").replace(",", "").strip())
@@ -218,15 +249,19 @@ def yahoo_event(ysym, today, nas=None, trace=None, est_days=None):
         return None
     currency = info.get("currency")
 
-    d = None
+    d, dsrc = None, None
     exd = info.get("exDividendDate")
     if exd:
         d = dt.datetime.fromtimestamp(exd, dt.timezone.utc).date()
+        dsrc = "yahoo"
         tr.append(f"yahoo.info date={d}")
     if d and d < today:
         tr.append(f"yahoo date {d} вже минула")
-    if (not d or d < today) and nas:
-        d = dt.date.fromisoformat(nas["date"])
+    if nas and nas.get("src") == "massive":
+        d, dsrc = dt.date.fromisoformat(nas["date"]), "massive"
+        tr.append(f"massive date={d}")
+    elif (not d or d < today) and nas:
+        d, dsrc = dt.date.fromisoformat(nas["date"]), "nasdaq"
         tr.append(f"nasdaq.calendar date={d}")
     # Nasdaq по тікеру — лише для ETF / коли Yahoo не дав довідку (інакше це сотні зайвих запитів)
     if (not d or d < today) and (info_failed or qt == "ETF") and ysym.isalpha() and len(ysym) <= 5:
@@ -234,14 +269,17 @@ def yahoo_event(ysym, today, nas=None, trace=None, est_days=None):
         tr.append(f"nasdaq.symbol={n2}")
         if n2:
             nas = n2
-            d = dt.date.fromisoformat(n2["date"])
+            d, dsrc = dt.date.fromisoformat(n2["date"]), "nasdaq"
     estimated = False
-    pays = info_failed or (info.get("dividendRate") or info.get("trailingAnnualDividendRate") or 0) > 0
+    # Yahoo для ETF інколи віддає довідку без dividendRate (а інколи 404), тому «платить?» перевіряємо кількома ознаками
+    pays = (info_failed or qt == "ETF"
+            or (info.get("dividendRate") or info.get("trailingAnnualDividendRate") or info.get("dividendYield")
+                or info.get("trailingAnnualDividendYield") or info.get("lastDividendValue") or 0) > 0)
     if (not d or d < today) and est_days and pays:
         e = estimate_from_history(t, today, est_days)
         tr.append(f"estimate={e}; історія виплат={[str(x) for x in hist_dates(t)[-4:]]}")
         if e:
-            d, estimated = e, True
+            d, estimated, dsrc = e, True, "estimate"
     if not d or d < today:
         return None
 
@@ -249,7 +287,7 @@ def yahoo_event(ysym, today, nas=None, trace=None, est_days=None):
     source = "estimate" if estimated else "last"
     if nas and nas.get("amount") and d.isoformat() == nas["date"] and not estimated:
         last, source = nas["amount"], "declared"
-    elif not estimated and ysym.isalpha() and len(ysym) <= 5:
+    elif not estimated and dsrc != "massive" and ysym.isalpha() and len(ysym) <= 5:
         # дата підтверджена, а оголошеної суми ще немає: питаємо Nasdaq по тікеру
         n3 = nasdaq_symbol(ysym, today)
         tr.append(f"nasdaq.amount={n3}")
@@ -263,7 +301,7 @@ def yahoo_event(ysym, today, nas=None, trace=None, est_days=None):
             last = None
     annual = info.get("dividendRate") or info.get("trailingAnnualDividendRate") or (nas or {}).get("annual")
     basis = [x.isoformat() for x in hist_dates(t)[-4:]] if estimated else None
-    return {"estimated": estimated, "basis": basis, "date": d.isoformat(), "name": info.get("shortName") or (nas or {}).get("name") or ysym,
+    return {"estimated": estimated, "basis": basis, "dateSource": dsrc, "date": d.isoformat(), "name": info.get("shortName") or (nas or {}).get("name") or ysym,
             "currency": currency or "USD",
             "amount": last, "amountSource": source, "annual": annual, "price": price,
             "yield": round(last / price * 100, 3) if (last and price) else None,
@@ -298,10 +336,12 @@ def main():
 
     today = dt.datetime.now(dt.timezone.utc).date()
     nas_all = nasdaq_calendar(int(cfg.get("days_ahead", 45)))
+    nas_all.update(massive_calendar(int(cfg.get("days_ahead", 45))))  # Massive має пріоритет над Nasdaq
     events, unmapped = [], []
     est_days = int(cfg.get("days_ahead", 45)) if cfg.get("estimate_unconfirmed", True) else None
     deadline = time.time() + int(cfg.get("time_budget_sec", 600))
     dbg = cfg.get("debug_symbols", ["EWY"])
+    diag = {}
 
     def work(sym):
         ysym = cfg["map"].get(sym, sym)
@@ -315,6 +355,7 @@ def main():
             trace.append("ПОМИЛКА " + repr(e)[:80])
         if sym in dbg:
             print("DEBUG", sym, ysym, "|", " ; ".join(trace), "->", ev, flush=True)
+            diag[sym] = " ; ".join(trace)
         return sym, ysym, ev, trace
 
     from concurrent.futures import ThreadPoolExecutor
@@ -374,7 +415,8 @@ def main():
 
     events.sort(key=lambda e: (e["date"], e["symbol"]))
     out = {"generated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
-           "stale_exchanges": stale, "policies": pol, "events": events, "no_dividend_or_unmapped": unmapped}
+           "stale_exchanges": stale, "policies": pol, "events": events, "no_dividend_or_unmapped": unmapped,
+           "kept_from_previous": kept, "diagnostics": diag}
     json.dump(out, open(P("site", "data.json"), "w"), ensure_ascii=False, indent=1)
     print("Подій:", len(events))
 

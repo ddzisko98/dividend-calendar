@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Збирає дивіденди та біржі -> site/data.json. Запуск: python fetch.py"""
 import json, os, time, datetime as dt, urllib.request
+import logging
 import yfinance as yf
+logging.getLogger("yfinance").setLevel(logging.CRITICAL)
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 P = lambda *a: os.path.join(ROOT, *a)
@@ -166,48 +168,55 @@ def estimate_from_history(t, today, horizon):
 
 
 def yahoo_event(ysym, today, nas=None, trace=None, est_days=None):
-    """Джерела по черзі: Yahoo info -> Yahoo calendar -> Nasdaq (календар дня) -> Nasdaq (по тікеру)."""
+    """Джерела по черзі: Yahoo -> календар Nasdaq (день) -> Nasdaq (по тікеру, для ETF) -> оцінка за історією."""
     tr = trace if trace is not None else []
     t = yf.Ticker(ysym)
-    try:  # для ETF Yahoo часто відповідає 404 "No fundamentals data" — тоді працюємо без info
+
+    # 1) дешева перевірка: чи існує тікер (одна історія цін). Немає ціни — не акція/не існує, далі не тратимо час.
+    price, currency = None, None
+    try:
+        h = t.history(period="5d")
+        if len(h):
+            price = float(h["Close"].iloc[-1])
+    except Exception:
+        pass
+    tr.append(f"price={price}")
+    if not price:
+        return None
+
+    # 2) довідкові дані (для ETF Yahoo часто дає 404 "No fundamentals data" — тоді info порожній)
+    try:
         info = t.info or {}
     except Exception as e:
         info = {}
-        tr.append("yahoo.info: " + str(e)[:60])
+        tr.append("yahoo.info: " + str(e)[:50])
+    info_failed = not info
     qt = info.get("quoteType")
     if qt and qt not in ("EQUITY", "ETF"):
         tr.append("quoteType=" + str(qt))
         return None
-
-    price, currency = get_price(t, info)
-    tr.append(f"price={price}")
+    currency = info.get("currency")
 
     d = None
     exd = info.get("exDividendDate")
     if exd:
         d = dt.datetime.fromtimestamp(exd, dt.timezone.utc).date()
         tr.append(f"yahoo.info date={d}")
-    if not d:
-        try:
-            v = (t.calendar or {}).get("Ex-Dividend Date")
-            if v:
-                d = v if isinstance(v, dt.date) else dt.date.fromisoformat(str(v)[:10])
-                tr.append(f"yahoo.calendar date={d}")
-        except Exception as e:
-            tr.append("yahoo.calendar: " + str(e)[:60])
     if d and d < today:
         tr.append(f"yahoo date {d} вже минула")
     if (not d or d < today) and nas:
         d = dt.date.fromisoformat(nas["date"])
         tr.append(f"nasdaq.calendar date={d}")
-    if (not d or d < today) and ysym.isalpha() and len(ysym) <= 5:
+    # Nasdaq по тікеру — лише для ETF / коли Yahoo не дав довідку (інакше це сотні зайвих запитів)
+    if (not d or d < today) and (info_failed or qt == "ETF") and ysym.isalpha() and len(ysym) <= 5:
         n2 = nasdaq_symbol(ysym, today)
         tr.append(f"nasdaq.symbol={n2}")
         if n2:
             nas = n2
             d = dt.date.fromisoformat(n2["date"])
     estimated = False
-    if (not d or d < today) and est_days:
+    pays = info_failed or (info.get("dividendRate") or info.get("trailingAnnualDividendRate") or 0) > 0
+    if (not d or d < today) and est_days and pays:
         e = estimate_from_history(t, today, est_days)
         tr.append(f"estimate={e}")
         if e:
@@ -259,18 +268,33 @@ def main():
     today = dt.datetime.now(dt.timezone.utc).date()
     nas_all = nasdaq_calendar(int(cfg.get("days_ahead", 45)))
     events, unmapped = [], []
-    for sym in sorted(universe):
+    est_days = int(cfg.get("days_ahead", 45)) if cfg.get("estimate_unconfirmed", True) else None
+    deadline = time.time() + int(cfg.get("time_budget_sec", 600))
+    dbg = cfg.get("debug_symbols", ["EWY"])
+
+    def work(sym):
         ysym = cfg["map"].get(sym, sym)
         trace = []
+        if time.time() > deadline:
+            return sym, ysym, None, ["час вичерпано"]
         try:
-            ev = yahoo_event(ysym, today, nas_all.get(ysym.upper()) or nas_all.get(sym), trace,
-                             int(cfg.get("days_ahead", 45)) if cfg.get("estimate_unconfirmed", True) else None)
+            ev = yahoo_event(ysym, today, nas_all.get(ysym.upper()) or nas_all.get(sym), trace, est_days)
         except Exception as e:
             ev = None
             trace.append("ПОМИЛКА " + repr(e)[:80])
-        time.sleep(0.4)
-        if sym in cfg.get("debug_symbols", ["EWY"]):
-            print("DEBUG", sym, ysym, "|", " ; ".join(trace), "->", ev)
+        if sym in dbg:
+            print("DEBUG", sym, ysym, "|", " ; ".join(trace), "->", ev, flush=True)
+        return sym, ysym, ev, trace
+
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=int(cfg.get("workers", 5))) as pool:
+        results = list(pool.map(work, sorted(universe)))
+    skipped = sum(1 for r in results if r[3] == ["час вичерпано"])
+    if skipped:
+        print("УВАГА: не встигли обробити", skipped, "тікерів (ліміт часу)")
+    print("Оброблено тікерів:", len(results))
+
+    for sym, ysym, ev, trace in results:
         if not ev or (ev["yield"] or 0) < cfg.get("min_yield_percent", 1.0):
             continue
         where = [{"name": n, "pays": pol["exchanges"].get(n, {}).get("pays", "unknown")}

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13 15:53 UTC",
+ "generated": "2026-12-13 16:10 UTC",
  "stale_exchanges": [],
  "policies": {
   "checked": "2026-12-13",
@@ -52,6 +52,7 @@
     "2026-09-23",
     "2026-12-02"
    ],
+   "dateSource": "estimate",
    "date": "2026-12-14",
    "name": "Lam Research Corporation",
    "currency": "USD",
@@ -73,6 +74,7 @@
    "yahoo": "META",
    "estimated": false,
    "basis": null,
+   "dateSource": "massive",
    "date": "2026-12-14",
    "name": "Meta Platforms, Inc.",
    "currency": "USD",
@@ -94,6 +96,7 @@
    "yahoo": "STRC",
    "estimated": false,
    "basis": null,
+   "dateSource": "massive",
    "date": "2026-12-14",
    "name": "Strategy Inc - Variable Rate Se",
    "currency": "USD",
@@ -120,6 +123,7 @@
     "2026-08-21",
     "2026-12-11"
    ],
+   "dateSource": "estimate",
    "date": "2026-12-14",
    "name": "Walmart Inc.",
    "currency": "USD",
@@ -141,11 +145,12 @@
    "yahoo": "BYD",
    "estimated": false,
    "basis": null,
+   "dateSource": "massive",
    "date": "2026-12-15",
    "name": "Boyd Gaming Corporation",
    "currency": "USD",
    "amount": 0.2,
-   "amountSource": "last",
+   "amountSource": "declared",
    "annual": 0.8,
    "price": 77.41999816894531,
    "yield": 0.258,
@@ -162,14 +167,15 @@
    "yahoo": "MRK",
    "estimated": false,
    "basis": null,
+   "dateSource": "massive",
    "date": "2026-12-15",
    "name": "Merck & Company, Inc.",
    "currency": "USD",
-   "amount": 0.85,
-   "amountSource": "last",
+   "amount": 0.88,
+   "amountSource": "declared",
    "annual": 3.52,
    "price": 139.1699981689453,
-   "yield": 0.611,
+   "yield": 0.632,
    "annualYield": 2.53,
    "exchanges": [
     {
@@ -183,11 +189,12 @@
    "yahoo": "STM",
    "estimated": false,
    "basis": null,
+   "dateSource": "massive",
    "date": "2026-12-15",
    "name": "STMicroelectronics N.V.",
    "currency": "USD",
    "amount": 0.09,
-   "amountSource": "last",
+   "amountSource": "declared",
    "annual": 0.36,
    "price": 41.290000915527344,
    "yield": 0.218,
@@ -204,15 +211,97 @@
    "yahoo": "DIS",
    "estimated": false,
    "basis": null,
+   "dateSource": "massive",
    "date": "2026-12-16",
    "name": "Walt Disney Company (The)",
    "currency": "USD",
-   "amount": 0.75,
-   "amountSource": "last",
+   "amount": 1.0,
+   "amountSource": "declared",
    "annual": 2.0,
    "price": 131.6999969482422,
-   "yield": 0.569,
+   "yield": 0.759,
    "annualYield": 1.52,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    }
+   ]
+  },
+  {
+   "symbol": "EWJ",
+   "yahoo": "EWJ",
+   "estimated": true,
+   "basis": [
+    "2024-12-17",
+    "2025-06-16",
+    "2025-12-16",
+    "2026-06-15"
+   ],
+   "dateSource": "estimate",
+   "date": "2026-12-16",
+   "name": "iShares MSCI Japan Index Fund",
+   "currency": "USD",
+   "amount": 0.501,
+   "amountSource": "estimate",
+   "annual": null,
+   "price": 87.2300033569336,
+   "yield": 0.574,
+   "annualYield": null,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    }
+   ]
+  },
+  {
+   "symbol": "EWT",
+   "yahoo": "EWT",
+   "estimated": true,
+   "basis": [
+    "2022-12-13",
+    "2023-12-20",
+    "2024-12-17",
+    "2025-12-16"
+   ],
+   "dateSource": "estimate",
+   "date": "2026-12-16",
+   "name": "iShares MSCI Taiwan ETF",
+   "currency": "USD",
+   "amount": 2.816,
+   "amountSource": "estimate",
+   "annual": null,
+   "price": 82.38999938964844,
+   "yield": 3.418,
+   "annualYield": null,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    }
+   ]
+  },
+  {
+   "symbol": "EWY",
+   "yahoo": "EWY",
+   "estimated": true,
+   "basis": [
+    "2022-12-13",
+    "2023-12-20",
+    "2024-12-17",
+    "2025-12-16"
+   ],
+   "dateSource": "estimate",
+   "date": "2026-12-16",
+   "name": "iShares MSCI South Korea ETF",
+   "currency": "USD",
+   "amount": 2.037,
+   "amountSource": "estimate",
+   "annual": null,
+   "price": 142.38999938964844,
+   "yield": 1.431,
+   "annualYield": null,
    "exchanges": [
     {
      "name": "Binance",
@@ -230,6 +319,7 @@
     "2026-06-15",
     "2026-09-15"
    ],
+   "dateSource": "estimate",
    "date": "2026-12-16",
    "name": "iShares Russell 2000 Index Fund",
    "currency": "USD",
@@ -256,6 +346,7 @@
     "2026-06-15",
     "2026-09-15"
    ],
+   "dateSource": "estimate",
    "date": "2026-12-16",
    "name": "iShares PHLX SOX Semiconductor ",
    "currency": "USD",
@@ -273,15 +364,43 @@
    ]
   },
   {
+   "symbol": "ARTY",
+   "yahoo": "ARTY",
+   "estimated": true,
+   "basis": [
+    "2023-12-20",
+    "2024-06-11",
+    "2024-12-17",
+    "2026-06-15"
+   ],
+   "dateSource": "estimate",
+   "date": "2026-12-17",
+   "name": "iShares Future AI & Tech ETF",
+   "currency": "USD",
+   "amount": 0.043,
+   "amountSource": "estimate",
+   "annual": null,
+   "price": 58.72999954223633,
+   "yield": 0.073,
+   "annualYield": null,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    }
+   ]
+  },
+  {
    "symbol": "CRM",
    "yahoo": "CRM",
    "estimated": false,
    "basis": null,
+   "dateSource": "massive",
    "date": "2026-12-17",
    "name": "Salesforce, Inc.",
    "currency": "USD",
    "amount": 0.44,
-   "amountSource": "last",
+   "amountSource": "declared",
    "annual": 1.76,
    "price": 164.5500030517578,
    "yield": 0.267,
@@ -303,6 +422,7 @@
     "2026-09-17",
     "2026-12-09"
    ],
+   "dateSource": "estimate",
    "date": "2026-12-18",
    "name": "Hewlett Packard Enterprise Comp",
    "currency": "USD",
@@ -329,6 +449,7 @@
     "2026-06-18",
     "2026-09-18"
    ],
+   "dateSource": "estimate",
    "date": "2026-12-18",
    "name": "State Street SPDR S&P 500 ETF T",
    "currency": "USD",
@@ -346,18 +467,46 @@
    ]
   },
   {
+   "symbol": "URNM",
+   "yahoo": "URNM",
+   "estimated": true,
+   "basis": [
+    "2021-12-28",
+    "2023-12-14",
+    "2024-12-12",
+    "2025-12-18"
+   ],
+   "dateSource": "estimate",
+   "date": "2026-12-18",
+   "name": "Sprott Uranium Miners ETF",
+   "currency": "USD",
+   "amount": 1.743,
+   "amountSource": "estimate",
+   "annual": null,
+   "price": 36.33000183105469,
+   "yield": 4.798,
+   "annualYield": null,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    }
+   ]
+  },
+  {
    "symbol": "AVGO",
    "yahoo": "AVGO",
    "estimated": false,
    "basis": null,
+   "dateSource": "massive",
    "date": "2026-12-21",
    "name": "Broadcom Inc.",
    "currency": "USD",
-   "amount": 0.65,
-   "amountSource": "last",
+   "amount": 0.72,
+   "amountSource": "declared",
    "annual": 2.88,
    "price": 350.79998779296875,
-   "yield": 0.185,
+   "yield": 0.205,
    "annualYield": 0.82,
    "exchanges": [
     {
@@ -376,6 +525,7 @@
     "2025-06-12",
     "2026-06-11"
    ],
+   "dateSource": "estimate",
    "date": "2026-12-21",
    "name": "Alibaba Group Holding Limited",
    "currency": "USD",
@@ -393,6 +543,33 @@
    ]
   },
   {
+   "symbol": "GDX",
+   "yahoo": "GDX",
+   "estimated": true,
+   "basis": [
+    "2022-12-19",
+    "2023-12-18",
+    "2024-12-23",
+    "2025-12-22"
+   ],
+   "dateSource": "estimate",
+   "date": "2026-12-22",
+   "name": "VanEck Gold Miners ETF",
+   "currency": "USD",
+   "amount": 0.633,
+   "amountSource": "estimate",
+   "annual": null,
+   "price": 78.86000061035156,
+   "yield": 0.803,
+   "annualYield": null,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    }
+   ]
+  },
+  {
    "symbol": "QQQ",
    "yahoo": "QQQ",
    "estimated": true,
@@ -402,6 +579,7 @@
     "2026-06-22",
     "2026-09-21"
    ],
+   "dateSource": "estimate",
    "date": "2026-12-22",
    "name": "Invesco QQQ Trust, Series 1",
    "currency": "USD",
@@ -419,19 +597,74 @@
    ]
   },
   {
+   "symbol": "SMH",
+   "yahoo": "SMH",
+   "estimated": true,
+   "basis": [
+    "2022-12-19",
+    "2023-12-18",
+    "2024-12-23",
+    "2025-12-22"
+   ],
+   "dateSource": "estimate",
+   "date": "2026-12-22",
+   "name": "VanEck Semiconductor ETF",
+   "currency": "USD",
+   "amount": 1.105,
+   "amountSource": "estimate",
+   "annual": null,
+   "price": 427.0299987792969,
+   "yield": 0.259,
+   "annualYield": null,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    }
+   ]
+  },
+  {
    "symbol": "VST",
    "yahoo": "VST",
    "estimated": false,
    "basis": null,
+   "dateSource": "massive",
    "date": "2026-12-22",
    "name": "Vistra Corp.",
    "currency": "USD",
-   "amount": 0.23,
-   "amountSource": "last",
+   "amount": 0.231,
+   "amountSource": "declared",
    "annual": 0.92,
    "price": 125.44999694824219,
-   "yield": 0.183,
+   "yield": 0.184,
    "annualYield": 0.73,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    }
+   ]
+  },
+  {
+   "symbol": "XBI",
+   "yahoo": "XBI",
+   "estimated": true,
+   "basis": [
+    "2025-06-23",
+    "2025-09-22",
+    "2025-12-22",
+    "2026-06-22"
+   ],
+   "dateSource": "estimate",
+   "date": "2026-12-22",
+   "name": "State Street SPDR S&P Biotech E",
+   "currency": "USD",
+   "amount": 0.138,
+   "amountSource": "estimate",
+   "annual": null,
+   "price": 156.3300018310547,
+   "yield": 0.088,
+   "annualYield": null,
    "exchanges": [
     {
      "name": "Binance",
@@ -449,6 +682,7 @@
     "2026-06-22",
     "2026-09-21"
    ],
+   "dateSource": "estimate",
    "date": "2026-12-22",
    "name": "State Street Energy Select Sect",
    "currency": "USD",
@@ -466,19 +700,290 @@
    ]
   },
   {
+   "symbol": "KORU",
+   "yahoo": "KORU",
+   "estimated": true,
+   "basis": [
+    "2025-03-25",
+    "2025-06-24",
+    "2025-12-23",
+    "2026-03-24"
+   ],
+   "dateSource": "estimate",
+   "date": "2026-12-23",
+   "name": "Direxion Daily South Korea Bull",
+   "currency": "USD",
+   "amount": 0.0057,
+   "amountSource": "estimate",
+   "annual": null,
+   "price": 6.639999866485596,
+   "yield": 0.086,
+   "annualYield": null,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    }
+   ]
+  },
+  {
    "symbol": "MDT",
    "yahoo": "MDT",
    "estimated": false,
    "basis": null,
+   "dateSource": "massive",
    "date": "2026-12-23",
    "name": "Medtronic plc.",
    "currency": "USD",
    "amount": 0.72,
-   "amountSource": "last",
+   "amountSource": "declared",
    "annual": 2.88,
    "price": 91.30000305175781,
    "yield": 0.789,
    "annualYield": 3.15,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    }
+   ]
+  },
+  {
+   "symbol": "MUU",
+   "yahoo": "MUU",
+   "estimated": true,
+   "basis": [
+    "2026-03-24",
+    "2026-06-23",
+    "2026-09-22",
+    "2026-12-10"
+   ],
+   "dateSource": "estimate",
+   "date": "2026-12-23",
+   "name": "Direxion Daily MU Bull 2X ETF",
+   "currency": "USD",
+   "amount": 0.5,
+   "amountSource": "estimate",
+   "annual": null,
+   "price": 13.680000305175781,
+   "yield": 3.655,
+   "annualYield": null,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    }
+   ]
+  },
+  {
+   "symbol": "SOXL",
+   "yahoo": "SOXL",
+   "estimated": true,
+   "basis": [
+    "2025-03-25",
+    "2025-06-24",
+    "2025-09-23",
+    "2026-09-22"
+   ],
+   "dateSource": "estimate",
+   "date": "2026-12-23",
+   "name": "Direxion Daily Semiconductor Bu",
+   "currency": "USD",
+   "amount": 0.093,
+   "amountSource": "estimate",
+   "annual": null,
+   "price": 33.72999954223633,
+   "yield": 0.276,
+   "annualYield": null,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    }
+   ]
+  },
+  {
+   "symbol": "SOXS",
+   "yahoo": "SOXS",
+   "estimated": true,
+   "basis": [
+    "2025-12-23",
+    "2026-03-24",
+    "2026-06-23",
+    "2026-09-22"
+   ],
+   "dateSource": "estimate",
+   "date": "2026-12-23",
+   "name": "Direxion Daily Semiconductor Be",
+   "currency": "USD",
+   "amount": 0.436,
+   "amountSource": "estimate",
+   "annual": null,
+   "price": 48.619998931884766,
+   "yield": 0.897,
+   "annualYield": null,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    }
+   ]
+  },
+  {
+   "symbol": "TMF",
+   "yahoo": "TMF",
+   "estimated": true,
+   "basis": [
+    "2025-12-23",
+    "2026-03-24",
+    "2026-06-23",
+    "2026-09-22"
+   ],
+   "dateSource": "estimate",
+   "date": "2026-12-23",
+   "name": "Direxion Daily 20-Yr Treasury B",
+   "currency": "USD",
+   "amount": 0.351,
+   "amountSource": "estimate",
+   "annual": null,
+   "price": 29.969999313354492,
+   "yield": 1.171,
+   "annualYield": null,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    }
+   ]
+  },
+  {
+   "symbol": "TSLL",
+   "yahoo": "TSLL",
+   "estimated": true,
+   "basis": [
+    "2025-12-23",
+    "2026-03-24",
+    "2026-06-23",
+    "2026-09-22"
+   ],
+   "dateSource": "estimate",
+   "date": "2026-12-23",
+   "name": "Direxion Daily TSLA Bull 2X ETF",
+   "currency": "USD",
+   "amount": 0.071,
+   "amountSource": "estimate",
+   "annual": null,
+   "price": 7.909999847412109,
+   "yield": 0.898,
+   "annualYield": null,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    }
+   ]
+  },
+  {
+   "symbol": "TZA",
+   "yahoo": "TZA",
+   "estimated": true,
+   "basis": [
+    "2025-12-23",
+    "2026-03-24",
+    "2026-06-23",
+    "2026-09-22"
+   ],
+   "dateSource": "estimate",
+   "date": "2026-12-23",
+   "name": "Direxion Small Cap Bear 3X ETF",
+   "currency": "USD",
+   "amount": 0.473,
+   "amountSource": "estimate",
+   "annual": null,
+   "price": 54.13999938964844,
+   "yield": 0.874,
+   "annualYield": null,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    }
+   ]
+  },
+  {
+   "symbol": "SQQQ",
+   "yahoo": "SQQQ",
+   "estimated": true,
+   "basis": [
+    "2025-12-24",
+    "2026-03-25",
+    "2026-06-24",
+    "2026-09-23"
+   ],
+   "dateSource": "estimate",
+   "date": "2026-12-24",
+   "name": "ProShares UltraPro Short QQQ",
+   "currency": "USD",
+   "amount": 0.473,
+   "amountSource": "estimate",
+   "annual": null,
+   "price": 47.459999084472656,
+   "yield": 0.997,
+   "annualYield": null,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    }
+   ]
+  },
+  {
+   "symbol": "TBT",
+   "yahoo": "TBT",
+   "estimated": true,
+   "basis": [
+    "2025-12-24",
+    "2026-03-25",
+    "2026-06-24",
+    "2026-09-23"
+   ],
+   "dateSource": "estimate",
+   "date": "2026-12-24",
+   "name": "ProShares UltraShort Lehman 20 ",
+   "currency": "USD",
+   "amount": 0.227,
+   "amountSource": "estimate",
+   "annual": null,
+   "price": 37.939998626708984,
+   "yield": 0.598,
+   "annualYield": null,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    }
+   ]
+  },
+  {
+   "symbol": "TQQQ",
+   "yahoo": "TQQQ",
+   "estimated": true,
+   "basis": [
+    "2025-12-24",
+    "2026-03-25",
+    "2026-06-24",
+    "2026-09-23"
+   ],
+   "dateSource": "estimate",
+   "date": "2026-12-24",
+   "name": "ProShares UltraPro QQQ",
+   "currency": "USD",
+   "amount": 0.156,
+   "amountSource": "estimate",
+   "annual": null,
+   "price": 45.91999816894531,
+   "yield": 0.34,
+   "annualYield": null,
    "exchanges": [
     {
      "name": "Binance",
@@ -496,6 +1001,7 @@
     "2026-10-30",
     "2026-11-24"
    ],
+   "dateSource": "estimate",
    "date": "2026-12-28",
    "name": "Costco Wholesale Corporation",
    "currency": "USD",
@@ -522,6 +1028,7 @@
     "2026-08-28",
     "2026-11-27"
    ],
+   "dateSource": "estimate",
    "date": "2026-12-28",
    "name": "HyundaiMtr",
    "currency": "KRW",
@@ -548,6 +1055,7 @@
     "2026-03-30",
     "2026-08-12"
    ],
+   "dateSource": "estimate",
    "date": "2026-12-28",
    "name": "LGELECTRONICS",
    "currency": "KRW",
@@ -574,6 +1082,7 @@
     "2025-02-27",
     "2026-02-26"
    ],
+   "dateSource": "estimate",
    "date": "2026-12-28",
    "name": "NAVER",
    "currency": "KRW",
@@ -600,6 +1109,7 @@
     "2026-08-28",
     "2026-11-27"
    ],
+   "dateSource": "estimate",
    "date": "2026-12-28",
    "name": "SK hynix",
    "currency": "KRW",
@@ -626,6 +1136,7 @@
     "2026-07-06",
     "2026-10-14"
    ],
+   "dateSource": "estimate",
    "date": "2026-12-29",
    "name": "Micron Technology, Inc.",
    "currency": "USD",
@@ -643,6 +1154,32 @@
    ]
   },
   {
+   "symbol": "NVD",
+   "yahoo": "NVD",
+   "estimated": true,
+   "basis": [
+    "2023-12-27",
+    "2024-12-27",
+    "2025-12-29"
+   ],
+   "dateSource": "estimate",
+   "date": "2026-12-29",
+   "name": "GraniteShares 2x Short NVDA Dai",
+   "currency": "USD",
+   "amount": 0.846,
+   "amountSource": "estimate",
+   "annual": null,
+   "price": 6.170000076293945,
+   "yield": 13.712,
+   "annualYield": null,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    }
+   ]
+  },
+  {
    "symbol": "SAMSUNG",
    "yahoo": "005930.KS",
    "estimated": true,
@@ -652,6 +1189,7 @@
     "2026-06-29",
     "2026-09-29"
    ],
+   "dateSource": "estimate",
    "date": "2026-12-29",
    "name": "SamsungElec",
    "currency": "KRW",
@@ -669,6 +1207,33 @@
    ]
   },
   {
+   "symbol": "EIDO",
+   "yahoo": "EIDO",
+   "estimated": true,
+   "basis": [
+    "2025-06-16",
+    "2025-12-16",
+    "2025-12-30",
+    "2026-06-15"
+   ],
+   "dateSource": "estimate",
+   "date": "2026-12-30",
+   "name": "iShares MSCI Indonesia ETF",
+   "currency": "USD",
+   "amount": 0.228,
+   "amountSource": "estimate",
+   "annual": null,
+   "price": 10.40999984741211,
+   "yield": 2.19,
+   "annualYield": null,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    }
+   ]
+  },
+  {
    "symbol": "EWZ",
    "yahoo": "EWZ",
    "estimated": true,
@@ -678,6 +1243,7 @@
     "2025-12-30",
     "2026-06-15"
    ],
+   "dateSource": "estimate",
    "date": "2026-12-30",
    "name": "iShares MSCI Brazil ETF",
    "currency": "USD",
@@ -695,10 +1261,65 @@
    ]
   },
   {
+   "symbol": "EWZS",
+   "yahoo": "EWZS",
+   "estimated": true,
+   "basis": [
+    "2025-06-16",
+    "2025-12-16",
+    "2025-12-30",
+    "2026-06-15"
+   ],
+   "dateSource": "estimate",
+   "date": "2026-12-30",
+   "name": "iShares MSCI Brazil Small-Cap E",
+   "currency": "USD",
+   "amount": 0.138,
+   "amountSource": "estimate",
+   "annual": null,
+   "price": 10.479999542236328,
+   "yield": 1.317,
+   "annualYield": null,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    }
+   ]
+  },
+  {
+   "symbol": "BITO",
+   "yahoo": "BITO",
+   "estimated": true,
+   "basis": [
+    "2026-09-01",
+    "2026-10-01",
+    "2026-11-02",
+    "2026-12-01"
+   ],
+   "dateSource": "estimate",
+   "date": "2026-12-31",
+   "name": "ProShares Bitcoin ETF",
+   "currency": "USD",
+   "amount": 0.032,
+   "amountSource": "estimate",
+   "annual": null,
+   "price": 12.3100004196167,
+   "yield": 0.26,
+   "annualYield": null,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    }
+   ]
+  },
+  {
    "symbol": "CSCO",
    "yahoo": "CSCO",
    "estimated": false,
    "basis": null,
+   "dateSource": "massive",
    "date": "2027-01-04",
    "name": "Cisco Systems, Inc.",
    "currency": "USD",
@@ -725,6 +1346,7 @@
     "2026-06-16",
     "2026-10-27"
    ],
+   "dateSource": "estimate",
    "date": "2027-01-05",
    "name": "GE Vernova Inc.",
    "currency": "USD",
@@ -746,11 +1368,12 @@
    "yahoo": "JPM",
    "estimated": false,
    "basis": null,
+   "dateSource": "massive",
    "date": "2027-01-06",
    "name": "JP Morgan Chase & Co.",
    "currency": "USD",
    "amount": 1.65,
-   "amountSource": "last",
+   "amountSource": "declared",
    "annual": 6.6,
    "price": 302.8999938964844,
    "yield": 0.545,
@@ -767,11 +1390,12 @@
    "yahoo": "MRVL",
    "estimated": false,
    "basis": null,
+   "dateSource": "massive",
    "date": "2027-01-08",
    "name": "Marvell Technology, Inc.",
    "currency": "USD",
    "amount": 0.06,
-   "amountSource": "last",
+   "amountSource": "declared",
    "annual": 0.24,
    "price": 148.86000061035156,
    "yield": 0.04,
@@ -793,6 +1417,7 @@
     "2026-07-10",
     "2026-10-09"
    ],
+   "dateSource": "estimate",
    "date": "2027-01-08",
    "name": "Oracle Corporation",
    "currency": "USD",
@@ -814,14 +1439,15 @@
    "yahoo": "ABBV",
    "estimated": false,
    "basis": null,
+   "dateSource": "massive",
    "date": "2027-01-15",
    "name": "AbbVie Inc.",
    "currency": "USD",
-   "amount": 1.73,
-   "amountSource": "last",
+   "amount": 1.82,
+   "amountSource": "declared",
    "annual": 6.92,
    "price": 290.7799987792969,
-   "yield": 0.595,
+   "yield": 0.626,
    "annualYield": 2.38,
    "exchanges": [
     {
@@ -840,6 +1466,7 @@
     "2026-07-09",
     "2026-10-13"
    ],
+   "dateSource": "estimate",
    "date": "2027-01-15",
    "name": "Accenture plc",
    "currency": "USD",
@@ -861,11 +1488,12 @@
    "yahoo": "DELL",
    "estimated": false,
    "basis": null,
+   "dateSource": "massive",
    "date": "2027-01-19",
    "name": "Dell Technologies Inc.",
    "currency": "USD",
    "amount": 0.63,
-   "amountSource": "last",
+   "amountSource": "declared",
    "annual": 2.52,
    "price": 300.79998779296875,
    "yield": 0.209,
@@ -887,6 +1515,7 @@
     "2026-07-20",
     "2026-10-26"
    ],
+   "dateSource": "estimate",
    "date": "2027-01-20",
    "name": "Caterpillar, Inc.",
    "currency": "USD",
@@ -908,11 +1537,12 @@
    "yahoo": "CL",
    "estimated": false,
    "basis": null,
+   "dateSource": "massive",
    "date": "2027-01-21",
    "name": "Colgate-Palmolive Company",
    "currency": "USD",
    "amount": 0.53,
-   "amountSource": "last",
+   "amountSource": "declared",
    "annual": 2.12,
    "price": 96.6500015258789,
    "yield": 0.548,
@@ -929,11 +1559,12 @@
    "yahoo": "PFE",
    "estimated": false,
    "basis": null,
+   "dateSource": "massive",
    "date": "2027-01-22",
    "name": "Pfizer, Inc.",
    "currency": "USD",
    "amount": 0.43,
-   "amountSource": "last",
+   "amountSource": "declared",
    "annual": 1.72,
    "price": 27.81999969482422,
    "yield": 1.546,
@@ -950,6 +1581,7 @@
    "yahoo": "AMGN",
    "estimated": false,
    "basis": null,
+   "dateSource": "yahoo",
    "date": "2027-02-12",
    "name": "Amgen Inc.",
    "currency": "USD",
@@ -971,6 +1603,7 @@
    "yahoo": "MSFT",
    "estimated": false,
    "basis": null,
+   "dateSource": "yahoo",
    "date": "2027-02-18",
    "name": "Microsoft Corporation",
    "currency": "USD",
@@ -992,6 +1625,7 @@
    "yahoo": "AMAT",
    "estimated": false,
    "basis": null,
+   "dateSource": "yahoo",
    "date": "2027-02-25",
    "name": "Applied Materials, Inc.",
    "currency": "USD",
@@ -1013,6 +1647,7 @@
    "yahoo": "TSM",
    "estimated": false,
    "basis": null,
+   "dateSource": "yahoo",
    "date": "2027-03-11",
    "name": "Taiwan Semiconductor Manufactur",
    "currency": "USD",
@@ -1048,7 +1683,6 @@
   "APLD",
   "APP",
   "ARM",
-  "ARTY",
   "ASE",
   "ASML",
   "ASTS",
@@ -1056,7 +1690,6 @@
   "BAC",
   "BBX",
   "BE",
-  "BITO",
   "BMNR",
   "BNC",
   "BOT",
@@ -1088,19 +1721,13 @@
   "DKNG",
   "DRAM",
   "EBAY",
-  "EIDO",
   "EQT",
   "ETN",
-  "EWJ",
-  "EWT",
-  "EWY",
-  "EWZS",
   "FLEX",
   "FLNC",
   "FOXCONN",
   "FRHC",
   "FWDI",
-  "GDX",
   "GIGADEV",
   "GLW",
   "GME",
@@ -1127,7 +1754,6 @@
   "KLAC",
   "KO",
   "KODEX200",
-  "KORU",
   "KSTR",
   "LITE",
   "LLY",
@@ -1144,7 +1770,6 @@
   "MRNA",
   "MSTR",
   "MSTU",
-  "MUU",
   "MVLL",
   "NATGAS",
   "NBIS",
@@ -1155,7 +1780,6 @@
   "NOK",
   "NOW",
   "NU",
-  "NVD",
   "NVDA",
   "NVDL",
   "NVO",
@@ -1188,7 +1812,6 @@
   "SKHY",
   "SKUU",
   "SMCI",
-  "SMH",
   "SMR",
   "SNDK",
   "SNOW",
@@ -1196,27 +1819,18 @@
   "SNXX",
   "SOFI",
   "SONY",
-  "SOXL",
-  "SOXS",
   "SPCX",
-  "SQQQ",
   "STXX",
-  "TBT",
   "TEAM",
   "TEM",
   "TER",
-  "TMF",
-  "TQQQ",
   "TSLA",
-  "TSLL",
   "TTWO",
   "TWST",
   "TXN",
-  "TZA",
   "UBER",
   "UNH",
   "UNITREE",
-  "URNM",
   "USAR",
   "USDBRL",
   "USDEX",
@@ -1228,7 +1842,6 @@
   "WEN",
   "XAG",
   "XAU",
-  "XBI",
   "XOM",
   "XPD",
   "XPT",
@@ -1237,5 +1850,9 @@
   "ZHONGJI",
   "ZM",
   "ZS"
- ]
+ ],
+ "kept_from_previous": [],
+ "diagnostics": {
+  "EWY": "price=142.38999938964844 ; nasdaq.symbol=None ; estimate=2026-12-16; історія виплат=['2022-12-13', '2023-12-20', '2024-12-17', '2025-12-16']"
+ }
 }

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13 15:24 UTC",
+ "generated": "2026-12-13 15:39 UTC",
  "stale_exchanges": [],
  "policies": {
   "checked": "2026-12-13",
@@ -46,6 +46,12 @@
    "symbol": "LRCX",
    "yahoo": "LRCX",
    "estimated": true,
+   "basis": [
+    "2026-03-04",
+    "2026-06-17",
+    "2026-09-23",
+    "2026-12-02"
+   ],
    "date": "2026-12-14",
    "name": "Lam Research Corporation",
    "currency": "USD",
@@ -66,6 +72,7 @@
    "symbol": "META",
    "yahoo": "META",
    "estimated": false,
+   "basis": null,
    "date": "2026-12-14",
    "name": "Meta Platforms, Inc.",
    "currency": "USD",
@@ -90,6 +97,7 @@
    "symbol": "STRC",
    "yahoo": "STRC",
    "estimated": false,
+   "basis": null,
    "date": "2026-12-14",
    "name": "Strategy Inc - Variable Rate Se",
    "currency": "USD",
@@ -114,6 +122,12 @@
    "symbol": "WMT",
    "yahoo": "WMT",
    "estimated": true,
+   "basis": [
+    "2026-03-20",
+    "2026-05-08",
+    "2026-08-21",
+    "2026-12-11"
+   ],
    "date": "2026-12-14",
    "name": "Walmart Inc.",
    "currency": "USD",
@@ -138,6 +152,7 @@
    "symbol": "BYD",
    "yahoo": "BYD",
    "estimated": false,
+   "basis": null,
    "date": "2026-12-15",
    "name": "Boyd Gaming Corporation",
    "currency": "USD",
@@ -158,6 +173,7 @@
    "symbol": "MRK",
    "yahoo": "MRK",
    "estimated": false,
+   "basis": null,
    "date": "2026-12-15",
    "name": "Merck & Company, Inc.",
    "currency": "USD",
@@ -178,6 +194,7 @@
    "symbol": "STM",
    "yahoo": "STM",
    "estimated": false,
+   "basis": null,
    "date": "2026-12-15",
    "name": "STMicroelectronics N.V.",
    "currency": "USD",
@@ -198,6 +215,7 @@
    "symbol": "DIS",
    "yahoo": "DIS",
    "estimated": false,
+   "basis": null,
    "date": "2026-12-16",
    "name": "Walt Disney Company (The)",
    "currency": "USD",
@@ -219,81 +237,15 @@
    ]
   },
   {
-   "symbol": "EWJ",
-   "yahoo": "EWJ",
-   "estimated": true,
-   "date": "2026-12-16",
-   "name": "iShares MSCI Japan Index Fund",
-   "currency": "USD",
-   "amount": 0.501,
-   "amountSource": "estimate",
-   "annual": 0.702,
-   "price": 87.2300033569336,
-   "yield": 0.574,
-   "annualYield": 0.8,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "GRVT",
-     "pays": "no"
-    }
-   ]
-  },
-  {
-   "symbol": "EWT",
-   "yahoo": "EWT",
-   "estimated": true,
-   "date": "2026-12-16",
-   "name": "iShares MSCI Taiwan ETF",
-   "currency": "USD",
-   "amount": 2.816,
-   "amountSource": "estimate",
-   "annual": 0.973,
-   "price": 82.38999938964844,
-   "yield": 3.418,
-   "annualYield": 1.18,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "GRVT",
-     "pays": "no"
-    }
-   ]
-  },
-  {
-   "symbol": "EWY",
-   "yahoo": "EWY",
-   "estimated": true,
-   "date": "2026-12-16",
-   "name": "iShares MSCI South Korea ETF",
-   "currency": "USD",
-   "amount": 2.037,
-   "amountSource": "estimate",
-   "annual": 0.63,
-   "price": 142.38999938964844,
-   "yield": 1.431,
-   "annualYield": 0.44,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "GRVT",
-     "pays": "no"
-    }
-   ]
-  },
-  {
    "symbol": "IWM",
    "yahoo": "IWM",
    "estimated": true,
+   "basis": [
+    "2025-12-16",
+    "2026-03-17",
+    "2026-06-15",
+    "2026-09-15"
+   ],
    "date": "2026-12-16",
    "name": "iShares Russell 2000 Index Fund",
    "currency": "USD",
@@ -318,6 +270,12 @@
    "symbol": "SOXX",
    "yahoo": "SOXX",
    "estimated": true,
+   "basis": [
+    "2025-12-16",
+    "2026-03-17",
+    "2026-06-15",
+    "2026-09-15"
+   ],
    "date": "2026-12-16",
    "name": "iShares PHLX SOX Semiconductor ",
    "currency": "USD",
@@ -338,6 +296,7 @@
    "symbol": "CRM",
    "yahoo": "CRM",
    "estimated": false,
+   "basis": null,
    "date": "2026-12-17",
    "name": "Salesforce, Inc.",
    "currency": "USD",
@@ -362,6 +321,12 @@
    "symbol": "HPE",
    "yahoo": "HPE",
    "estimated": true,
+   "basis": [
+    "2026-03-24",
+    "2026-06-16",
+    "2026-09-17",
+    "2026-12-09"
+   ],
    "date": "2026-12-18",
    "name": "Hewlett Packard Enterprise Comp",
    "currency": "USD",
@@ -382,6 +347,12 @@
    "symbol": "SPY",
    "yahoo": "SPY",
    "estimated": true,
+   "basis": [
+    "2025-12-19",
+    "2026-03-20",
+    "2026-06-18",
+    "2026-09-18"
+   ],
    "date": "2026-12-18",
    "name": "State Street SPDR S&P 500 ETF T",
    "currency": "USD",
@@ -406,6 +377,7 @@
    "symbol": "AVGO",
    "yahoo": "AVGO",
    "estimated": false,
+   "basis": null,
    "date": "2026-12-21",
    "name": "Broadcom Inc.",
    "currency": "USD",
@@ -430,6 +402,12 @@
    "symbol": "BABA",
    "yahoo": "BABA",
    "estimated": true,
+   "basis": [
+    "2023-12-20",
+    "2024-06-13",
+    "2025-06-12",
+    "2026-06-11"
+   ],
    "date": "2026-12-21",
    "name": "Alibaba Group Holding Limited",
    "currency": "USD",
@@ -454,6 +432,12 @@
    "symbol": "QQQ",
    "yahoo": "QQQ",
    "estimated": true,
+   "basis": [
+    "2025-12-22",
+    "2026-03-23",
+    "2026-06-22",
+    "2026-09-21"
+   ],
    "date": "2026-12-22",
    "name": "Invesco QQQ Trust, Series 1",
    "currency": "USD",
@@ -478,6 +462,7 @@
    "symbol": "VST",
    "yahoo": "VST",
    "estimated": false,
+   "basis": null,
    "date": "2026-12-22",
    "name": "Vistra Corp.",
    "currency": "USD",
@@ -498,6 +483,12 @@
    "symbol": "XLE",
    "yahoo": "XLE",
    "estimated": true,
+   "basis": [
+    "2025-12-22",
+    "2026-03-23",
+    "2026-06-22",
+    "2026-09-21"
+   ],
    "date": "2026-12-22",
    "name": "State Street Energy Select Sect",
    "currency": "USD",
@@ -522,6 +513,7 @@
    "symbol": "MDT",
    "yahoo": "MDT",
    "estimated": false,
+   "basis": null,
    "date": "2026-12-23",
    "name": "Medtronic plc.",
    "currency": "USD",
@@ -542,6 +534,12 @@
    "symbol": "COST",
    "yahoo": "COST",
    "estimated": true,
+   "basis": [
+    "2026-05-01",
+    "2026-07-24",
+    "2026-10-30",
+    "2026-11-24"
+   ],
    "date": "2026-12-28",
    "name": "Costco Wholesale Corporation",
    "currency": "USD",
@@ -562,6 +560,12 @@
    "symbol": "HYUNDAI",
    "yahoo": "005380.KS",
    "estimated": true,
+   "basis": [
+    "2026-02-26",
+    "2026-05-28",
+    "2026-08-28",
+    "2026-11-27"
+   ],
    "date": "2026-12-28",
    "name": "HyundaiMtr",
    "currency": "KRW",
@@ -586,6 +590,12 @@
    "symbol": "LGELECTRONICS",
    "yahoo": "066570.KS",
    "estimated": true,
+   "basis": [
+    "2025-03-28",
+    "2025-08-07",
+    "2026-03-30",
+    "2026-08-12"
+   ],
    "date": "2026-12-28",
    "name": "LGELECTRONICS",
    "currency": "KRW",
@@ -610,6 +620,12 @@
    "symbol": "NAVER",
    "yahoo": "035420.KS",
    "estimated": true,
+   "basis": [
+    "2023-06-29",
+    "2023-12-27",
+    "2025-02-27",
+    "2026-02-26"
+   ],
    "date": "2026-12-28",
    "name": "NAVER",
    "currency": "KRW",
@@ -634,6 +650,12 @@
    "symbol": "SKHYNIX",
    "yahoo": "000660.KS",
    "estimated": true,
+   "basis": [
+    "2026-02-26",
+    "2026-05-28",
+    "2026-08-28",
+    "2026-11-27"
+   ],
    "date": "2026-12-28",
    "name": "SK hynix",
    "currency": "KRW",
@@ -658,6 +680,12 @@
    "symbol": "MU",
    "yahoo": "MU",
    "estimated": true,
+   "basis": [
+    "2025-12-29",
+    "2026-03-30",
+    "2026-07-06",
+    "2026-10-14"
+   ],
    "date": "2026-12-29",
    "name": "Micron Technology, Inc.",
    "currency": "USD",
@@ -682,6 +710,12 @@
    "symbol": "SAMSUNG",
    "yahoo": "005930.KS",
    "estimated": true,
+   "basis": [
+    "2025-12-29",
+    "2026-03-30",
+    "2026-06-29",
+    "2026-09-29"
+   ],
    "date": "2026-12-29",
    "name": "SamsungElec",
    "currency": "KRW",
@@ -706,6 +740,12 @@
    "symbol": "EWZ",
    "yahoo": "EWZ",
    "estimated": true,
+   "basis": [
+    "2025-06-16",
+    "2025-12-16",
+    "2025-12-30",
+    "2026-06-15"
+   ],
    "date": "2026-12-30",
    "name": "iShares MSCI Brazil ETF",
    "currency": "USD",
@@ -730,6 +770,7 @@
    "symbol": "CSCO",
    "yahoo": "CSCO",
    "estimated": false,
+   "basis": null,
    "date": "2027-01-04",
    "name": "Cisco Systems, Inc.",
    "currency": "USD",
@@ -754,6 +795,12 @@
    "symbol": "GEV",
    "yahoo": "GEV",
    "estimated": true,
+   "basis": [
+    "2026-01-05",
+    "2026-03-17",
+    "2026-06-16",
+    "2026-10-27"
+   ],
    "date": "2027-01-05",
    "name": "GE Vernova Inc.",
    "currency": "USD",
@@ -774,6 +821,7 @@
    "symbol": "JPM",
    "yahoo": "JPM",
    "estimated": false,
+   "basis": null,
    "date": "2027-01-06",
    "name": "JP Morgan Chase & Co.",
    "currency": "USD",
@@ -798,6 +846,7 @@
    "symbol": "MRVL",
    "yahoo": "MRVL",
    "estimated": false,
+   "basis": null,
    "date": "2027-01-08",
    "name": "Marvell Technology, Inc.",
    "currency": "USD",
@@ -822,6 +871,12 @@
    "symbol": "ORCL",
    "yahoo": "ORCL",
    "estimated": true,
+   "basis": [
+    "2026-01-09",
+    "2026-04-09",
+    "2026-07-10",
+    "2026-10-09"
+   ],
    "date": "2027-01-08",
    "name": "Oracle Corporation",
    "currency": "USD",
@@ -843,29 +898,15 @@
    ]
   },
   {
-   "symbol": "ABBV",
-   "yahoo": "ABBV",
-   "estimated": false,
-   "date": "2027-01-15",
-   "name": "AbbVie Inc.",
-   "currency": "USD",
-   "amount": 1.73,
-   "amountSource": "last",
-   "annual": 6.92,
-   "price": 290.7799987792969,
-   "yield": 0.595,
-   "annualYield": 2.38,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    }
-   ]
-  },
-  {
    "symbol": "ACN",
    "yahoo": "ACN",
    "estimated": true,
+   "basis": [
+    "2025-07-10",
+    "2026-04-09",
+    "2026-07-09",
+    "2026-10-13"
+   ],
    "date": "2027-01-15",
    "name": "Accenture plc",
    "currency": "USD",
@@ -886,6 +927,7 @@
    "symbol": "DELL",
    "yahoo": "DELL",
    "estimated": false,
+   "basis": null,
    "date": "2027-01-19",
    "name": "Dell Technologies Inc.",
    "currency": "USD",
@@ -910,6 +952,12 @@
    "symbol": "CAT",
    "yahoo": "CAT",
    "estimated": true,
+   "basis": [
+    "2026-01-20",
+    "2026-04-20",
+    "2026-07-20",
+    "2026-10-26"
+   ],
    "date": "2027-01-20",
    "name": "Caterpillar, Inc.",
    "currency": "USD",
@@ -930,6 +978,7 @@
    "symbol": "CL",
    "yahoo": "CL",
    "estimated": false,
+   "basis": null,
    "date": "2027-01-21",
    "name": "Colgate-Palmolive Company",
    "currency": "USD",
@@ -954,6 +1003,7 @@
    "symbol": "PFE",
    "yahoo": "PFE",
    "estimated": false,
+   "basis": null,
    "date": "2027-01-22",
    "name": "Pfizer, Inc.",
    "currency": "USD",
@@ -974,6 +1024,7 @@
    "symbol": "AMGN",
    "yahoo": "AMGN",
    "estimated": false,
+   "basis": null,
    "date": "2027-02-12",
    "name": "Amgen Inc.",
    "currency": "USD",
@@ -994,6 +1045,7 @@
    "symbol": "MSFT",
    "yahoo": "MSFT",
    "estimated": false,
+   "basis": null,
    "date": "2027-02-18",
    "name": "Microsoft Corporation",
    "currency": "USD",
@@ -1018,6 +1070,7 @@
    "symbol": "AMAT",
    "yahoo": "AMAT",
    "estimated": false,
+   "basis": null,
    "date": "2027-02-25",
    "name": "Applied Materials, Inc.",
    "currency": "USD",
@@ -1042,6 +1095,7 @@
    "symbol": "TSM",
    "yahoo": "TSM",
    "estimated": false,
+   "basis": null,
    "date": "2027-03-11",
    "name": "Taiwan Semiconductor Manufactur",
    "currency": "USD",
@@ -1066,6 +1120,7 @@
  "no_dividend_or_unmapped": [
   "AAOI",
   "AAPL",
+  "ABBV",
   "ADBE",
   "AGPU",
   "AKAM",
@@ -1124,6 +1179,9 @@
   "EIDO",
   "EQT",
   "ETN",
+  "EWJ",
+  "EWT",
+  "EWY",
   "EWZS",
   "FLEX",
   "FLNC",

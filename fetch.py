@@ -86,17 +86,38 @@ def nasdaq_calendar(days=45):
 
 def yahoo_event(ysym, today, nas=None):
     t = yf.Ticker(ysym)
-    info = t.info
-    if info.get("quoteType") not in ("EQUITY", "ETF"):
+    try:  # для ETF Yahoo часто відповідає 404 "No fundamentals data" — тоді працюємо без info
+        info = t.info or {}
+    except Exception:
+        info = {}
+    qt = info.get("quoteType")
+    if qt and qt not in ("EQUITY", "ETF"):
         return None
+
     price = info.get("currentPrice") or info.get("regularMarketPrice") or info.get("navPrice")
+    currency = info.get("currency")
+    if not price:
+        try:
+            fi = t.fast_info
+            price = fi.get("last_price") or fi.get("lastPrice")
+            currency = currency or fi.get("currency")
+        except Exception:
+            pass
+    if not price:
+        try:
+            h = t.history(period="5d")
+            if len(h):
+                price = float(h["Close"].iloc[-1])
+        except Exception:
+            pass
     if not price:
         return None
+
     d = None
     exd = info.get("exDividendDate")
     if exd:
         d = dt.datetime.fromtimestamp(exd, dt.timezone.utc).date()
-    else:  # деякі ETF не мають цього поля в info — пробуємо календар
+    if not d:
         try:
             v = (t.calendar or {}).get("Ex-Dividend Date")
             if v:
@@ -107,17 +128,19 @@ def yahoo_event(ysym, today, nas=None):
         d = dt.date.fromisoformat(nas["date"])
     if not d or d < today:
         return None
+
     last = info.get("lastDividendValue")
     if nas and nas.get("amount") and d.isoformat() == nas["date"]:
         last = nas["amount"]
-    if not last:  # для ETF цього поля часто немає — беремо останню виплату з історії
+    if not last:  # беремо останню виплату з історії
         try:
             hist = t.dividends
             last = float(hist.iloc[-1]) if len(hist) else None
         except Exception:
             last = None
     annual = info.get("dividendRate") or info.get("trailingAnnualDividendRate") or (nas or {}).get("annual")
-    return {"date": d.isoformat(), "name": info.get("shortName"), "currency": info.get("currency"),
+    return {"date": d.isoformat(), "name": info.get("shortName") or (nas or {}).get("name") or ysym,
+            "currency": currency or "USD",
             "amount": last, "annual": annual, "price": price,
             "yield": round(last / price * 100, 3) if last else None,
             "annualYield": round(annual / price * 100, 2) if annual else None}
@@ -156,10 +179,10 @@ def main():
             ev = yahoo_event(ysym, today, nas_all.get(ysym.upper()) or nas_all.get(sym))
         except Exception as e:
             ev = None
-            if sym in cfg.get("debug_symbols", []):
+            if sym in cfg.get("debug_symbols", ["EWY"]):
                 print("DEBUG ПОМИЛКА", sym, repr(e))
         time.sleep(0.4)
-        if sym in cfg.get("debug_symbols", []):
+        if sym in cfg.get("debug_symbols", ["EWY"]):
             print("DEBUG", sym, ysym, "nasdaq:", nas_all.get(ysym.upper()) or nas_all.get(sym), "->", ev)
         if not ev or (ev["yield"] or 0) < cfg.get("min_yield_percent", 1.0):
             continue

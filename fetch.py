@@ -30,8 +30,19 @@ def binance():
                 out[s["baseAsset"]] = ct.startswith("TRADIFI") or "TRADFI" in sub or "TRADIFI" in sub
         return out
     except Exception as e:
-        print("Binance напряму не вийшло:", e, "-> проксі")
-        return http(BINANCE_PROXY)
+        print("Binance напряму не вийшло:", str(e)[:80], "-> проксі")
+        last = None
+        for i in range(3):   # проксі інколи відповідає помилкою тимчасово, тож пробуємо до трьох разів
+            try:
+                d = http(BINANCE_PROXY)
+                if isinstance(d, dict) and "error" in d:
+                    raise RuntimeError("проксі: " + json.dumps(d, ensure_ascii=False)[:200])
+                return d
+            except Exception as e2:
+                last = e2
+                print(f"Binance проксі, спроба {i+1}/3:", _err(e2))
+                time.sleep(6)
+        raise last
 
 def grvt():
     d = http("https://market-data.grvt.io/full/v1/all_instruments", {"is_active": True, "kinds": ["PERPETUAL"]})
@@ -166,13 +177,18 @@ def _ts(x):
 def ann_binance(cats):
     out = []
     for c in cats:
-        d = jget(f"https://www.binance.com/bapi/composite/v1/public/cms/article/catalog/list/query?catalogId={c}&pageNo=1&pageSize=50", proxy_first=True)
-        arts = [a for cat in (d.get("data") or {}).get("catalogs", []) for a in cat.get("articles", [])]
-        ANN_DIAG[f"Binance:{c}"] = {"статей": len(arts), "ключі": sorted(d.keys())[:6],
-                                    "перша": (arts[0].get("title", "")[:70] if arts else None)}
-        for a in arts:
-            out.append({"ex": "Binance", "title": a.get("title", ""), "ts": _ts(a.get("releaseDate")),
-                        "url": "https://www.binance.com/en/support/announcement/" + str(a.get("code", ""))})
+        n = 0
+        for page in (1, 2):
+            d = jget(f"https://www.binance.com/bapi/composite/v1/public/cms/article/catalog/list/query?catalogId={c}&pageNo={page}&pageSize=50", proxy_first=True)
+            data = d.get("data") or {}
+            arts = list(data.get("articles") or [])               # так відповідає Binance зараз
+            for cat in data.get("catalogs") or []:               # запасна форма відповіді
+                arts += cat.get("articles", [])
+            n += len(arts)
+            for a in arts:   # дата публікації в списку часто порожня (null): тоді ts=0, і такий анонс не відсікається за віком
+                out.append({"ex": "Binance", "title": a.get("title", ""), "ts": _ts(a.get("releaseDate") or a.get("publishDate")),
+                            "url": "https://www.binance.com/en/support/announcement/" + str(a.get("code", ""))})
+        ANN_DIAG[f"Binance:{c}"] = {"статей": n, "код": d.get("code"), "повідомлення": str(d.get("message") or d.get("messageDetail"))[:100]}
     return out
 
 def ann_bybit(types):
@@ -229,7 +245,7 @@ def collect_announcements(cfg, today):
             continue
         types = cfg.get("announce_types", {}).get(name, default)
         try:
-            got = [a for a in fn(types) if a["ts"] >= cutoff]
+            got = [a for a in fn(types) if a["ts"] == 0 or a["ts"] >= cutoff]
             div, k = [], set()
             for a in got:
                 if DIV_RE.search(a["title"]) and (a["url"] or a["title"]) not in k:
@@ -255,7 +271,8 @@ def match_announcements(sym, ev_date, items):
         dates = re.findall(r"20\d\d-\d\d-\d\d", a["title"])  # якщо в анонсі є дати, одна з них має збігатися з ex-датою (±2 дні)
         if dates and not any(abs((dt.date.fromisoformat(x) - d0).days) <= 2 for x in dates if _valid(x)):
             continue
-        res.append({"ex": a["ex"], "title": a["title"].strip()[:160], "url": a["url"], "ts": a["ts"]})
+        res.append({"ex": a["ex"], "title": a["title"].strip()[:200], "url": a["url"], "ts": a["ts"],
+                    "kind": "bStocks" if "bstock" in a["title"].lower() else ""})
     return res
 
 def _valid(x):

@@ -27,5 +27,26 @@
   "estimate_unconfirmed": true,
   "days_ahead": 45,
   "binance_proxy": "https://dividend-calendar.cryptodzis.workers.dev/api/binance",
-  "_help_proxy": "Адреса проксі для Binance. Якщо змінюєш адресу сайту, впиши сюди нову: https://НОВА-АДРЕСА/api/binance"
+  "_help_proxy": "Адреса проксі для Binance. Якщо змінюєш адресу сайту, впиши сюди нову: https://НОВА-АДРЕСА/api/binance",
+  "announce_days": 60,
+  "announce_types": {
+    "Binance": [
+      49,
+      93,
+      48
+    ],
+    "Bybit": [
+      "latest_bybit_news",
+      "product_updates",
+      "other"
+    ],
+    "OKX": [
+      "announcements-latest-announcements"
+    ],
+    "Bitget": [
+      "latest_news",
+      "product_updates"
+    ]
+  },
+  "_help_announce": "announce_days: за скільки днів брати анонси; announce_types: категорії анонсів по біржах. Анонс прив'язується до акції, якщо в заголовку є її тікер і слово dividend."
 }

@@ -1,8 +1,6 @@
 {
- "generated": "2026-12-13 18:31 UTC",
- "stale_exchanges": [
-  "Binance"
- ],
+ "generated": "2026-12-13 18:49 UTC",
+ "stale_exchanges": [],
  "policies": {
   "checked": "2026-12-13",
   "exchanges": {
@@ -142,10 +140,18 @@
    ],
    "announcements": [
     {
+     "ex": "Binance",
+     "title": "Binance Will Support the Cash Dividend Distribution of Meta Platforms, Inc. (META), iShares MSCI South Korea ETF (EWY), iShares MSCI Brazil ETF (EWZ), iShares MSCI Brazil Small-Cap ETF (EWZS), iShares",
+     "url": "https://www.binance.com/en/support/announcement/6aa342d0fc094247b161cb8624824485",
+     "ts": 0,
+     "kind": "bStocks"
+    },
+    {
      "ex": "Bitget",
      "title": "[Important] Bitget Announcement on Cash Dividend Settlement for METAUSDT Stock Perps latest_news",
      "url": "https://www.bitget.com/en/support/articles/12560603902650",
-     "ts": 1796778005
+     "ts": 1796778005,
+     "kind": ""
     }
    ]
   },
@@ -225,7 +231,8 @@
      "ex": "Bitget",
      "title": "[Important] Bitget Announcement on Cash Dividend Settlement for BKNGUSDT、WMTUSDT Stock Perps latest_news",
      "url": "https://www.bitget.com/en/support/articles/12560603902557",
-     "ts": 1796691605
+     "ts": 1796691605,
+     "kind": ""
     }
    ]
   },
@@ -300,7 +307,8 @@
      "ex": "Bitget",
      "title": "[Important] Bitget Announcement on Cash Dividend Settlement for GILDUSDT、MRKUSDT、STMUSDT Stock Perps latest_news",
      "url": "https://www.bitget.com/en/support/articles/12560603902969",
-     "ts": 1797037205
+     "ts": 1797037205,
+     "kind": ""
     }
    ]
   },
@@ -339,7 +347,8 @@
      "ex": "Bitget",
      "title": "[Important] Bitget Announcement on Cash Dividend Settlement for GILDUSDT、MRKUSDT、STMUSDT Stock Perps latest_news",
      "url": "https://www.bitget.com/en/support/articles/12560603902969",
-     "ts": 1797037205
+     "ts": 1797037205,
+     "kind": ""
     }
    ]
   },
@@ -382,7 +391,8 @@
      "ex": "Bitget",
      "title": "[Important] Bitget Announcement on Cash Dividend Settlement for DISUSDT Stock Perps latest_news",
      "url": "https://www.bitget.com/en/support/articles/12560603902991",
-     "ts": 1797123605
+     "ts": 1797123605,
+     "kind": ""
     }
    ]
   },
@@ -403,10 +413,10 @@
    "currency": "USD",
    "amount": 0.501,
    "amountSource": "estimate",
-   "annual": null,
+   "annual": 0.702,
    "price": 87.2300033569336,
    "yield": 0.574,
-   "annualYield": null,
+   "annualYield": 0.8,
    "exchanges": [
     {
      "name": "Binance",
@@ -421,7 +431,15 @@
      "pays": "yes"
     }
    ],
-   "announcements": []
+   "announcements": [
+    {
+     "ex": "Binance",
+     "title": "Binance Will Support the Cash Dividend Distribution of Meta Platforms, Inc. (META), iShares MSCI South Korea ETF (EWY), iShares MSCI Brazil ETF (EWZ), iShares MSCI Brazil Small-Cap ETF (EWZS), iShares",
+     "url": "https://www.binance.com/en/support/announcement/6aa342d0fc094247b161cb8624824485",
+     "ts": 0,
+     "kind": "bStocks"
+    }
+   ]
   },
   {
    "symbol": "EWT",
@@ -440,10 +458,10 @@
    "currency": "USD",
    "amount": 2.816,
    "amountSource": "estimate",
-   "annual": null,
+   "annual": 0.973,
    "price": 82.38999938964844,
    "yield": 3.418,
-   "annualYield": null,
+   "annualYield": 1.18,
    "exchanges": [
     {
      "name": "Binance",
@@ -458,7 +476,15 @@
      "pays": "yes"
     }
    ],
-   "announcements": []
+   "announcements": [
+    {
+     "ex": "Binance",
+     "title": "Binance Will Support the Cash Dividend Distribution of Meta Platforms, Inc. (META), iShares MSCI South Korea ETF (EWY), iShares MSCI Brazil ETF (EWZ), iShares MSCI Brazil Small-Cap ETF (EWZS), iShares",
+     "url": "https://www.binance.com/en/support/announcement/6aa342d0fc094247b161cb8624824485",
+     "ts": 0,
+     "kind": "bStocks"
+    }
+   ]
   },
   {
    "symbol": "EWY",
@@ -477,10 +503,10 @@
    "currency": "USD",
    "amount": 2.037,
    "amountSource": "estimate",
-   "annual": null,
+   "annual": 0.63,
    "price": 142.38999938964844,
    "yield": 1.431,
-   "annualYield": null,
+   "annualYield": 0.44,
    "exchanges": [
     {
      "name": "Binance",
@@ -495,7 +521,15 @@
      "pays": "yes"
     }
    ],
-   "announcements": []
+   "announcements": [
+    {
+     "ex": "Binance",
+     "title": "Binance Will Support the Cash Dividend Distribution of Meta Platforms, Inc. (META), iShares MSCI South Korea ETF (EWY), iShares MSCI Brazil ETF (EWZ), iShares MSCI Brazil Small-Cap ETF (EWZS), iShares",
+     "url": "https://www.binance.com/en/support/announcement/6aa342d0fc094247b161cb8624824485",
+     "ts": 0,
+     "kind": "bStocks"
+    }
+   ]
   },
   {
    "symbol": "IWM",
@@ -532,7 +566,15 @@
      "pays": "yes"
     }
    ],
-   "announcements": []
+   "announcements": [
+    {
+     "ex": "Binance",
+     "title": "Binance Will Support the Cash Dividend Distribution of Meta Platforms, Inc. (META), iShares MSCI South Korea ETF (EWY), iShares MSCI Brazil ETF (EWZ), iShares MSCI Brazil Small-Cap ETF (EWZS), iShares",
+     "url": "https://www.binance.com/en/support/announcement/6aa342d0fc094247b161cb8624824485",
+     "ts": 0,
+     "kind": "bStocks"
+    }
+   ]
   },
   {
    "symbol": "SOXX",
@@ -569,7 +611,15 @@
      "pays": "yes"
     }
    ],
-   "announcements": []
+   "announcements": [
+    {
+     "ex": "Binance",
+     "title": "Binance Will Support the Cash Dividend Distribution of Meta Platforms, Inc. (META), iShares MSCI South Korea ETF (EWY), iShares MSCI Brazil ETF (EWZ), iShares MSCI Brazil Small-Cap ETF (EWZS), iShares",
+     "url": "https://www.binance.com/en/support/announcement/6aa342d0fc094247b161cb8624824485",
+     "ts": 0,
+     "kind": "bStocks"
+    }
+   ]
   },
   {
    "symbol": "ARTY",
@@ -602,7 +652,15 @@
      "pays": "yes"
     }
    ],
-   "announcements": []
+   "announcements": [
+    {
+     "ex": "Binance",
+     "title": "Binance Will Support the Cash Dividend Distribution of Meta Platforms, Inc. (META), iShares MSCI South Korea ETF (EWY), iShares MSCI Brazil ETF (EWZ), iShares MSCI Brazil Small-Cap ETF (EWZS), iShares",
+     "url": "https://www.binance.com/en/support/announcement/6aa342d0fc094247b161cb8624824485",
+     "ts": 0,
+     "kind": "bStocks"
+    }
+   ]
   },
   {
    "symbol": "CRM",
@@ -638,7 +696,15 @@
      "pays": "yes"
     }
    ],
-   "announcements": []
+   "announcements": [
+    {
+     "ex": "Binance",
+     "title": "Binance Will Support the Cash Dividend Distribution of Meta Platforms, Inc. (META), iShares MSCI South Korea ETF (EWY), iShares MSCI Brazil ETF (EWZ), iShares MSCI Brazil Small-Cap ETF (EWZS), iShares",
+     "url": "https://www.binance.com/en/support/announcement/6aa342d0fc094247b161cb8624824485",
+     "ts": 0,
+     "kind": "bStocks"
+    }
+   ]
   },
   {
    "symbol": "HPE",
@@ -679,7 +745,15 @@
      "pays": "yes"
     }
    ],
-   "announcements": []
+   "announcements": [
+    {
+     "ex": "Binance",
+     "title": "Binance Will Support the Cash Dividend Distribution of Alphabet Inc. (GOOGL), BitMine Immersion Technologies, Inc. (BMNR), Hewlett Packard Enterprise (HPE) and Taiwan Semiconductor Manufacturing Compa",
+     "url": "https://www.binance.com/en/support/announcement/a565007f5e9d42c28c4fd79608282b5a",
+     "ts": 0,
+     "kind": "bStocks"
+    }
+   ]
   },
   {
    "symbol": "SPY",
@@ -716,7 +790,15 @@
      "pays": "yes"
     }
    ],
-   "announcements": []
+   "announcements": [
+    {
+     "ex": "Binance",
+     "title": "Binance Will Support the Cash Dividend Distribution of Meta Platforms, Inc. (META), iShares MSCI South Korea ETF (EWY), iShares MSCI Brazil ETF (EWZ), iShares MSCI Brazil Small-Cap ETF (EWZS), iShares",
+     "url": "https://www.binance.com/en/support/announcement/6aa342d0fc094247b161cb8624824485",
+     "ts": 0,
+     "kind": "bStocks"
+    }
+   ]
   },
   {
    "symbol": "URNM",
@@ -1638,7 +1720,15 @@
      "pays": "yes"
     }
    ],
-   "announcements": []
+   "announcements": [
+    {
+     "ex": "Binance",
+     "title": "Important Updates on Dividend Adjustment Process of SKHYNIXUSDT and SKHYUSDT Perpetual Contracts",
+     "url": "https://www.binance.com/en/support/announcement/44edf62f435a45ebb5dbc890f827e156",
+     "ts": 0,
+     "kind": ""
+    }
+   ]
   },
   {
    "symbol": "MU",
@@ -1826,7 +1916,15 @@
      "pays": "yes"
     }
    ],
-   "announcements": []
+   "announcements": [
+    {
+     "ex": "Binance",
+     "title": "Binance Will Support the Cash Dividend Distribution of Meta Platforms, Inc. (META), iShares MSCI South Korea ETF (EWY), iShares MSCI Brazil ETF (EWZ), iShares MSCI Brazil Small-Cap ETF (EWZS), iShares",
+     "url": "https://www.binance.com/en/support/announcement/6aa342d0fc094247b161cb8624824485",
+     "ts": 0,
+     "kind": "bStocks"
+    }
+   ]
   },
   {
    "symbol": "EWZS",
@@ -1863,7 +1961,15 @@
      "pays": "yes"
     }
    ],
-   "announcements": []
+   "announcements": [
+    {
+     "ex": "Binance",
+     "title": "Binance Will Support the Cash Dividend Distribution of Meta Platforms, Inc. (META), iShares MSCI South Korea ETF (EWY), iShares MSCI Brazil ETF (EWZ), iShares MSCI Brazil Small-Cap ETF (EWZS), iShares",
+     "url": "https://www.binance.com/en/support/announcement/6aa342d0fc094247b161cb8624824485",
+     "ts": 0,
+     "kind": "bStocks"
+    }
+   ]
   },
   {
    "symbol": "BITO",
@@ -2368,7 +2474,15 @@
      "pays": "yes"
     }
    ],
-   "announcements": []
+   "announcements": [
+    {
+     "ex": "Binance",
+     "title": "Binance Will Support the Microsoft Corporation (MSFT) and Applied Materials, Inc. (AMAT) Cash Dividend Distribution via bStocks",
+     "url": "https://www.binance.com/en/support/announcement/d1bc1b9ca8ab4bb9800b205162964aea",
+     "ts": 0,
+     "kind": "bStocks"
+    }
+   ]
   },
   {
    "symbol": "AMAT",
@@ -2404,7 +2518,15 @@
      "pays": "yes"
     }
    ],
-   "announcements": []
+   "announcements": [
+    {
+     "ex": "Binance",
+     "title": "Binance Will Support the Microsoft Corporation (MSFT) and Applied Materials, Inc. (AMAT) Cash Dividend Distribution via bStocks",
+     "url": "https://www.binance.com/en/support/announcement/d1bc1b9ca8ab4bb9800b205162964aea",
+     "ts": 0,
+     "kind": "bStocks"
+    }
+   ]
   },
   {
    "symbol": "TSM",
@@ -2442,10 +2564,18 @@
    ],
    "announcements": [
     {
+     "ex": "Binance",
+     "title": "Binance Will Support the Cash Dividend Distribution of Alphabet Inc. (GOOGL), BitMine Immersion Technologies, Inc. (BMNR), Hewlett Packard Enterprise (HPE) and Taiwan Semiconductor Manufacturing Compa",
+     "url": "https://www.binance.com/en/support/announcement/a565007f5e9d42c28c4fd79608282b5a",
+     "ts": 0,
+     "kind": "bStocks"
+    },
+    {
      "ex": "Bitget",
      "title": "[Important] Bitget Announcement on Cash Dividend Settlement for OXYUSDT、TSMUSDT Stock Perps latest_news",
      "url": "https://www.bitget.com/en/support/articles/12560603902385",
-     "ts": 1796605205
+     "ts": 1796605205,
+     "kind": ""
     }
    ]
   }
@@ -2643,48 +2773,14 @@
  "announcements_failed": [],
  "announce_diag": {
   "Binance:49": {
-   "статей": 0,
-   "ключі": [
-    "code",
-    "data",
-    "message",
-    "messageDetail",
-    "success"
-   ],
-   "перша": null
+   "статей": 100,
+   "код": "000000",
+   "повідомлення": "None"
   },
   "Binance:93": {
-   "статей": 0,
-   "ключі": [
-    "code",
-    "data",
-    "message",
-    "messageDetail",
-    "success"
-   ],
-   "перша": null
-  },
-  "Binance:48": {
-   "статей": 0,
-   "ключі": [
-    "code",
-    "data",
-    "message",
-    "messageDetail",
-    "success"
-   ],
-   "перша": null
-  },
-  "Binance:161": {
-   "статей": 0,
-   "ключі": [
-    "code",
-    "data",
-    "message",
-    "messageDetail",
-    "success"
-   ],
-   "перша": null
+   "статей": 100,
+   "код": "000000",
+   "повідомлення": "None"
   }
  },
  "exchange_fields": {

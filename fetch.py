@@ -17,7 +17,7 @@ def http(url, body=None):
 
 
 # ---- біржі: повертають {SYMBOL: verified_stock_flag} ----
-BINANCE_PROXY = "https://dividend-calendar.ddzisko.workers.dev/api/binance"
+BINANCE_PROXY = "https://dividend-calendar.cryptodzis.workers.dev/api/binance"
 
 def binance():
     try:  # напряму (працює з дому), інакше — через наш проксі на Cloudflare (з GitHub)
@@ -243,8 +243,15 @@ def yahoo_event(ysym, today, nas=None, trace=None, est_days=None):
         return None
 
     last = info.get("lastDividendValue")
-    if nas and nas.get("amount") and d.isoformat() == nas["date"]:
-        last = nas["amount"]
+    source = "estimate" if estimated else "last"
+    if nas and nas.get("amount") and d.isoformat() == nas["date"] and not estimated:
+        last, source = nas["amount"], "declared"
+    elif not estimated and ysym.isalpha() and len(ysym) <= 5:
+        # дата підтверджена, а оголошеної суми ще немає: питаємо Nasdaq по тікеру
+        n3 = nasdaq_symbol(ysym, today)
+        tr.append(f"nasdaq.amount={n3}")
+        if n3 and n3.get("amount") and n3["date"] == d.isoformat():
+            last, source = n3["amount"], "declared"
     if not last:  # беремо останню виплату з історії
         try:
             hist = t.dividends
@@ -254,7 +261,7 @@ def yahoo_event(ysym, today, nas=None, trace=None, est_days=None):
     annual = info.get("dividendRate") or info.get("trailingAnnualDividendRate") or (nas or {}).get("annual")
     return {"estimated": estimated, "date": d.isoformat(), "name": info.get("shortName") or (nas or {}).get("name") or ysym,
             "currency": currency or "USD",
-            "amount": last, "annual": annual, "price": price,
+            "amount": last, "amountSource": source, "annual": annual, "price": price,
             "yield": round(last / price * 100, 3) if (last and price) else None,
             "annualYield": round(annual / price * 100, 2) if (annual and price) else None}
 

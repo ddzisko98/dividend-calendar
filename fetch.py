@@ -259,7 +259,8 @@ def yahoo_event(ysym, today, nas=None, trace=None, est_days=None):
         except Exception:
             last = None
     annual = info.get("dividendRate") or info.get("trailingAnnualDividendRate") or (nas or {}).get("annual")
-    return {"estimated": estimated, "date": d.isoformat(), "name": info.get("shortName") or (nas or {}).get("name") or ysym,
+    basis = [x.isoformat() for x in hist_dates(t)[-4:]] if estimated else None
+    return {"estimated": estimated, "basis": basis, "date": d.isoformat(), "name": info.get("shortName") or (nas or {}).get("name") or ysym,
             "currency": currency or "USD",
             "amount": last, "amountSource": source, "annual": annual, "price": price,
             "yield": round(last / price * 100, 3) if (last and price) else None,

@@ -54,7 +54,37 @@ def apex():
 FETCHERS = {"Binance": binance, "GRVT": grvt, "ApeX": apex}
 
 
-def yahoo_event(ysym, today):
+def nasdaq_calendar(days=45):
+    """Календар дивідендів Nasdaq (включно з ETF) — запасне джерело, коли Yahoo не дає ex-дату."""
+    out, today = {}, dt.datetime.now(dt.timezone.utc).date()
+    for i in range(days):
+        day = today + dt.timedelta(days=i)
+        if day.weekday() > 4:
+            continue
+        try:
+            d = http(f"https://api.nasdaq.com/api/calendar/dividends?date={day.isoformat()}")
+            for r in (d.get("data", {}).get("calendar", {}).get("rows") or []):
+                sym = (r.get("symbol") or "").strip().upper()
+                try:
+                    amt = float(str(r.get("dividend_Rate")).replace("$", "").replace(",", ""))
+                except Exception:
+                    amt = None
+                try:
+                    ann = float(str(r.get("indicated_Annual_Dividend")).replace("$", "").replace(",", ""))
+                except Exception:
+                    ann = None
+                if sym and sym not in out:
+                    out[sym] = {"date": day.isoformat(), "amount": amt, "annual": ann, "name": r.get("companyName")}
+        except Exception as e:
+            print("Nasdaq", day, "помилка:", e)
+            if i == 0:
+                break
+        time.sleep(0.25)
+    print("Nasdaq календар:", len(out), "тікерів")
+    return out
+
+
+def yahoo_event(ysym, today, nas=None):
     t = yf.Ticker(ysym)
     info = t.info
     if info.get("quoteType") not in ("EQUITY", "ETF"):
@@ -73,16 +103,20 @@ def yahoo_event(ysym, today):
                 d = v if isinstance(v, dt.date) else dt.date.fromisoformat(str(v)[:10])
         except Exception:
             pass
+    if nas and (not d or d < today):  # Yahoo не дав (або дав стару) дату — беремо з Nasdaq
+        d = dt.date.fromisoformat(nas["date"])
     if not d or d < today:
         return None
     last = info.get("lastDividendValue")
+    if nas and nas.get("amount") and d.isoformat() == nas["date"]:
+        last = nas["amount"]
     if not last:  # для ETF цього поля часто немає — беремо останню виплату з історії
         try:
             hist = t.dividends
             last = float(hist.iloc[-1]) if len(hist) else None
         except Exception:
             last = None
-    annual = info.get("dividendRate") or info.get("trailingAnnualDividendRate")
+    annual = info.get("dividendRate") or info.get("trailingAnnualDividendRate") or (nas or {}).get("annual")
     return {"date": d.isoformat(), "name": info.get("shortName"), "currency": info.get("currency"),
             "amount": last, "annual": annual, "price": price,
             "yield": round(last / price * 100, 3) if last else None,
@@ -114,16 +148,19 @@ def main():
     universe -= set(cfg.get("blocklist", []))
 
     today = dt.datetime.now(dt.timezone.utc).date()
+    nas_all = nasdaq_calendar(int(cfg.get("days_ahead", 45)))
     events, unmapped = [], []
     for sym in sorted(universe):
         ysym = cfg["map"].get(sym, sym)
         try:
-            ev = yahoo_event(ysym, today)
+            ev = yahoo_event(ysym, today, nas_all.get(ysym.upper()) or nas_all.get(sym))
         except Exception as e:
             ev = None
+            if sym in cfg.get("debug_symbols", []):
+                print("DEBUG ПОМИЛКА", sym, repr(e))
         time.sleep(0.4)
         if sym in cfg.get("debug_symbols", []):
-            print("DEBUG", sym, ysym, "->", ev)
+            print("DEBUG", sym, ysym, "nasdaq:", nas_all.get(ysym.upper()) or nas_all.get(sym), "->", ev)
         if not ev or (ev["yield"] or 0) < cfg.get("min_yield_percent", 1.0):
             continue
         where = [{"name": n, "pays": pol["exchanges"].get(n, {}).get("pays", "unknown")}

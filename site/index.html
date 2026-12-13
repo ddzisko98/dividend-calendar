@@ -76,6 +76,7 @@ select,input[type=number]{background:var(--surface);color:var(--ink);border:1px 
 .lrow .tk a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
 .lrow .tk a:hover{text-decoration-color:var(--accent);color:var(--accent)}
 .lrow .est-tag{display:inline-block;margin-left:6px;padding:0 6px;border-radius:6px;background:var(--est-soft);color:var(--est);font-size:12px}
+.srcn{display:block;color:var(--mute);font-size:12px}
 .empty{padding:26px 12px;color:var(--mute)}
 
 .ex{display:inline-flex;align-items:center;gap:5px;margin:2px 6px 2px 0;padding:2px 9px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:inherit;font-size:13px;text-decoration:none;white-space:nowrap}
@@ -97,6 +98,8 @@ a.ex:hover{border-color:var(--accent)}
 #pop .lk.yes span:last-child{color:var(--accent)} #pop .lk.no span:last-child{color:var(--no)}
 #pop .go{display:block;margin:0 0 8px;padding:10px 12px;border-radius:10px;background:var(--accent);color:var(--paper);font-weight:600;text-align:center;text-decoration:none}
 #pop .go:hover{filter:brightness(1.08)}
+#pop .ver{margin-top:12px;color:var(--mute);font-size:13px}
+#pop .ver a{margin-left:8px;color:var(--ink)}
 #pop .none-ex{color:var(--mute);font-size:13px}
 
 footer{margin-top:36px;color:var(--mute);font-size:13px;max-width:70ch}
@@ -133,6 +136,7 @@ footer{margin-top:36px;color:var(--mute);font-size:13px;max-width:70ch}
     <label>Біржа <select id="ex"><option value="">Усі</option></select></label>
     <label>Нараховує дивіденд <select id="pay"><option value="">Не важливо</option><option value="yes">Так</option></select></label>
     <label>Від, % за виплату <input id="miny" type="number" step="0.1" min="0" value="0" style="width:84px"></label>
+    <label><input id="noest" type="checkbox"> Лише підтверджені дати</label>
   </div>
   <div class="legend">
     <span><b style="color:var(--accent)">✓</b> біржа нараховує або списує дивіденд</span>
@@ -160,6 +164,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const SYM={yes:"✓",no:"✗",none:"–"};
 const WORD={yes:"нараховує",no:"не нараховує",none:"правил немає"};
+const SRC=e=>e.amountSource==="declared"?"Оголошена сума":e.estimated?"Сума (торішня)":"Остання виплата";
 const pays=p=>p==="yes"||p==="no"?p:"none";
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 const TODAY=iso(new Date());
@@ -183,7 +188,7 @@ function init(){
 
 function filt(){
   const x=$("ex").value,m=parseFloat($("miny").value)||0,p=$("pay").value;
-  return D.events.filter(e=>(!x||e.exchanges.some(a=>a.name===x))&&(!p||e.exchanges.some(a=>pays(a.pays)==="yes"&&(!x||a.name===x)))&&((e.yield||0)>=m));
+  return D.events.filter(e=>(!x||e.exchanges.some(a=>a.name===x))&&(!p||e.exchanges.some(a=>pays(a.pays)==="yes"&&(!x||a.name===x)))&&((e.yield||0)>=m)&&!($("noest").checked&&e.estimated));
 }
 
 function days(from,to){return Math.round((new Date(to)-new Date(from))/864e5)}
@@ -217,8 +222,8 @@ function render(){
   const month=ev.filter(e=>e.date.startsWith(pre)).sort((a,b)=>a.date.localeCompare(b.date)||(b.yield||0)-(a.yield||0));
   $("ltitle").textContent="Виплати: "+MN[m].toLowerCase();
   $("rows").innerHTML=month.length?
-    `<div class="lrow head"><span>Ex-дата</span><span>Тікер</span><span>Компанія</span><span>Остання сума</span><span>За виплату</span><span>Річних</span><span>Де торгувати</span></div>`+
-    month.map(e=>`<div class="lrow"><span>${e.estimated?"~":""}${e.date}${e.estimated?`<span class="est-tag">оцінка</span>`:""}</span><span class="tk">${e.exchanges.some(x=>x.name==="Binance")?`<a href="${esc(link("Binance",e.symbol))}" target="_blank" rel="noopener" title="Відкрити на Binance">${esc(e.symbol)}</a>`:esc(e.symbol)}</span><span>${esc(e.name)}</span><span data-l="Сума">${e.amount!=null?e.amount+" "+esc(e.currency):"–"}</span><span data-l="За виплату">${e.yield!=null?e.yield+"%":"–"}</span><span data-l="Річних">${e.annualYield!=null?e.annualYield+"%":"–"}</span><span class="c-ex">${chips(e,true)}</span></div>`).join(""):
+    `<div class="lrow head"><span>Ex-дата</span><span>Тікер</span><span>Компанія</span><span>Сума</span><span>За виплату</span><span>Річних</span><span>Де торгувати</span></div>`+
+    month.map(e=>`<div class="lrow"><span>${e.estimated?"~":""}${e.date}${e.estimated?`<span class="est-tag">оцінка</span>`:""}</span><span class="tk">${e.exchanges.some(x=>x.name==="Binance")?`<a href="${esc(link("Binance",e.symbol))}" target="_blank" rel="noopener" title="Відкрити на Binance">${esc(e.symbol)}</a>`:esc(e.symbol)}</span><span>${esc(e.name)}</span><span data-l="Сума">${e.amount!=null?e.amount+" "+esc(e.currency)+`<small class="srcn">${e.amountSource==="declared"?"оголошена":e.estimated?"торішня":"остання виплата"}</small>`:"–"}</span><span data-l="За виплату">${e.yield!=null?e.yield+"%":"–"}</span><span data-l="Річних">${e.annualYield!=null?e.annualYield+"%":"–"}</span><span class="c-ex">${chips(e,true)}</span></div>`).join(""):
     `<div class="empty">У цьому місяці немає виплат за обраними фільтрами. Спробуйте інший місяць або зніміть фільтр.</div>`;
 }
 
@@ -230,11 +235,13 @@ function show(btn){
   const links=e.exchanges.map(x=>{const p=pays(x.pays),u=link(x.name,e.symbol);
     const body=`<span><b>${esc(x.name)}</b></span><span>${SYM[p]} ${WORD[p]}</span>`;
     return u?`<a class="lk ${p}" href="${esc(u)}" target="_blank" rel="noopener" title="${esc(note(x.name))}">${body}</a>`:`<div class="lk ${p}">${body}</div>`}).join("");
+  const ys=e.yahoo||e.symbol,us=/^[A-Za-z]{1,5}$/.test(ys);
+  const ver=`<div class="ver">Перевірити вручну: ${us?`<a href="https://www.nasdaq.com/market-activity/stocks/${esc(ys.toLowerCase())}/dividend-history" target="_blank" rel="noopener">Nasdaq</a> `:""}<a href="https://finance.yahoo.com/quote/${encodeURIComponent(ys)}/history/?filter=div" target="_blank" rel="noopener">Yahoo</a> <a href="https://www.google.com/search?q=${encodeURIComponent(e.symbol+" ex-dividend date")}" target="_blank" rel="noopener">Google</a></div>`;
   pop.innerHTML=`<div class="h"><b>${esc(e.symbol)}</b><span class="nm">${esc(e.date)}</span></div><div class="nm">${esc(e.name)}</div>`+
-    `<dl><dt>Остання сума</dt><dd>${e.amount!=null?e.amount+" "+esc(e.currency):"–"}</dd><dt>За виплату</dt><dd>${e.yield!=null?e.yield+"%":"–"}</dd><dt>Річних</dt><dd>${e.annualYield!=null?e.annualYield+"%":"–"}</dd></dl>`+
-    (e.estimated?`<p class="est-note">Дату ще не оголошено. Це оцінка за історією виплат, точність кілька днів.</p>`:"")+
+    `<dl><dt>${SRC(e)}</dt><dd>${e.amount!=null?e.amount+" "+esc(e.currency):"–"}</dd><dt>За виплату</dt><dd>${e.yield!=null?e.yield+"%":"–"}</dd><dt>Річних</dt><dd>${e.annualYield!=null?e.annualYield+"%":"–"}</dd></dl>`+
+    (e.estimated?`<p class="est-note">Дату ще не оголошено. Це оцінка за історією виплат, точність кілька днів.${e.basis&&e.basis.length?`<br>Останні ex-дати: ${e.basis.slice().reverse().map(esc).join(", ")}`:""}</p>`:"")+
     (e.exchanges.some(x=>x.name==="Binance")?`<a class="go" href="${esc(link("Binance",e.symbol))}" target="_blank" rel="noopener">Відкрити ${esc(e.symbol)}USDT на Binance</a>`:"")+
-    (links||`<div class="none-ex">Немає на жодній з обраних бірж.</div>`);
+    (links||`<div class="none-ex">Немає на жодній з обраних бірж.</div>`)+ver;
   pop.classList.add("on");
   const r=btn.getBoundingClientRect(),w=pop.offsetWidth,hh=pop.offsetHeight;
   let x=Math.min(Math.max(10,r.left),innerWidth-w-10),yy=r.bottom+6;
@@ -252,7 +259,7 @@ addEventListener("scroll",hide,{passive:true});
 
 $("prev").onclick=()=>{cur.setMonth(cur.getMonth()-1);hide();render()};
 $("next2").onclick=()=>{cur.setMonth(cur.getMonth()+1);hide();render()};
-$("ex").onchange=$("pay").onchange=$("miny").oninput=()=>{hide();render()};
+$("ex").onchange=$("pay").onchange=$("noest").onchange=$("miny").oninput=()=>{hide();render()};
 </script>
 </body>
 </html>

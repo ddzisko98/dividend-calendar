@@ -49,6 +49,7 @@ select,input[type=number]{background:var(--surface);color:var(--ink);border:1px 
 .kpi .s{color:var(--mute);font-size:12.5px;min-height:1.2em;line-height:1.35}
 .kpi.hot{border-color:var(--accent)} .kpi.hot .v{color:var(--accent)}
 @media (max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.an.soft{color:var(--mute)}
 .an{color:var(--accent);font-size:11px;margin-left:4px;vertical-align:1px}
 .legend b.an{font-size:13px;margin:0}
 #pop .anns{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:13px}
@@ -160,7 +161,8 @@ footer{margin-top:36px;color:var(--mute);font-size:13px;max-width:70ch}
   <div class="legend">
     <span><b style="color:var(--est)">~</b> дату не оголошено, це оцінка за історією виплат</span>
     <span><b>≈</b> дата підтверджена, але суму ще не оголошено: взято останню виплату</span>
-    <span><b class="an">●</b> біржа вже опублікувала анонс про цей дивіденд (позначка bStocks: анонс про токенізовані акції Binance, а не про корекцію ф'ючерса)</span>
+    <span><b class="an">●</b> біржа опублікувала анонс про дивіденд по ф'ючерсу</span>
+    <span><b class="an soft">○</b> є лише анонс bStocks (спот): дата дивіденду відома, але корекцію ф'ючерса ще не оголошено</span>
   </div>
 
   <div class="monthbar"><button id="prev" aria-label="Попередній місяць">‹</button><b id="title"></b><button id="next2" aria-label="Наступний місяць">›</button></div>
@@ -196,7 +198,10 @@ function link(name,sym){const p=D.policies&&D.policies.exchanges&&D.policies.exc
 const anns=e=>e.announcements||[];
 const exPays=(e,x)=>pays(x.pays);
 const annBy=e=>[...new Set(anns(e).map(a=>a.ex))];
-const annDot=(e,name)=>{const l=anns(e).filter(a=>!name||a.ex===name);return l.length?`<span class="an" title="${esc("Анонс: "+[...new Set(l.map(a=>a.ex))].join(", "))}">●</span>`:""};
+const isSpot=a=>a.kind==="bStocks";
+const annDot=(e,name)=>{const l=anns(e).filter(a=>!name||a.ex===name);if(!l.length)return "";
+  const names=[...new Set(l.map(a=>a.ex))].join(", ");
+  return l.every(isSpot)?`<span class="an soft" title="${esc("Лише анонс bStocks (спот): "+names)}">○</span>`:`<span class="an" title="${esc("Анонс: "+names)}">●</span>`};
 function note(name){return (D.policies&&D.policies.exchanges&&D.policies.exchanges[name]&&D.policies.exchanges[name].note)||""}
 
 
@@ -243,7 +248,7 @@ function renderKpis(){
 function filt(){
   const m=parseFloat($("miny").value)||0;
   const ex=$("exsel").value;
-  return D.events.filter(e=>((e.yield||0)>=m)&&!($("noest").checked&&e.estimated)&&(!ex||e.exchanges.some(x=>x.name===ex))&&!($("onlyann").checked&&!anns(e).length));
+  return D.events.filter(e=>((e.yield||0)>=m)&&!($("noest").checked&&e.estimated)&&(!ex||e.exchanges.some(x=>x.name===ex))&&!($("onlyann").checked&&!anns(e).some(a=>!isSpot(a))));
 }
 
 function days(from,to){return Math.round((new Date(to)-new Date(from))/864e5)}
@@ -289,7 +294,7 @@ function show(btn){
   const [sym,date]=btn.dataset.id.split("|"),e=D.events.find(x=>x.symbol===sym&&x.date===date);if(!e)return;
   clearTimeout(hideT);if(anchor)anchor.setAttribute("aria-expanded","false");anchor=btn;btn.setAttribute("aria-expanded","true");
   const links=e.exchanges.map(x=>{const p=exPays(e,x),u=link(x.name,e.symbol),ann=anns(e).some(a=>a.ex===x.name);
-    const body=`<span><b>${esc(x.name)}</b></span><span>${SYM[p]} ${WORD[p]}${ann?` <span class="an" title="Біржа опублікувала анонс">●</span> ${anns(e).filter(a=>a.ex===x.name).every(a=>a.kind==="bStocks")?"анонс bStocks":"анонс"}`:""}</span>`;
+    const body=`<span><b>${esc(x.name)}</b></span><span>${SYM[p]} ${WORD[p]}${ann?(anns(e).filter(a=>a.ex===x.name).every(isSpot)?` <span class="an soft" title="Анонс про спот, не про ф'ючерс">○</span> bStocks (спот)`:` <span class="an" title="Біржа опублікувала анонс">●</span> анонс`):""}</span>`;
     return u?`<a class="lk ${p}" href="${esc(u)}" target="_blank" rel="noopener" title="${esc(note(x.name))}">${body}</a>`:`<div class="lk ${p}">${body}</div>`}).join("");
   const al=anns(e).slice().sort((x,y)=>y.ts-x.ts);
   const annBox=`<div class="anns"><b>Анонси бірж</b>`+(al.length?al.map(a=>`<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.title)}<small>${esc(a.ex)}${a.kind?" · "+esc(a.kind):""}${a.ts?" · "+new Date(a.ts*1000).toISOString().slice(0,10):""}</small></a>`).join(""):`<p class="none-ex">Анонсів бірж по цій акції не знайдено. Це не гарантує, що їх не було: перевір на самій біржі.</p>`)+`</div>`;

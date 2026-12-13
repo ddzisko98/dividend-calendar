@@ -1,1 +1,585 @@
-{"generated":"ще не запускалось","stale_exchanges":[],"policies":{"checked":"","exchanges":{}},"events":[],"no_dividend_or_unmapped":[]}
+{
+ "generated": "2026-12-13 11:43 UTC",
+ "stale_exchanges": [
+  "Binance",
+  "Bybit"
+ ],
+ "policies": {
+  "checked": "2026-12-13",
+  "exchanges": {
+   "Binance": {
+    "type": "CEX",
+    "pays": "yes",
+    "note": "Дивідендна корекція для нетто-позицій на момент ex-date",
+    "source": "https://ventureburn.com/binance-samsungusdt-dividend-adjustment/"
+   },
+   "Bybit": {
+    "type": "CEX",
+    "pays": "yes",
+    "note": "Лонги отримують суму дивіденду, шорти платять",
+    "source": "https://www.bybit.com/en/help-center/article/Cash-Dividend-Settlement-for-TradFi-Perpetual-Contracts"
+   },
+   "OKX": {
+    "type": "CEX",
+    "pays": "no",
+    "note": "Дивідендна корекція не застосовується",
+    "source": "https://okx-api.aperture.finance/nb/help/stock-perpetuals-faq"
+   },
+   "BingX": {
+    "type": "CEX",
+    "pays": "yes",
+    "note": "Через одноразову спеціальну комісію фандингу; не для контрактів не 24/7 та левередж-ETF",
+    "source": "https://bingx.com/en/support/articles/18079409985423"
+   },
+   "HTX": {
+    "type": "CEX",
+    "pays": "yes",
+    "note": "Механізм розрахунку дивідендів з 28.09",
+    "source": "https://www.htx.com/support/105044222712813/"
+   },
+   "Hyperliquid": {
+    "type": "DEX",
+    "pays": "unknown",
+    "note": "Ринки HIP-3 створюють різні команди, правила треба перевіряти по кожному ринку",
+    "source": ""
+   }
+  }
+ },
+ "events": [
+  {
+   "symbol": "META",
+   "yahoo": "META",
+   "date": "2026-12-14",
+   "name": "Meta Platforms, Inc.",
+   "currency": "USD",
+   "amount": 0.525,
+   "annual": 2.1,
+   "price": 687.34,
+   "yield": 0.076,
+   "annualYield": 0.31,
+   "exchanges": [
+    {
+     "name": "OKX",
+     "pays": "no"
+    },
+    {
+     "name": "Hyperliquid",
+     "pays": "unknown"
+    }
+   ]
+  },
+  {
+   "symbol": "STRC",
+   "yahoo": "STRC",
+   "date": "2026-12-14",
+   "name": "Strategy Inc - Variable Rate Se",
+   "currency": "USD",
+   "amount": 0.1,
+   "annual": 12.0,
+   "price": 91.96,
+   "yield": 0.109,
+   "annualYield": 13.05,
+   "exchanges": [
+    {
+     "name": "OKX",
+     "pays": "no"
+    },
+    {
+     "name": "Hyperliquid",
+     "pays": "unknown"
+    }
+   ]
+  },
+  {
+   "symbol": "ICE",
+   "yahoo": "ICE",
+   "date": "2026-12-16",
+   "name": "Intercontinental Exchange Inc.",
+   "currency": "USD",
+   "amount": 0.52,
+   "annual": 2.08,
+   "price": 180.04,
+   "yield": 0.289,
+   "annualYield": 1.16,
+   "exchanges": [
+    {
+     "name": "Hyperliquid",
+     "pays": "unknown"
+    }
+   ]
+  },
+  {
+   "symbol": "AVGO",
+   "yahoo": "AVGO",
+   "date": "2026-12-21",
+   "name": "Broadcom Inc.",
+   "currency": "USD",
+   "amount": 0.65,
+   "annual": 2.88,
+   "price": 350.8,
+   "yield": 0.185,
+   "annualYield": 0.82,
+   "exchanges": [
+    {
+     "name": "OKX",
+     "pays": "no"
+    },
+    {
+     "name": "Hyperliquid",
+     "pays": "unknown"
+    }
+   ]
+  },
+  {
+   "symbol": "VST",
+   "yahoo": "VST",
+   "date": "2026-12-22",
+   "name": "Vistra Corp.",
+   "currency": "USD",
+   "amount": 0.23,
+   "annual": 0.92,
+   "price": 125.45,
+   "yield": 0.183,
+   "annualYield": 0.73,
+   "exchanges": [
+    {
+     "name": "OKX",
+     "pays": "no"
+    },
+    {
+     "name": "Hyperliquid",
+     "pays": "unknown"
+    }
+   ]
+  },
+  {
+   "symbol": "LTC",
+   "yahoo": "LTC",
+   "date": "2026-12-23",
+   "name": "LTC Properties, Inc.",
+   "currency": "USD",
+   "amount": 0.19,
+   "annual": 2.28,
+   "price": 42.65,
+   "yield": 0.445,
+   "annualYield": 5.35,
+   "exchanges": [
+    {
+     "name": "OKX",
+     "pays": "no"
+    },
+    {
+     "name": "Hyperliquid",
+     "pays": "unknown"
+    }
+   ]
+  },
+  {
+   "symbol": "STX",
+   "yahoo": "STX",
+   "date": "2026-12-23",
+   "name": "Seagate Technology Holdings PLC",
+   "currency": "USD",
+   "amount": 0.74,
+   "annual": 3.04,
+   "price": 509.54,
+   "yield": 0.145,
+   "annualYield": 0.6,
+   "exchanges": [
+    {
+     "name": "OKX",
+     "pays": "no"
+    },
+    {
+     "name": "Hyperliquid",
+     "pays": "unknown"
+    }
+   ]
+  },
+  {
+   "symbol": "SUI",
+   "yahoo": "SUI",
+   "date": "2026-12-31",
+   "name": "Sun Communities, Inc.",
+   "currency": "USD",
+   "amount": 1.12,
+   "annual": 4.48,
+   "price": 119.38,
+   "yield": 0.938,
+   "annualYield": 3.75,
+   "exchanges": [
+    {
+     "name": "OKX",
+     "pays": "no"
+    },
+    {
+     "name": "Hyperliquid",
+     "pays": "unknown"
+    }
+   ]
+  },
+  {
+   "symbol": "MRVL",
+   "yahoo": "MRVL",
+   "date": "2027-01-08",
+   "name": "Marvell Technology, Inc.",
+   "currency": "USD",
+   "amount": 0.06,
+   "annual": 0.24,
+   "price": 148.86,
+   "yield": 0.04,
+   "annualYield": 0.16,
+   "exchanges": [
+    {
+     "name": "OKX",
+     "pays": "no"
+    },
+    {
+     "name": "Hyperliquid",
+     "pays": "unknown"
+    }
+   ]
+  },
+  {
+   "symbol": "DELL",
+   "yahoo": "DELL",
+   "date": "2027-01-19",
+   "name": "Dell Technologies Inc.",
+   "currency": "USD",
+   "amount": 0.63,
+   "annual": 2.52,
+   "price": 300.8,
+   "yield": 0.209,
+   "annualYield": 0.84,
+   "exchanges": [
+    {
+     "name": "OKX",
+     "pays": "no"
+    },
+    {
+     "name": "Hyperliquid",
+     "pays": "unknown"
+    }
+   ]
+  },
+  {
+   "symbol": "CL",
+   "yahoo": "CL",
+   "date": "2027-01-21",
+   "name": "Colgate-Palmolive Company",
+   "currency": "USD",
+   "amount": 0.53,
+   "annual": 2.12,
+   "price": 96.65,
+   "yield": 0.548,
+   "annualYield": 2.19,
+   "exchanges": [
+    {
+     "name": "OKX",
+     "pays": "no"
+    },
+    {
+     "name": "Hyperliquid",
+     "pays": "unknown"
+    }
+   ]
+  },
+  {
+   "symbol": "MSFT",
+   "yahoo": "MSFT",
+   "date": "2027-02-18",
+   "name": "Microsoft Corporation",
+   "currency": "USD",
+   "amount": 0.98,
+   "annual": 3.92,
+   "price": 439.91,
+   "yield": 0.223,
+   "annualYield": 0.89,
+   "exchanges": [
+    {
+     "name": "OKX",
+     "pays": "no"
+    },
+    {
+     "name": "Hyperliquid",
+     "pays": "unknown"
+    }
+   ]
+  },
+  {
+   "symbol": "AMAT",
+   "yahoo": "AMAT",
+   "date": "2027-02-25",
+   "name": "Applied Materials, Inc.",
+   "currency": "USD",
+   "amount": 0.53,
+   "annual": 2.12,
+   "price": 309.87,
+   "yield": 0.171,
+   "annualYield": 0.68,
+   "exchanges": [
+    {
+     "name": "OKX",
+     "pays": "no"
+    },
+    {
+     "name": "Hyperliquid",
+     "pays": "unknown"
+    }
+   ]
+  },
+  {
+   "symbol": "TSM",
+   "yahoo": "TSM",
+   "date": "2027-03-11",
+   "name": "Taiwan Semiconductor Manufactur",
+   "currency": "USD",
+   "amount": 1.06,
+   "annual": 4.03,
+   "price": 330.97,
+   "yield": 0.32,
+   "annualYield": 1.22,
+   "exchanges": [
+    {
+     "name": "OKX",
+     "pays": "no"
+    },
+    {
+     "name": "Hyperliquid",
+     "pays": "unknown"
+    }
+   ]
+  }
+ ],
+ "no_dividend_or_unmapped": [
+  "1000PEPE",
+  "10Y",
+  "2Y",
+  "30Y",
+  "AAOI",
+  "AAPL",
+  "ACN",
+  "ADA",
+  "ADVANTEST",
+  "ALUMINIUM",
+  "AMD",
+  "AMEC",
+  "AMZN",
+  "ANSEM",
+  "ANT",
+  "ANTH",
+  "ANTHROPIC",
+  "APP",
+  "ARM",
+  "ASML",
+  "BABA",
+  "BASED",
+  "BB",
+  "BCH",
+  "BE",
+  "BIOTECH",
+  "BIRD",
+  "BMNR",
+  "BNB",
+  "BOT",
+  "BRENTOIL",
+  "BTC",
+  "BTCD",
+  "BVIV",
+  "BX",
+  "CAMBRICON",
+  "CAR",
+  "CATL",
+  "CBRS",
+  "CIEN",
+  "CIFR",
+  "COHR",
+  "COIN",
+  "COPPER",
+  "CORN",
+  "COST",
+  "CRCL",
+  "CRDO",
+  "CRWD",
+  "CRWV",
+  "CVX",
+  "CXMT",
+  "DEEPSEEK",
+  "DEFENSE",
+  "DKNG",
+  "DOGE",
+  "DRAM",
+  "DRV",
+  "DXY",
+  "EBAY",
+  "ENA",
+  "ENERGY",
+  "ETH",
+  "EUR",
+  "EWJ",
+  "EWT",
+  "EWY",
+  "EWZ",
+  "FARTCOIN",
+  "GAS",
+  "GBP",
+  "GDX",
+  "GEV",
+  "GIGADEV",
+  "GLDMINE",
+  "GLW",
+  "GME",
+  "GOLD",
+  "GOLDJM",
+  "GOOGL",
+  "GPRO",
+  "H100",
+  "HIMS",
+  "HO",
+  "HOOD",
+  "HYPE",
+  "HYPE2",
+  "HYUNDAI",
+  "IBIDEN",
+  "IBM",
+  "IBOV",
+  "IGV",
+  "INFOTECH",
+  "INNOLIGHT",
+  "INTC",
+  "IONQ",
+  "IP",
+  "IREN",
+  "JIO",
+  "JP225",
+  "JPN225",
+  "JPY",
+  "KIOXIA",
+  "KORU",
+  "KR200",
+  "KRW",
+  "KSTR",
+  "KWEB",
+  "LIGHTER",
+  "LINK",
+  "LIT",
+  "LITE",
+  "LLY",
+  "LRCX",
+  "LYTE",
+  "MAG7",
+  "MAGS",
+  "MELI",
+  "MINIMAX",
+  "MOONSHOT",
+  "MRNA",
+  "MSTR",
+  "MU",
+  "MUU",
+  "NATGAS",
+  "NAVER",
+  "NBIS",
+  "NCLD",
+  "NET",
+  "NFLX",
+  "NIFTY",
+  "NOK",
+  "NOW",
+  "NU",
+  "NUCLEAR",
+  "NVDA",
+  "NVDL",
+  "OAI",
+  "OIL",
+  "OPENAI",
+  "ORCL",
+  "OTHERS",
+  "OURA",
+  "PALLADIUM",
+  "PANW",
+  "PAPER",
+  "PLATINUM",
+  "PLTR",
+  "PRL",
+  "PUMP",
+  "PURRDAT",
+  "QCOM",
+  "QNT",
+  "RBLX",
+  "RDDT",
+  "RELIANCE",
+  "RIVN",
+  "RKLB",
+  "ROBOT",
+  "RTX",
+  "SBE",
+  "SEMI",
+  "SEMIS",
+  "SHAZ",
+  "SHEIN",
+  "SILVER",
+  "SILVERJM",
+  "SKHX",
+  "SKHY",
+  "SMALL2000",
+  "SMCI",
+  "SMH",
+  "SMSN",
+  "SNAP",
+  "SNDK",
+  "SNOW",
+  "SNXX",
+  "SOFI",
+  "SOFTBANK",
+  "SOL",
+  "SOXL",
+  "SOXS",
+  "SOY",
+  "SP500",
+  "SPACEX",
+  "SPCX",
+  "TCNT",
+  "TENCENT",
+  "TER",
+  "TLT",
+  "TOTAL2",
+  "TQQQ",
+  "TREAD",
+  "TSLA",
+  "TTF",
+  "TTWO",
+  "TWST",
+  "U",
+  "UMC",
+  "UNITREE",
+  "URANIUM",
+  "URNM",
+  "US500",
+  "USA100",
+  "USA500",
+  "USAR",
+  "USBOND",
+  "USDE",
+  "USENERGY",
+  "USOIL",
+  "USTECH",
+  "VAR",
+  "VIX",
+  "VOL",
+  "WDC",
+  "WHEAT",
+  "WTI",
+  "WULF",
+  "XBI",
+  "XIAOMI",
+  "XLE",
+  "XMR",
+  "XPL",
+  "XRP",
+  "XYZ100",
+  "YMTC",
+  "ZEC",
+  "ZHIPU",
+  "ZM"
+ ]
+}

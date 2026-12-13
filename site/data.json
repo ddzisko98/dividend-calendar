@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13 18:49 UTC",
+ "generated": "2026-12-13 19:17 UTC",
  "stale_exchanges": [],
  "policies": {
   "checked": "2026-12-13",
@@ -237,6 +237,42 @@
    ]
   },
   {
+   "symbol": "ARTY",
+   "yahoo": "ARTY",
+   "maybeEtf": true,
+   "estimated": false,
+   "basis": null,
+   "dateSource": "binance",
+   "date": "2026-12-15",
+   "name": "iShares Future AI & Tech ETF",
+   "currency": "USD",
+   "amount": 0.043,
+   "amountSource": "estimate",
+   "annual": null,
+   "price": 58.72999954223633,
+   "yield": 0.073,
+   "annualYield": null,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    }
+   ],
+   "announcements": [
+    {
+     "ex": "Binance",
+     "title": "Binance Will Support the Cash Dividend Distribution of Meta Platforms, Inc. (META), iShares MSCI South Korea ETF (EWY), iShares MSCI Brazil ETF (EWZ), iShares MSCI Brazil Small-Cap ETF (EWZS), iShares",
+     "url": "https://www.binance.com/en/support/announcement/6aa342d0fc094247b161cb8624824485",
+     "ts": 0,
+     "kind": "bStocks"
+    }
+   ]
+  },
+  {
    "symbol": "BYD",
    "yahoo": "BYD",
    "maybeEtf": false,
@@ -267,6 +303,246 @@
     }
    ],
    "announcements": []
+  },
+  {
+   "symbol": "EWJ",
+   "yahoo": "EWJ",
+   "maybeEtf": true,
+   "estimated": false,
+   "basis": null,
+   "dateSource": "binance",
+   "date": "2026-12-15",
+   "name": "iShares MSCI Japan Index Fund",
+   "currency": "USD",
+   "amount": 0.501,
+   "amountSource": "estimate",
+   "annual": null,
+   "price": 87.2300033569336,
+   "yield": 0.574,
+   "annualYield": null,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
+    }
+   ],
+   "announcements": [
+    {
+     "ex": "Binance",
+     "title": "Binance Will Support the Cash Dividend Distribution of Meta Platforms, Inc. (META), iShares MSCI South Korea ETF (EWY), iShares MSCI Brazil ETF (EWZ), iShares MSCI Brazil Small-Cap ETF (EWZS), iShares",
+     "url": "https://www.binance.com/en/support/announcement/6aa342d0fc094247b161cb8624824485",
+     "ts": 0,
+     "kind": "bStocks"
+    }
+   ]
+  },
+  {
+   "symbol": "EWT",
+   "yahoo": "EWT",
+   "maybeEtf": true,
+   "estimated": false,
+   "basis": null,
+   "dateSource": "binance",
+   "date": "2026-12-15",
+   "name": "iShares MSCI Taiwan ETF",
+   "currency": "USD",
+   "amount": 2.816,
+   "amountSource": "estimate",
+   "annual": null,
+   "price": 82.38999938964844,
+   "yield": 3.418,
+   "annualYield": null,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
+    }
+   ],
+   "announcements": [
+    {
+     "ex": "Binance",
+     "title": "Binance Will Support the Cash Dividend Distribution of Meta Platforms, Inc. (META), iShares MSCI South Korea ETF (EWY), iShares MSCI Brazil ETF (EWZ), iShares MSCI Brazil Small-Cap ETF (EWZS), iShares",
+     "url": "https://www.binance.com/en/support/announcement/6aa342d0fc094247b161cb8624824485",
+     "ts": 0,
+     "kind": "bStocks"
+    }
+   ]
+  },
+  {
+   "symbol": "EWY",
+   "yahoo": "EWY",
+   "maybeEtf": true,
+   "estimated": false,
+   "basis": null,
+   "dateSource": "binance",
+   "date": "2026-12-15",
+   "name": "iShares MSCI South Korea ETF",
+   "currency": "USD",
+   "amount": 2.037,
+   "amountSource": "estimate",
+   "annual": null,
+   "price": 142.38999938964844,
+   "yield": 1.431,
+   "annualYield": null,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
+    }
+   ],
+   "announcements": [
+    {
+     "ex": "Binance",
+     "title": "Binance Will Support the Cash Dividend Distribution of Meta Platforms, Inc. (META), iShares MSCI South Korea ETF (EWY), iShares MSCI Brazil ETF (EWZ), iShares MSCI Brazil Small-Cap ETF (EWZS), iShares",
+     "url": "https://www.binance.com/en/support/announcement/6aa342d0fc094247b161cb8624824485",
+     "ts": 0,
+     "kind": "bStocks"
+    }
+   ]
+  },
+  {
+   "symbol": "EWZ",
+   "yahoo": "EWZ",
+   "maybeEtf": true,
+   "estimated": false,
+   "basis": null,
+   "dateSource": "binance",
+   "date": "2026-12-15",
+   "name": "iShares MSCI Brazil ETF",
+   "currency": "USD",
+   "amount": 0.331,
+   "amountSource": "estimate",
+   "annual": 0.902,
+   "price": 30.239999771118164,
+   "yield": 1.095,
+   "annualYield": 2.98,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
+    }
+   ],
+   "announcements": [
+    {
+     "ex": "Binance",
+     "title": "Binance Will Support the Cash Dividend Distribution of Meta Platforms, Inc. (META), iShares MSCI South Korea ETF (EWY), iShares MSCI Brazil ETF (EWZ), iShares MSCI Brazil Small-Cap ETF (EWZS), iShares",
+     "url": "https://www.binance.com/en/support/announcement/6aa342d0fc094247b161cb8624824485",
+     "ts": 0,
+     "kind": "bStocks"
+    }
+   ]
+  },
+  {
+   "symbol": "EWZS",
+   "yahoo": "EWZS",
+   "maybeEtf": true,
+   "estimated": false,
+   "basis": null,
+   "dateSource": "binance",
+   "date": "2026-12-15",
+   "name": "iShares MSCI Brazil Small-Cap E",
+   "currency": "USD",
+   "amount": 0.138,
+   "amountSource": "estimate",
+   "annual": null,
+   "price": 10.479999542236328,
+   "yield": 1.317,
+   "annualYield": null,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
+    }
+   ],
+   "announcements": [
+    {
+     "ex": "Binance",
+     "title": "Binance Will Support the Cash Dividend Distribution of Meta Platforms, Inc. (META), iShares MSCI South Korea ETF (EWY), iShares MSCI Brazil ETF (EWZ), iShares MSCI Brazil Small-Cap ETF (EWZS), iShares",
+     "url": "https://www.binance.com/en/support/announcement/6aa342d0fc094247b161cb8624824485",
+     "ts": 0,
+     "kind": "bStocks"
+    }
+   ]
+  },
+  {
+   "symbol": "IWM",
+   "yahoo": "IWM",
+   "maybeEtf": true,
+   "estimated": false,
+   "basis": null,
+   "dateSource": "binance",
+   "date": "2026-12-15",
+   "name": "iShares Russell 2000 Index Fund",
+   "currency": "USD",
+   "amount": 0.75,
+   "amountSource": "estimate",
+   "annual": 2.017,
+   "price": 263.25,
+   "yield": 0.285,
+   "annualYield": 0.77,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
+    }
+   ],
+   "announcements": [
+    {
+     "ex": "Binance",
+     "title": "Binance Will Support the Cash Dividend Distribution of Meta Platforms, Inc. (META), iShares MSCI South Korea ETF (EWY), iShares MSCI Brazil ETF (EWZ), iShares MSCI Brazil Small-Cap ETF (EWZS), iShares",
+     "url": "https://www.binance.com/en/support/announcement/6aa342d0fc094247b161cb8624824485",
+     "ts": 0,
+     "kind": "bStocks"
+    }
+   ]
   },
   {
    "symbol": "MRK",
@@ -309,6 +585,46 @@
      "url": "https://www.bitget.com/en/support/articles/12560603902969",
      "ts": 1797037205,
      "kind": ""
+    }
+   ]
+  },
+  {
+   "symbol": "SOXX",
+   "yahoo": "SOXX",
+   "maybeEtf": true,
+   "estimated": false,
+   "basis": null,
+   "dateSource": "binance",
+   "date": "2026-12-15",
+   "name": "iShares PHLX SOX Semiconductor ",
+   "currency": "USD",
+   "amount": 0.108333,
+   "amountSource": "estimate",
+   "annual": 3.135,
+   "price": 133.75,
+   "yield": 0.081,
+   "annualYield": 2.34,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
+    }
+   ],
+   "announcements": [
+    {
+     "ex": "Binance",
+     "title": "Binance Will Support the Cash Dividend Distribution of Meta Platforms, Inc. (META), iShares MSCI South Korea ETF (EWY), iShares MSCI Brazil ETF (EWZ), iShares MSCI Brazil Small-Cap ETF (EWZS), iShares",
+     "url": "https://www.binance.com/en/support/announcement/6aa342d0fc094247b161cb8624824485",
+     "ts": 0,
+     "kind": "bStocks"
     }
    ]
   },
@@ -393,272 +709,6 @@
      "url": "https://www.bitget.com/en/support/articles/12560603902991",
      "ts": 1797123605,
      "kind": ""
-    }
-   ]
-  },
-  {
-   "symbol": "EWJ",
-   "yahoo": "EWJ",
-   "maybeEtf": true,
-   "estimated": true,
-   "basis": [
-    "2024-12-17",
-    "2025-06-16",
-    "2025-12-16",
-    "2026-06-15"
-   ],
-   "dateSource": "estimate",
-   "date": "2026-12-16",
-   "name": "iShares MSCI Japan Index Fund",
-   "currency": "USD",
-   "amount": 0.501,
-   "amountSource": "estimate",
-   "annual": 0.702,
-   "price": 87.2300033569336,
-   "yield": 0.574,
-   "annualYield": 0.8,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "Bitget",
-     "pays": "yes"
-    },
-    {
-     "name": "OKX",
-     "pays": "yes"
-    }
-   ],
-   "announcements": [
-    {
-     "ex": "Binance",
-     "title": "Binance Will Support the Cash Dividend Distribution of Meta Platforms, Inc. (META), iShares MSCI South Korea ETF (EWY), iShares MSCI Brazil ETF (EWZ), iShares MSCI Brazil Small-Cap ETF (EWZS), iShares",
-     "url": "https://www.binance.com/en/support/announcement/6aa342d0fc094247b161cb8624824485",
-     "ts": 0,
-     "kind": "bStocks"
-    }
-   ]
-  },
-  {
-   "symbol": "EWT",
-   "yahoo": "EWT",
-   "maybeEtf": true,
-   "estimated": true,
-   "basis": [
-    "2022-12-13",
-    "2023-12-20",
-    "2024-12-17",
-    "2025-12-16"
-   ],
-   "dateSource": "estimate",
-   "date": "2026-12-16",
-   "name": "iShares MSCI Taiwan ETF",
-   "currency": "USD",
-   "amount": 2.816,
-   "amountSource": "estimate",
-   "annual": 0.973,
-   "price": 82.38999938964844,
-   "yield": 3.418,
-   "annualYield": 1.18,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "Bitget",
-     "pays": "yes"
-    },
-    {
-     "name": "OKX",
-     "pays": "yes"
-    }
-   ],
-   "announcements": [
-    {
-     "ex": "Binance",
-     "title": "Binance Will Support the Cash Dividend Distribution of Meta Platforms, Inc. (META), iShares MSCI South Korea ETF (EWY), iShares MSCI Brazil ETF (EWZ), iShares MSCI Brazil Small-Cap ETF (EWZS), iShares",
-     "url": "https://www.binance.com/en/support/announcement/6aa342d0fc094247b161cb8624824485",
-     "ts": 0,
-     "kind": "bStocks"
-    }
-   ]
-  },
-  {
-   "symbol": "EWY",
-   "yahoo": "EWY",
-   "maybeEtf": true,
-   "estimated": true,
-   "basis": [
-    "2022-12-13",
-    "2023-12-20",
-    "2024-12-17",
-    "2025-12-16"
-   ],
-   "dateSource": "estimate",
-   "date": "2026-12-16",
-   "name": "iShares MSCI South Korea ETF",
-   "currency": "USD",
-   "amount": 2.037,
-   "amountSource": "estimate",
-   "annual": 0.63,
-   "price": 142.38999938964844,
-   "yield": 1.431,
-   "annualYield": 0.44,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "Bitget",
-     "pays": "yes"
-    },
-    {
-     "name": "OKX",
-     "pays": "yes"
-    }
-   ],
-   "announcements": [
-    {
-     "ex": "Binance",
-     "title": "Binance Will Support the Cash Dividend Distribution of Meta Platforms, Inc. (META), iShares MSCI South Korea ETF (EWY), iShares MSCI Brazil ETF (EWZ), iShares MSCI Brazil Small-Cap ETF (EWZS), iShares",
-     "url": "https://www.binance.com/en/support/announcement/6aa342d0fc094247b161cb8624824485",
-     "ts": 0,
-     "kind": "bStocks"
-    }
-   ]
-  },
-  {
-   "symbol": "IWM",
-   "yahoo": "IWM",
-   "maybeEtf": true,
-   "estimated": true,
-   "basis": [
-    "2025-12-16",
-    "2026-03-17",
-    "2026-06-15",
-    "2026-09-15"
-   ],
-   "dateSource": "estimate",
-   "date": "2026-12-16",
-   "name": "iShares Russell 2000 Index Fund",
-   "currency": "USD",
-   "amount": 0.75,
-   "amountSource": "estimate",
-   "annual": 2.017,
-   "price": 263.25,
-   "yield": 0.285,
-   "annualYield": 0.77,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "Bitget",
-     "pays": "yes"
-    },
-    {
-     "name": "OKX",
-     "pays": "yes"
-    }
-   ],
-   "announcements": [
-    {
-     "ex": "Binance",
-     "title": "Binance Will Support the Cash Dividend Distribution of Meta Platforms, Inc. (META), iShares MSCI South Korea ETF (EWY), iShares MSCI Brazil ETF (EWZ), iShares MSCI Brazil Small-Cap ETF (EWZS), iShares",
-     "url": "https://www.binance.com/en/support/announcement/6aa342d0fc094247b161cb8624824485",
-     "ts": 0,
-     "kind": "bStocks"
-    }
-   ]
-  },
-  {
-   "symbol": "SOXX",
-   "yahoo": "SOXX",
-   "maybeEtf": true,
-   "estimated": true,
-   "basis": [
-    "2025-12-16",
-    "2026-03-17",
-    "2026-06-15",
-    "2026-09-15"
-   ],
-   "dateSource": "estimate",
-   "date": "2026-12-16",
-   "name": "iShares PHLX SOX Semiconductor ",
-   "currency": "USD",
-   "amount": 0.108333,
-   "amountSource": "estimate",
-   "annual": 3.135,
-   "price": 133.75,
-   "yield": 0.081,
-   "annualYield": 2.34,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "Bitget",
-     "pays": "yes"
-    },
-    {
-     "name": "OKX",
-     "pays": "yes"
-    }
-   ],
-   "announcements": [
-    {
-     "ex": "Binance",
-     "title": "Binance Will Support the Cash Dividend Distribution of Meta Platforms, Inc. (META), iShares MSCI South Korea ETF (EWY), iShares MSCI Brazil ETF (EWZ), iShares MSCI Brazil Small-Cap ETF (EWZS), iShares",
-     "url": "https://www.binance.com/en/support/announcement/6aa342d0fc094247b161cb8624824485",
-     "ts": 0,
-     "kind": "bStocks"
-    }
-   ]
-  },
-  {
-   "symbol": "ARTY",
-   "yahoo": "ARTY",
-   "maybeEtf": true,
-   "estimated": true,
-   "basis": [
-    "2023-12-20",
-    "2024-06-11",
-    "2024-12-17",
-    "2026-06-15"
-   ],
-   "dateSource": "estimate",
-   "date": "2026-12-17",
-   "name": "iShares Future AI & Tech ETF",
-   "currency": "USD",
-   "amount": 0.043,
-   "amountSource": "estimate",
-   "annual": null,
-   "price": 58.72999954223633,
-   "yield": 0.073,
-   "annualYield": null,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "Bitget",
-     "pays": "yes"
-    }
-   ],
-   "announcements": [
-    {
-     "ex": "Binance",
-     "title": "Binance Will Support the Cash Dividend Distribution of Meta Platforms, Inc. (META), iShares MSCI South Korea ETF (EWY), iShares MSCI Brazil ETF (EWZ), iShares MSCI Brazil Small-Cap ETF (EWZS), iShares",
-     "url": "https://www.binance.com/en/support/announcement/6aa342d0fc094247b161cb8624824485",
-     "ts": 0,
-     "kind": "bStocks"
     }
    ]
   },
@@ -759,14 +809,9 @@
    "symbol": "SPY",
    "yahoo": "SPY",
    "maybeEtf": true,
-   "estimated": true,
-   "basis": [
-    "2025-12-19",
-    "2026-03-20",
-    "2026-06-18",
-    "2026-09-18"
-   ],
-   "dateSource": "estimate",
+   "estimated": false,
+   "basis": null,
+   "dateSource": "binance",
    "date": "2026-12-18",
    "name": "State Street SPDR S&P 500 ETF T",
    "currency": "USD",
@@ -1880,96 +1925,6 @@
     }
    ],
    "announcements": []
-  },
-  {
-   "symbol": "EWZ",
-   "yahoo": "EWZ",
-   "maybeEtf": true,
-   "estimated": true,
-   "basis": [
-    "2025-06-16",
-    "2025-12-16",
-    "2025-12-30",
-    "2026-06-15"
-   ],
-   "dateSource": "estimate",
-   "date": "2026-12-30",
-   "name": "iShares MSCI Brazil ETF",
-   "currency": "USD",
-   "amount": 0.331,
-   "amountSource": "estimate",
-   "annual": 0.902,
-   "price": 30.239999771118164,
-   "yield": 1.095,
-   "annualYield": 2.98,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "Bitget",
-     "pays": "yes"
-    },
-    {
-     "name": "OKX",
-     "pays": "yes"
-    }
-   ],
-   "announcements": [
-    {
-     "ex": "Binance",
-     "title": "Binance Will Support the Cash Dividend Distribution of Meta Platforms, Inc. (META), iShares MSCI South Korea ETF (EWY), iShares MSCI Brazil ETF (EWZ), iShares MSCI Brazil Small-Cap ETF (EWZS), iShares",
-     "url": "https://www.binance.com/en/support/announcement/6aa342d0fc094247b161cb8624824485",
-     "ts": 0,
-     "kind": "bStocks"
-    }
-   ]
-  },
-  {
-   "symbol": "EWZS",
-   "yahoo": "EWZS",
-   "maybeEtf": true,
-   "estimated": true,
-   "basis": [
-    "2025-06-16",
-    "2025-12-16",
-    "2025-12-30",
-    "2026-06-15"
-   ],
-   "dateSource": "estimate",
-   "date": "2026-12-30",
-   "name": "iShares MSCI Brazil Small-Cap E",
-   "currency": "USD",
-   "amount": 0.138,
-   "amountSource": "estimate",
-   "annual": null,
-   "price": 10.479999542236328,
-   "yield": 1.317,
-   "annualYield": null,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "Bitget",
-     "pays": "yes"
-    },
-    {
-     "name": "OKX",
-     "pays": "yes"
-    }
-   ],
-   "announcements": [
-    {
-     "ex": "Binance",
-     "title": "Binance Will Support the Cash Dividend Distribution of Meta Platforms, Inc. (META), iShares MSCI South Korea ETF (EWY), iShares MSCI Brazil ETF (EWZ), iShares MSCI Brazil Small-Cap ETF (EWZS), iShares",
-     "url": "https://www.binance.com/en/support/announcement/6aa342d0fc094247b161cb8624824485",
-     "ts": 0,
-     "kind": "bStocks"
-    }
-   ]
   },
   {
    "symbol": "BITO",

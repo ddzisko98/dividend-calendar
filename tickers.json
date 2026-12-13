@@ -32,9 +32,7 @@
   "announce_types": {
     "Binance": [
       49,
-      93,
-      48,
-      161
+      93
     ],
     "Bybit": [
       "latest_bybit_news",

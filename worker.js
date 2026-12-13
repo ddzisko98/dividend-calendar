@@ -71,7 +71,7 @@ async function binance(url, request) {
 
 // Загальний проксі лише для публічних даних бірж (GET), із білим списком хостів.
 // Потрібен, бо GitHub (США) блокують Binance/Bybit та інші; Cloudflare запитує з Європи.
-const PROXY_HOSTS = ["fapi.binance.com", "www.binance.com", "api.bybit.com", "api.bitget.com", "www.okx.com"];
+const PROXY_HOSTS = ["fapi.binance.com", "www.binance.com", "api.bybit.com", "api.bytick.com", "api.bitget.com", "www.okx.com"];
 async function exchangeProxy(url, request) {
   let target;
   try { target = new URL(url.searchParams.get("u") || ""); } catch (e) { return new Response("bad url", { status: 400 }); }

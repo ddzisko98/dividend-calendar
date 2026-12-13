@@ -25,5 +25,7 @@
   ],
   "manual_events": [],
   "estimate_unconfirmed": true,
-  "days_ahead": 45
+  "days_ahead": 45,
+  "binance_proxy": "https://dividend-calendar.ddzisko.workers.dev/api/binance",
+  "_help_proxy": "Адреса проксі для Binance. Якщо змінюєш адресу сайту, впиши сюди нову: https://НОВА-АДРЕСА/api/binance"
 }

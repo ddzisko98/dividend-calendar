@@ -20,9 +20,13 @@ BINANCE_PROXY = "https://dividend-calendar.ddzisko.workers.dev/api/binance"
 def binance():
     try:  # напряму (працює з дому), інакше — через наш проксі на Cloudflare (з GitHub)
         d = http("https://fapi.binance.com/fapi/v1/exchangeInfo")
-        return {s["baseAsset"]: "TRADFI" in [x.upper() for x in s.get("underlyingSubType", [])]
-                for s in d["symbols"] if s.get("quoteAsset") == "USDT" and s.get("status") == "TRADING"
-                and s.get("contractType") == "PERPETUAL"}
+        out = {}
+        for s in d["symbols"]:
+            ct = str(s.get("contractType", "")).upper()
+            if s.get("quoteAsset") == "USDT" and s.get("status") == "TRADING" and "PERPETUAL" in ct:
+                sub = [x.upper() for x in s.get("underlyingSubType", [])]
+                out[s["baseAsset"]] = ct.startswith("TRADIFI") or "TRADFI" in sub or "TRADIFI" in sub
+        return out
     except Exception as e:
         print("Binance напряму не вийшло:", e, "-> проксі")
         return http(BINANCE_PROXY)

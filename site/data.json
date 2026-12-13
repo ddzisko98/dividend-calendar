@@ -1,13 +1,15 @@
 {
- "generated": "2026-12-13 16:23 UTC",
- "stale_exchanges": [],
+ "generated": "2026-12-13 17:00 UTC",
+ "stale_exchanges": [
+  "Bybit"
+ ],
  "policies": {
   "checked": "2026-12-13",
   "exchanges": {
    "Binance": {
     "type": "CEX",
     "pays": "yes",
-    "note": "Дивідендна корекція для нетто-позицій на момент ex-date.",
+    "note": "Дивідендна корекція для нетто-позицій на момент ex-date; біржа публікує анонс по контракту.",
     "source": "https://ventureburn.com/binance-samsungusdt-dividend-adjustment/",
     "url": "https://www.binance.com/en/futures/{T}USDT"
    },
@@ -38,6 +40,28 @@
     "note": "Окремо дивіденди не нараховуються: після ex-date ціну ф'ючерса коригують.",
     "source": "https://www.lbank.com/support/articles/2003070643385401344",
     "url": "https://www.lbank.com"
+   },
+   "Bitget": {
+    "type": "CEX",
+    "pays": "yes",
+    "note": "Нетто-лонги отримують, нетто-шорти платять суму дивіденду на контракт у USDT. Розрахунок за день до ex-date (T-1). Лише окремі акції США: ETF, корейські, японські, гонконгські акції та привілейовані не входять.",
+    "source": "https://www.bitget.com/support/articles/12560603884677",
+    "url": "https://www.bitget.com/futures/usdt/{T}USDT",
+    "scope": "us_single_stocks"
+   },
+   "Bybit": {
+    "type": "CEX",
+    "pays": "yes",
+    "note": "У довідковому центрі Bybit є стаття «Cash Dividend Settlement for TradFi Perpetual Contracts» (грошове врахування дивідендів). Саму статтю мені прочитати не вдалося, тож умови (хто платить, коли) перевір у ній.",
+    "source": "https://www.bybit.com/en/help-center/article/Cash-Dividend-Settlement-for-TradFi-Perpetual-Contracts",
+    "url": "https://www.bybit.com/trade/usdt/{T}USDT"
+   },
+   "OKX": {
+    "type": "CEX",
+    "pays": "yes",
+    "note": "Лонги отримують готівкою D × кількість контрактів, шорти платять. Застосовується не до всіх контрактів, а на розсуд OKX, про що сповіщають заздалегідь. Дані з дзеркала їхньої довідки, не з оригіналу.",
+    "source": "https://okx-api.aperture.finance/sv/help/tradfi-perpetuals-and-corporate-action-faq-uae",
+    "url": "https://www.okx.com/trade-swap/{t}-usdt-swap"
    }
   }
  },
@@ -45,6 +69,7 @@
   {
    "symbol": "LRCX",
    "yahoo": "LRCX",
+   "maybeEtf": false,
    "estimated": true,
    "basis": [
     "2026-03-04",
@@ -66,12 +91,22 @@
     {
      "name": "Binance",
      "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
     }
-   ]
+   ],
+   "announcements": []
   },
   {
    "symbol": "META",
    "yahoo": "META",
+   "maybeEtf": false,
    "estimated": false,
    "basis": null,
    "dateSource": "massive",
@@ -88,12 +123,22 @@
     {
      "name": "Binance",
      "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
     }
-   ]
+   ],
+   "announcements": []
   },
   {
    "symbol": "STRC",
    "yahoo": "STRC",
+   "maybeEtf": false,
    "estimated": false,
    "basis": null,
    "dateSource": "massive",
@@ -110,12 +155,22 @@
     {
      "name": "Binance",
      "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
     }
-   ]
+   ],
+   "announcements": []
   },
   {
    "symbol": "WMT",
    "yahoo": "WMT",
+   "maybeEtf": false,
    "estimated": true,
    "basis": [
     "2026-03-20",
@@ -137,12 +192,22 @@
     {
      "name": "Binance",
      "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
     }
-   ]
+   ],
+   "announcements": []
   },
   {
    "symbol": "BYD",
    "yahoo": "BYD",
+   "maybeEtf": false,
    "estimated": false,
    "basis": null,
    "dateSource": "massive",
@@ -159,12 +224,18 @@
     {
      "name": "Binance",
      "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
     }
-   ]
+   ],
+   "announcements": []
   },
   {
    "symbol": "MRK",
    "yahoo": "MRK",
+   "maybeEtf": false,
    "estimated": false,
    "basis": null,
    "dateSource": "massive",
@@ -181,12 +252,22 @@
     {
      "name": "Binance",
      "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
     }
-   ]
+   ],
+   "announcements": []
   },
   {
    "symbol": "STM",
    "yahoo": "STM",
+   "maybeEtf": false,
    "estimated": false,
    "basis": null,
    "dateSource": "massive",
@@ -203,12 +284,18 @@
     {
      "name": "Binance",
      "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
     }
-   ]
+   ],
+   "announcements": []
   },
   {
    "symbol": "DIS",
    "yahoo": "DIS",
+   "maybeEtf": false,
    "estimated": false,
    "basis": null,
    "dateSource": "massive",
@@ -225,12 +312,22 @@
     {
      "name": "Binance",
      "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
     }
-   ]
+   ],
+   "announcements": []
   },
   {
    "symbol": "EWJ",
    "yahoo": "EWJ",
+   "maybeEtf": true,
    "estimated": true,
    "basis": [
     "2024-12-17",
@@ -252,12 +349,22 @@
     {
      "name": "Binance",
      "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
     }
-   ]
+   ],
+   "announcements": []
   },
   {
    "symbol": "EWT",
    "yahoo": "EWT",
+   "maybeEtf": true,
    "estimated": true,
    "basis": [
     "2022-12-13",
@@ -279,12 +386,22 @@
     {
      "name": "Binance",
      "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
     }
-   ]
+   ],
+   "announcements": []
   },
   {
    "symbol": "EWY",
    "yahoo": "EWY",
+   "maybeEtf": true,
    "estimated": true,
    "basis": [
     "2022-12-13",
@@ -306,12 +423,22 @@
     {
      "name": "Binance",
      "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
     }
-   ]
+   ],
+   "announcements": []
   },
   {
    "symbol": "IWM",
    "yahoo": "IWM",
+   "maybeEtf": true,
    "estimated": true,
    "basis": [
     "2025-12-16",
@@ -333,12 +460,22 @@
     {
      "name": "Binance",
      "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
     }
-   ]
+   ],
+   "announcements": []
   },
   {
    "symbol": "SOXX",
    "yahoo": "SOXX",
+   "maybeEtf": true,
    "estimated": true,
    "basis": [
     "2025-12-16",
@@ -360,12 +497,22 @@
     {
      "name": "Binance",
      "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
     }
-   ]
+   ],
+   "announcements": []
   },
   {
    "symbol": "ARTY",
    "yahoo": "ARTY",
+   "maybeEtf": true,
    "estimated": true,
    "basis": [
     "2023-12-20",
@@ -387,12 +534,18 @@
     {
      "name": "Binance",
      "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
     }
-   ]
+   ],
+   "announcements": []
   },
   {
    "symbol": "CRM",
    "yahoo": "CRM",
+   "maybeEtf": false,
    "estimated": false,
    "basis": null,
    "dateSource": "massive",
@@ -409,12 +562,22 @@
     {
      "name": "Binance",
      "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
     }
-   ]
+   ],
+   "announcements": []
   },
   {
    "symbol": "HPE",
    "yahoo": "HPE",
+   "maybeEtf": false,
    "estimated": true,
    "basis": [
     "2026-03-24",
@@ -436,12 +599,22 @@
     {
      "name": "Binance",
      "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
     }
-   ]
+   ],
+   "announcements": []
   },
   {
    "symbol": "SPY",
    "yahoo": "SPY",
+   "maybeEtf": true,
    "estimated": true,
    "basis": [
     "2025-12-19",
@@ -463,12 +636,22 @@
     {
      "name": "Binance",
      "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
     }
-   ]
+   ],
+   "announcements": []
   },
   {
    "symbol": "URNM",
    "yahoo": "URNM",
+   "maybeEtf": true,
    "estimated": true,
    "basis": [
     "2021-12-28",
@@ -490,12 +673,22 @@
     {
      "name": "Binance",
      "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
     }
-   ]
+   ],
+   "announcements": []
   },
   {
    "symbol": "AVGO",
    "yahoo": "AVGO",
+   "maybeEtf": false,
    "estimated": false,
    "basis": null,
    "dateSource": "massive",
@@ -512,12 +705,22 @@
     {
      "name": "Binance",
      "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
     }
-   ]
+   ],
+   "announcements": []
   },
   {
    "symbol": "BABA",
    "yahoo": "BABA",
+   "maybeEtf": false,
    "estimated": true,
    "basis": [
     "2023-12-20",
@@ -539,12 +742,18 @@
     {
      "name": "Binance",
      "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
     }
-   ]
+   ],
+   "announcements": []
   },
   {
    "symbol": "GDX",
    "yahoo": "GDX",
+   "maybeEtf": true,
    "estimated": true,
    "basis": [
     "2022-12-19",
@@ -566,12 +775,18 @@
     {
      "name": "Binance",
      "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
     }
-   ]
+   ],
+   "announcements": []
   },
   {
    "symbol": "QQQ",
    "yahoo": "QQQ",
+   "maybeEtf": true,
    "estimated": true,
    "basis": [
     "2025-12-22",
@@ -593,12 +808,22 @@
     {
      "name": "Binance",
      "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
     }
-   ]
+   ],
+   "announcements": []
   },
   {
    "symbol": "SMH",
    "yahoo": "SMH",
+   "maybeEtf": true,
    "estimated": true,
    "basis": [
     "2022-12-19",
@@ -620,12 +845,22 @@
     {
      "name": "Binance",
      "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
     }
-   ]
+   ],
+   "announcements": []
   },
   {
    "symbol": "VST",
    "yahoo": "VST",
+   "maybeEtf": false,
    "estimated": false,
    "basis": null,
    "dateSource": "massive",
@@ -642,12 +877,22 @@
     {
      "name": "Binance",
      "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
     }
-   ]
+   ],
+   "announcements": []
   },
   {
    "symbol": "XBI",
    "yahoo": "XBI",
+   "maybeEtf": true,
    "estimated": true,
    "basis": [
     "2025-06-23",
@@ -669,12 +914,22 @@
     {
      "name": "Binance",
      "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
     }
-   ]
+   ],
+   "announcements": []
   },
   {
    "symbol": "XLE",
    "yahoo": "XLE",
+   "maybeEtf": true,
    "estimated": true,
    "basis": [
     "2025-12-22",
@@ -696,12 +951,22 @@
     {
      "name": "Binance",
      "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
     }
-   ]
+   ],
+   "announcements": []
   },
   {
    "symbol": "KORU",
    "yahoo": "KORU",
+   "maybeEtf": true,
    "estimated": true,
    "basis": [
     "2025-03-25",
@@ -723,12 +988,22 @@
     {
      "name": "Binance",
      "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
     }
-   ]
+   ],
+   "announcements": []
   },
   {
    "symbol": "MDT",
    "yahoo": "MDT",
+   "maybeEtf": false,
    "estimated": false,
    "basis": null,
    "dateSource": "massive",
@@ -745,12 +1020,18 @@
     {
      "name": "Binance",
      "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
     }
-   ]
+   ],
+   "announcements": []
   },
   {
    "symbol": "MUU",
    "yahoo": "MUU",
+   "maybeEtf": true,
    "estimated": true,
    "basis": [
     "2026-03-24",
@@ -772,12 +1053,22 @@
     {
      "name": "Binance",
      "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
     }
-   ]
+   ],
+   "announcements": []
   },
   {
    "symbol": "SOXL",
    "yahoo": "SOXL",
+   "maybeEtf": true,
    "estimated": true,
    "basis": [
     "2025-03-25",
@@ -799,12 +1090,22 @@
     {
      "name": "Binance",
      "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
     }
-   ]
+   ],
+   "announcements": []
   },
   {
    "symbol": "SOXS",
    "yahoo": "SOXS",
+   "maybeEtf": true,
    "estimated": true,
    "basis": [
     "2025-12-23",
@@ -826,12 +1127,22 @@
     {
      "name": "Binance",
      "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
     }
-   ]
+   ],
+   "announcements": []
   },
   {
    "symbol": "TMF",
    "yahoo": "TMF",
+   "maybeEtf": true,
    "estimated": true,
    "basis": [
     "2025-12-23",
@@ -853,12 +1164,22 @@
     {
      "name": "Binance",
      "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
     }
-   ]
+   ],
+   "announcements": []
   },
   {
    "symbol": "TSLL",
    "yahoo": "TSLL",
+   "maybeEtf": true,
    "estimated": true,
    "basis": [
     "2025-12-23",
@@ -880,12 +1201,22 @@
     {
      "name": "Binance",
      "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
     }
-   ]
+   ],
+   "announcements": []
   },
   {
    "symbol": "TZA",
    "yahoo": "TZA",
+   "maybeEtf": true,
    "estimated": true,
    "basis": [
     "2025-12-23",
@@ -907,12 +1238,18 @@
     {
      "name": "Binance",
      "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
     }
-   ]
+   ],
+   "announcements": []
   },
   {
    "symbol": "SQQQ",
    "yahoo": "SQQQ",
+   "maybeEtf": true,
    "estimated": true,
    "basis": [
     "2025-12-24",
@@ -934,12 +1271,22 @@
     {
      "name": "Binance",
      "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
     }
-   ]
+   ],
+   "announcements": []
   },
   {
    "symbol": "TBT",
    "yahoo": "TBT",
+   "maybeEtf": true,
    "estimated": true,
    "basis": [
     "2025-12-24",
@@ -961,12 +1308,18 @@
     {
      "name": "Binance",
      "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
     }
-   ]
+   ],
+   "announcements": []
   },
   {
    "symbol": "TQQQ",
    "yahoo": "TQQQ",
+   "maybeEtf": true,
    "estimated": true,
    "basis": [
     "2025-12-24",
@@ -988,12 +1341,22 @@
     {
      "name": "Binance",
      "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
     }
-   ]
+   ],
+   "announcements": []
   },
   {
    "symbol": "COST",
    "yahoo": "COST",
+   "maybeEtf": false,
    "estimated": true,
    "basis": [
     "2026-05-01",
@@ -1015,12 +1378,22 @@
     {
      "name": "Binance",
      "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
     }
-   ]
+   ],
+   "announcements": []
   },
   {
    "symbol": "HYUNDAI",
    "yahoo": "005380.KS",
+   "maybeEtf": false,
    "estimated": true,
    "basis": [
     "2026-02-26",
@@ -1042,12 +1415,22 @@
     {
      "name": "Binance",
      "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
     }
-   ]
+   ],
+   "announcements": []
   },
   {
    "symbol": "LGELECTRONICS",
    "yahoo": "066570.KS",
+   "maybeEtf": false,
    "estimated": true,
    "basis": [
     "2025-03-28",
@@ -1069,12 +1452,22 @@
     {
      "name": "Binance",
      "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
     }
-   ]
+   ],
+   "announcements": []
   },
   {
    "symbol": "NAVER",
    "yahoo": "035420.KS",
+   "maybeEtf": false,
    "estimated": true,
    "basis": [
     "2023-06-29",
@@ -1096,12 +1489,22 @@
     {
      "name": "Binance",
      "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
     }
-   ]
+   ],
+   "announcements": []
   },
   {
    "symbol": "SKHYNIX",
    "yahoo": "000660.KS",
+   "maybeEtf": false,
    "estimated": true,
    "basis": [
     "2026-02-26",
@@ -1123,12 +1526,22 @@
     {
      "name": "Binance",
      "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
     }
-   ]
+   ],
+   "announcements": []
   },
   {
    "symbol": "MU",
    "yahoo": "MU",
+   "maybeEtf": false,
    "estimated": true,
    "basis": [
     "2025-12-29",
@@ -1150,12 +1563,22 @@
     {
      "name": "Binance",
      "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
     }
-   ]
+   ],
+   "announcements": []
   },
   {
    "symbol": "NVD",
    "yahoo": "NVD",
+   "maybeEtf": true,
    "estimated": true,
    "basis": [
     "2023-12-27",
@@ -1176,12 +1599,18 @@
     {
      "name": "Binance",
      "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
     }
-   ]
+   ],
+   "announcements": []
   },
   {
    "symbol": "SAMSUNG",
    "yahoo": "005930.KS",
+   "maybeEtf": false,
    "estimated": true,
    "basis": [
     "2025-12-29",
@@ -1203,12 +1632,22 @@
     {
      "name": "Binance",
      "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
     }
-   ]
+   ],
+   "announcements": []
   },
   {
    "symbol": "EIDO",
    "yahoo": "EIDO",
+   "maybeEtf": true,
    "estimated": true,
    "basis": [
     "2025-06-16",
@@ -1230,12 +1669,22 @@
     {
      "name": "Binance",
      "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
     }
-   ]
+   ],
+   "announcements": []
   },
   {
    "symbol": "EWZ",
    "yahoo": "EWZ",
+   "maybeEtf": true,
    "estimated": true,
    "basis": [
     "2025-06-16",
@@ -1257,12 +1706,22 @@
     {
      "name": "Binance",
      "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
     }
-   ]
+   ],
+   "announcements": []
   },
   {
    "symbol": "EWZS",
    "yahoo": "EWZS",
+   "maybeEtf": true,
    "estimated": true,
    "basis": [
     "2025-06-16",
@@ -1284,12 +1743,22 @@
     {
      "name": "Binance",
      "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
     }
-   ]
+   ],
+   "announcements": []
   },
   {
    "symbol": "BITO",
    "yahoo": "BITO",
+   "maybeEtf": true,
    "estimated": true,
    "basis": [
     "2026-09-01",
@@ -1311,12 +1780,22 @@
     {
      "name": "Binance",
      "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
     }
-   ]
+   ],
+   "announcements": []
   },
   {
    "symbol": "CSCO",
    "yahoo": "CSCO",
+   "maybeEtf": false,
    "estimated": false,
    "basis": null,
    "dateSource": "massive",
@@ -1333,12 +1812,22 @@
     {
      "name": "Binance",
      "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
     }
-   ]
+   ],
+   "announcements": []
   },
   {
    "symbol": "GEV",
    "yahoo": "GEV",
+   "maybeEtf": false,
    "estimated": true,
    "basis": [
     "2026-01-05",
@@ -1360,12 +1849,22 @@
     {
      "name": "Binance",
      "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
     }
-   ]
+   ],
+   "announcements": []
   },
   {
    "symbol": "JPM",
    "yahoo": "JPM",
+   "maybeEtf": false,
    "estimated": false,
    "basis": null,
    "dateSource": "massive",
@@ -1382,12 +1881,22 @@
     {
      "name": "Binance",
      "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
     }
-   ]
+   ],
+   "announcements": []
   },
   {
    "symbol": "MRVL",
    "yahoo": "MRVL",
+   "maybeEtf": false,
    "estimated": false,
    "basis": null,
    "dateSource": "massive",
@@ -1404,12 +1913,22 @@
     {
      "name": "Binance",
      "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
     }
-   ]
+   ],
+   "announcements": []
   },
   {
    "symbol": "ORCL",
    "yahoo": "ORCL",
+   "maybeEtf": false,
    "estimated": true,
    "basis": [
     "2026-01-09",
@@ -1431,12 +1950,22 @@
     {
      "name": "Binance",
      "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
     }
-   ]
+   ],
+   "announcements": []
   },
   {
    "symbol": "ABBV",
    "yahoo": "ABBV",
+   "maybeEtf": false,
    "estimated": false,
    "basis": null,
    "dateSource": "massive",
@@ -1453,12 +1982,22 @@
     {
      "name": "Binance",
      "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
     }
-   ]
+   ],
+   "announcements": []
   },
   {
    "symbol": "ACN",
    "yahoo": "ACN",
+   "maybeEtf": false,
    "estimated": true,
    "basis": [
     "2025-07-10",
@@ -1480,12 +2019,18 @@
     {
      "name": "Binance",
      "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
     }
-   ]
+   ],
+   "announcements": []
   },
   {
    "symbol": "DELL",
    "yahoo": "DELL",
+   "maybeEtf": false,
    "estimated": false,
    "basis": null,
    "dateSource": "massive",
@@ -1502,12 +2047,22 @@
     {
      "name": "Binance",
      "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
     }
-   ]
+   ],
+   "announcements": []
   },
   {
    "symbol": "CAT",
    "yahoo": "CAT",
+   "maybeEtf": false,
    "estimated": true,
    "basis": [
     "2026-01-20",
@@ -1529,12 +2084,18 @@
     {
      "name": "Binance",
      "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
     }
-   ]
+   ],
+   "announcements": []
   },
   {
    "symbol": "CL",
    "yahoo": "CL",
+   "maybeEtf": false,
    "estimated": false,
    "basis": null,
    "dateSource": "massive",
@@ -1551,12 +2112,18 @@
     {
      "name": "Binance",
      "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
     }
-   ]
+   ],
+   "announcements": []
   },
   {
    "symbol": "PFE",
    "yahoo": "PFE",
+   "maybeEtf": false,
    "estimated": false,
    "basis": null,
    "dateSource": "massive",
@@ -1573,12 +2140,22 @@
     {
      "name": "Binance",
      "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
     }
-   ]
+   ],
+   "announcements": []
   },
   {
    "symbol": "AMGN",
    "yahoo": "AMGN",
+   "maybeEtf": false,
    "estimated": false,
    "basis": null,
    "dateSource": "yahoo",
@@ -1595,12 +2172,22 @@
     {
      "name": "Binance",
      "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
     }
-   ]
+   ],
+   "announcements": []
   },
   {
    "symbol": "MSFT",
    "yahoo": "MSFT",
+   "maybeEtf": false,
    "estimated": false,
    "basis": null,
    "dateSource": "yahoo",
@@ -1617,12 +2204,22 @@
     {
      "name": "Binance",
      "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
     }
-   ]
+   ],
+   "announcements": []
   },
   {
    "symbol": "AMAT",
    "yahoo": "AMAT",
+   "maybeEtf": false,
    "estimated": false,
    "basis": null,
    "dateSource": "yahoo",
@@ -1639,12 +2236,22 @@
     {
      "name": "Binance",
      "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
     }
-   ]
+   ],
+   "announcements": []
   },
   {
    "symbol": "TSM",
    "yahoo": "TSM",
+   "maybeEtf": false,
    "estimated": false,
    "basis": null,
    "dateSource": "yahoo",
@@ -1661,8 +2268,17 @@
     {
      "name": "Binance",
      "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
     }
-   ]
+   ],
+   "announcements": []
   }
  ],
  "no_dividend_or_unmapped": [
@@ -1854,5 +2470,104 @@
  "kept_from_previous": [],
  "diagnostics": {
   "EWY": "price=142.38999938964844 ; nasdaq.symbol=None ; estimate=2026-12-16; історія виплат=['2022-12-13', '2023-12-20', '2024-12-17', '2025-12-16']"
+ },
+ "announcements_failed": [
+  "Bybit",
+  "OKX",
+  "Bitget"
+ ],
+ "exchange_fields": {
+  "Bitget": {
+   "поля": [
+    "baseCoin",
+    "buyLimitPriceRatio",
+    "deliveryPeriod",
+    "deliveryStartTime",
+    "deliveryTime",
+    "feeRateUpRatio",
+    "fundInterval",
+    "isRwa",
+    "launchTime",
+    "limitOpenTime",
+    "maintainTime",
+    "makerFeeRate",
+    "maxLever",
+    "maxMarketOrderQty",
+    "maxOrderQty",
+    "maxPositionNum",
+    "maxProductOrderNum",
+    "maxSymbolOrderNum",
+    "minLever",
+    "minTradeNum",
+    "minTradeUSDT",
+    "offTime",
+    "openCostUpRatio",
+    "openTime",
+    "posLimit",
+    "priceEndStep",
+    "pricePlace",
+    "quoteCoin",
+    "sellLimitPriceRatio",
+    "sizeMultiplier",
+    "supportMarginCoins",
+    "symbol",
+    "symbolStatus",
+    "symbolType",
+    "takerFeeRate",
+    "volumePlace"
+   ],
+   "маркер акції": {
+    "False": 464,
+    "True": 462
+   }
+  },
+  "OKX": {
+   "поля": [
+    "alias",
+    "auctionEndTime",
+    "baseCcy",
+    "category",
+    "contTdSwTime",
+    "ctMult",
+    "ctType",
+    "ctVal",
+    "ctValCcy",
+    "expTime",
+    "floatPxLmtPct",
+    "freq",
+    "futureSettlement",
+    "groupId",
+    "initPxLmtPct",
+    "instCategory",
+    "instFamily",
+    "instId",
+    "instIdCode",
+    "instType",
+    "lever",
+    "listTime",
+    "longPosRemainingQuota",
+    "lotSz",
+    "maxIcebergSz",
+    "maxLmtAmt",
+    "maxLmtSz",
+    "maxMktAmt",
+    "maxMktSz",
+    "maxPlatOICoinLmt",
+    "maxPlatOILmt",
+    "maxPxLmtPct",
+    "maxStopSz",
+    "maxTriggerSz",
+    "maxTwapSz",
+    "method",
+    "minSz",
+    "openType",
+    "optType",
+    "posLmtAmt"
+   ],
+   "маркер акції": {
+    "True": 251,
+    "False": 298
+   }
+  }
  }
 }

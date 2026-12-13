@@ -1,5 +1,5 @@
 {
-  "_help": "Тікер на біржі -> тікер на Yahoo Finance (для неамериканських акцій, напр. SAMSUNG -> 005930.KS). manual_listings: тікери акцій на біржах без автопідключення. min_yield_percent: показувати лише дивіденди від цього % за одну виплату.",
+  "_help": "Тікер на біржі -> тікер на Yahoo Finance (для неамериканських акцій, напр. SAMSUNG -> 005930.KS). manual_listings: тікери акцій на біржах без автопідключення. min_yield_percent: показувати лише дивіденди від цього % за одну виплату. manual_events: ручні дати, якщо жодне джерело їх не знає (symbol, date, необов'язково amount).",
   "map": {
     "SAMSUNG": "005930.KS",
     "HYUNDAI": "005380.KS",
@@ -19,5 +19,11 @@
   "manual_listings": {
     "Variational": [],
     "LBank": []
-  }
+  },
+  "debug_symbols": [
+    "EWY"
+  ],
+  "manual_events": [],
+  "estimate_unconfirmed": true,
+  "days_ahead": 45
 }

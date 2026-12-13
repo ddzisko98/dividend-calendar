@@ -55,14 +55,26 @@ def apex():
 # ---- запити до бірж: напряму, а якщо не вийшло (блок США) — через проксі на Cloudflare ----
 PROXY_BASE = BINANCE_PROXY.rsplit("/api/", 1)[0]
 
-def jget(url):
+def _err(e):
+    body = ""
     try:
-        return http(url)
-    except Exception as e:
+        body = e.read().decode("utf8", "replace")[:120].replace("\n", " ")
+    except Exception:
+        pass
+    return (str(e)[:60] + (" | " + body if body else ""))
+
+def jget(url, proxy_first=False):
+    px = PROXY_BASE + "/api/x?u=" + urllib.parse.quote(url, safe="")
+    order = [px, url] if proxy_first else [url, px]
+    errs = []
+    for u in order:
         try:
-            return http(PROXY_BASE + "/api/x?u=" + urllib.parse.quote(url, safe=""))
-        except Exception as e2:
-            raise RuntimeError(f"напряму: {str(e)[:60]}; проксі: {str(e2)[:60]}")
+            return http(u)
+        except Exception as e:
+            errs.append(("проксі: " if u == px else "напряму: ") + _err(e))
+    raise RuntimeError("; ".join(errs))
+
+ANN_DIAG = {}
 
 STOCK_WORDS = ("stock", "equit", "rwa", "tradfi", "tradifi", "xstock")
 
@@ -94,10 +106,21 @@ def note_fields(name, recs, marks):
     FIELD_DIAG[name] = {"поля": sorted(recs[0].keys())[:40] if recs else [],
                         "маркер акції": dict(Counter(str(m) for m in marks))}
 
+BYBIT_HOSTS = ["https://api.bybit.com", "https://api.bytick.com"]   # bytick: офіційний запасний домен Bybit
+
+def bget(path, proxy_first=False):
+    errs = []
+    for h in BYBIT_HOSTS:
+        try:
+            return jget(h + path, proxy_first=proxy_first)
+        except Exception as e:
+            errs.append(h.split("//")[1] + ": " + str(e)[:150])
+    raise RuntimeError(" || ".join(errs))
+
 def bybit():
     out, recs, marks, cur = {}, [], [], ""
     for _ in range(6):
-        d = jget("https://api.bybit.com/v5/market/instruments-info?category=linear&limit=1000" + (f"&cursor={urllib.parse.quote(cur)}" if cur else ""))
+        d = bget("/v5/market/instruments-info?category=linear&limit=1000" + (f"&cursor={urllib.parse.quote(cur)}" if cur else ""))
         r = d["result"]
         for i in r.get("list", []):
             if i.get("status") == "Trading" and "perpetual" in str(i.get("contractType", "")).lower():
@@ -143,17 +166,19 @@ def _ts(x):
 def ann_binance(cats):
     out = []
     for c in cats:
-        d = jget(f"https://www.binance.com/bapi/composite/v1/public/cms/article/catalog/list/query?catalogId={c}&pageNo=1&pageSize=50")
-        for cat in (d.get("data") or {}).get("catalogs", []):
-            for a in cat.get("articles", []):
-                out.append({"ex": "Binance", "title": a.get("title", ""), "ts": _ts(a.get("releaseDate")),
-                            "url": "https://www.binance.com/en/support/announcement/" + str(a.get("code", ""))})
+        d = jget(f"https://www.binance.com/bapi/composite/v1/public/cms/article/catalog/list/query?catalogId={c}&pageNo=1&pageSize=50", proxy_first=True)
+        arts = [a for cat in (d.get("data") or {}).get("catalogs", []) for a in cat.get("articles", [])]
+        ANN_DIAG[f"Binance:{c}"] = {"статей": len(arts), "ключі": sorted(d.keys())[:6],
+                                    "перша": (arts[0].get("title", "")[:70] if arts else None)}
+        for a in arts:
+            out.append({"ex": "Binance", "title": a.get("title", ""), "ts": _ts(a.get("releaseDate")),
+                        "url": "https://www.binance.com/en/support/announcement/" + str(a.get("code", ""))})
     return out
 
 def ann_bybit(types):
     out = []
     for t in types:
-        d = jget(f"https://api.bybit.com/v5/announcements/index?locale=en-US&type={t}&limit=50&page=1")
+        d = bget(f"/v5/announcements/index?locale=en-US&type={t}&limit=50&page=1", proxy_first=True)
         for a in (d.get("result") or {}).get("list", []):
             out.append({"ex": "Bybit", "title": a.get("title", "") + " " + a.get("description", ""),
                         "ts": _ts(a.get("dateTimestamp") or a.get("startDateTimestamp")), "url": a.get("url", "")})
@@ -161,25 +186,34 @@ def ann_bybit(types):
 
 def ann_okx(types):
     out = []
-    for t in types:
-        for page in (1, 2):
-            d = jget(f"https://www.okx.com/api/v5/support/announcements?annType={t}&page={page}")
-            for blk in d.get("data", []):
-                for a in blk.get("details", []):
-                    out.append({"ex": "OKX", "title": a.get("title", ""), "ts": _ts(a.get("pTime")), "url": a.get("url", "")})
+    # без annType: OKX повертає всі анонси (параметр необов'язковий), тож не залежимо від назв категорій
+    for page in (1, 2, 3):
+        d = jget(f"https://www.okx.com/api/v5/support/announcements?page={page}")
+        for blk in d.get("data", []):
+            for a in blk.get("details", []):
+                out.append({"ex": "OKX", "title": a.get("title", ""), "ts": _ts(a.get("pTime")), "url": a.get("url", "")})
     return out
 
 def ann_bitget(types):
-    out = []
+    out, last = [], None
     for t in types:
-        d = jget(f"https://api.bitget.com/api/v2/public/annoucements?language=en_US&annType={t}&limit=50")
-        for a in d.get("data", []):
+        for q in (f"annType={t}&limit=20", f"annType={t}", ""):
+            try:
+                d = jget("https://api.bitget.com/api/v2/public/annoucements?language=en_US" + ("&" + q if q else ""))
+                break
+            except Exception as e:
+                last, d = e, None
+        if d is None:
+            raise last
+        for a in d.get("data", []) or []:
             out.append({"ex": "Bitget", "title": a.get("annTitle", "") + " " + a.get("annDesc", ""),
                         "ts": _ts(a.get("cTime")), "url": a.get("annUrl", "")})
+        if not types:
+            break
     return out
 
 ANN_DEFAULTS = {
-    "Binance": (ann_binance, [49, 93, 48]),
+    "Binance": (ann_binance, [49, 93, 48, 161]),
     "Bybit": (ann_bybit, ["latest_bybit_news", "product_updates", "other"]),
     "OKX": (ann_okx, ["announcements-latest-announcements"]),
     "Bitget": (ann_bitget, ["latest_news", "product_updates"]),
@@ -191,6 +225,8 @@ def collect_announcements(cfg, today):
     cutoff = int((dt.datetime.combine(today, dt.time()) - dt.timedelta(days=window)).replace(tzinfo=dt.timezone.utc).timestamp())
     items, failed = [], []
     for name, (fn, default) in ANN_DEFAULTS.items():
+        if name in set(cfg.get("skip_exchanges", [])):
+            continue
         types = cfg.get("announce_types", {}).get(name, default)
         try:
             got = [a for a in fn(types) if a["ts"] >= cutoff]
@@ -198,7 +234,7 @@ def collect_announcements(cfg, today):
             for a in got:
                 if DIV_RE.search(a["title"]) and (a["url"] or a["title"]) not in k:
                     k.add(a["url"] or a["title"]); div.append(a)
-            print(f"Анонси {name}: {len(got)} за {window} дн., про дивіденди: {len(div)}")
+            print(f"Анонси {name}: {len(got)} за {window} дн., про дивіденди: {len(div)}", {k: v for k, v in ANN_DIAG.items() if k.startswith(name)} or "")
             seen = {(x["ex"], x["url"] or x["title"]) for x in items}
             items += [x for x in div if (x["ex"], x["url"] or x["title"]) not in seen]
         except Exception as e:
@@ -494,7 +530,11 @@ def main():
     cache = json.load(open(cache_path)) if os.path.exists(cache_path) else {}
 
     listings, stale = {}, []
+    skip = set(cfg.get("skip_exchanges", []))
     for name, fn in FETCHERS.items():
+        if name in skip:
+            print(name, "вимкнено в tickers.json (skip_exchanges)")
+            continue
         try:
             listings[name] = fn()
             print(name, "OK", len(listings[name]))
@@ -504,7 +544,7 @@ def main():
             stale.append(name)
     for name, syms in cfg.get("manual_listings", {}).items():
         listings.setdefault(name, {}).update({x.upper(): False for x in syms})
-    json.dump({k: v for k, v in listings.items() if k in FETCHERS}, open(cache_path, "w"))
+    json.dump({k: v for k, v in listings.items() if k in FETCHERS and k not in skip}, open(cache_path, "w"))
 
     # універсум: підтверджені акції Binance/Hyperliquid + власний список
     universe = set(cfg.get("extra_symbols", [])) | set(cfg["map"])
@@ -607,7 +647,7 @@ def main():
     events.sort(key=lambda e: (e["date"], e["symbol"]))
     out = {"generated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
            "stale_exchanges": stale, "policies": pol, "events": events, "no_dividend_or_unmapped": unmapped,
-           "kept_from_previous": kept, "diagnostics": diag, "announcements_failed": ann_failed,
+           "kept_from_previous": kept, "diagnostics": diag, "announcements_failed": ann_failed, "announce_diag": ANN_DIAG,
            "exchange_fields": FIELD_DIAG}
     json.dump(out, open(P("site", "data.json"), "w"), ensure_ascii=False, indent=1)
     print("Подій:", len(events))

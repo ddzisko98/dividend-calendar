@@ -46,7 +46,7 @@ select,input[type=number]{background:var(--surface);color:var(--ink);border:1px 
 .kpi{padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);min-width:0}
 .kpi .l{color:var(--mute);font-size:13px}
 .kpi .v{font-size:28px;font-weight:700;letter-spacing:-.01em;margin:4px 0 2px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.kpi .s{color:var(--mute);font-size:12.5px;min-height:1.2em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kpi .s{color:var(--mute);font-size:12.5px;min-height:1.2em;line-height:1.35}
 .kpi.hot{border-color:var(--accent)} .kpi.hot .v{color:var(--accent)}
 @media (max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .an{color:var(--accent);font-size:11px;margin-left:4px;vertical-align:1px}
@@ -160,7 +160,7 @@ footer{margin-top:36px;color:var(--mute);font-size:13px;max-width:70ch}
   <div class="legend">
     <span><b style="color:var(--est)">~</b> дату не оголошено, це оцінка за історією виплат</span>
     <span><b>≈</b> дата підтверджена, але суму ще не оголошено: взято останню виплату</span>
-    <span><b class="an">●</b> біржа вже опублікувала анонс про цей дивіденд</span>
+    <span><b class="an">●</b> біржа вже опублікувала анонс про цей дивіденд (позначка bStocks: анонс про токенізовані акції Binance, а не про корекцію ф'ючерса)</span>
   </div>
 
   <div class="monthbar"><button id="prev" aria-label="Попередній місяць">‹</button><b id="title"></b><button id="next2" aria-label="Наступний місяць">›</button></div>
@@ -231,12 +231,12 @@ function left(ms){const m=Math.round((ms-Date.now())/6e4);if(m<=0)return "зар
 function renderKpis(){
   const up=filt().filter(e=>e.date>=TODAY),withY=up.filter(e=>e.yield!=null);
   const avg=withY.length?withY.reduce((a,e)=>a+e.yield,0)/withY.length:null;
-  const top=withY.slice().sort((a,b)=>b.yield-a.yield)[0];
+  const conf=withY.filter(e=>!e.estimated),top=conf.slice().sort((a,b)=>b.yield-a.yield)[0],topAll=withY.slice().sort((a,b)=>b.yield-a.yield)[0];
   let near=null;up.forEach(e=>{const c=cutoff(e);if(c&&c>Date.now()&&(!near||c<near.c))near={e,c}});
   $("kpis").innerHTML=
     `<div class="kpi"><div class="l">Виплат попереду</div><div class="v">${up.length}</div><div class="s">за поточними фільтрами</div></div>`+
     `<div class="kpi"><div class="l">Середній % за виплату</div><div class="v">${avg!=null?avg.toFixed(2)+"%":"–"}</div><div class="s">${withY.length} із сумою й ціною</div></div>`+
-    `<div class="kpi"><div class="l">Найбільший %</div><div class="v">${top?top.yield+"%":"–"}</div><div class="s">${top?esc(top.symbol)+" · "+top.date+(top.estimated?" · оцінка":""):""}</div></div>`+
+    `<div class="kpi"><div class="l">Найбільший %</div><div class="v">${top?top.yield+"%":"–"}</div><div class="s">${top?esc(top.symbol)+" · "+top.date+" · підтверджена дата":"немає підтверджених дат"}${topAll&&(!top||topAll.yield>top.yield)?`<br>з оцінками до ${topAll.yield}% (${esc(topAll.symbol)})`:""}</div></div>`+
     `<div class="kpi hot"><div class="l">Найближча відсічка</div><div class="v">${near?(near.e.estimated?"≈ ":"")+left(near.c):"–"}</div><div class="s">${near?esc(near.e.symbol)+" · "+fmtLocal(near.c):"Binance, акції США й Кореї"}</div></div>`;
 }
 
@@ -292,7 +292,7 @@ function show(btn){
     const body=`<span><b>${esc(x.name)}</b></span><span>${SYM[p]} ${WORD[p]}${ann?` <span class="an" title="Біржа опублікувала анонс">●</span> анонс`:""}</span>`;
     return u?`<a class="lk ${p}" href="${esc(u)}" target="_blank" rel="noopener" title="${esc(note(x.name))}">${body}</a>`:`<div class="lk ${p}">${body}</div>`}).join("");
   const al=anns(e).slice().sort((x,y)=>y.ts-x.ts);
-  const annBox=`<div class="anns"><b>Анонси бірж</b>`+(al.length?al.map(a=>`<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.title)}<small>${esc(a.ex)} · ${new Date(a.ts*1000).toISOString().slice(0,10)}</small></a>`).join(""):`<p class="none-ex">Анонсів бірж по цій акції не знайдено. Це не гарантує, що їх не було: перевір на самій біржі.</p>`)+`</div>`;
+  const annBox=`<div class="anns"><b>Анонси бірж</b>`+(al.length?al.map(a=>`<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.title)}<small>${esc(a.ex)}${a.kind?" · "+esc(a.kind):""}${a.ts?" · "+new Date(a.ts*1000).toISOString().slice(0,10):""}</small></a>`).join(""):`<p class="none-ex">Анонсів бірж по цій акції не знайдено. Це не гарантує, що їх не було: перевір на самій біржі.</p>`)+`</div>`;
   const ys=e.yahoo||e.symbol,us=/^[A-Za-z]{1,5}$/.test(ys);
   const ver=`<div class="ver">Перевірити вручну: ${us?`<a href="https://www.nasdaq.com/market-activity/stocks/${esc(ys.toLowerCase())}/dividend-history" target="_blank" rel="noopener">Nasdaq</a> `:""}<a href="https://finance.yahoo.com/quote/${encodeURIComponent(ys)}/history/?filter=div" target="_blank" rel="noopener">Yahoo</a> <a href="https://www.google.com/search?hl=uk&lr=lang_uk&q=${encodeURIComponent("Дата ex-dividend і сума наступного дивіденду "+e.name+" ("+e.symbol+")")}" target="_blank" rel="noopener">Google</a></div>`;
   pop.innerHTML=`<div class="h"><b>${esc(e.symbol)}</b><span class="nm">${esc(e.date)}<button class="x" aria-label="Закрити">×</button></span></div><div class="nm">${esc(e.name)}</div>`+

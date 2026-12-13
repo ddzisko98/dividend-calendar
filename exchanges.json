@@ -4,32 +4,37 @@
     "Binance": {
       "type": "CEX",
       "pays": "yes",
-      "note": "Дивідендна корекція для нетто-позицій на момент ex-date",
-      "source": "https://ventureburn.com/binance-samsungusdt-dividend-adjustment/"
+      "note": "Дивідендна корекція для нетто-позицій на момент ex-date.",
+      "source": "https://ventureburn.com/binance-samsungusdt-dividend-adjustment/",
+      "url": "https://www.binance.com/en/futures/{T}USDT"
     },
     "GRVT": {
       "type": "DEX",
-      "pays": "unknown",
-      "note": "Правила щодо дивідендів на акційних перпетуалах треба перевірити",
-      "source": ""
+      "pays": "no",
+      "note": "Не нараховує дивіденди (за твоїм досвідом торгівлі; офіційних правил біржа не публікує).",
+      "source": "",
+      "url": "https://grvt.io"
     },
     "ApeX": {
       "type": "DEX",
-      "pays": "unknown",
-      "note": "Правила щодо дивідендів треба перевірити",
-      "source": ""
+      "pays": "no",
+      "note": "Не нараховує дивіденди (за твоїм досвідом торгівлі; офіційних правил біржа не публікує).",
+      "source": "",
+      "url": "https://omni.apex.exchange"
     },
     "Variational": {
       "type": "DEX",
-      "pays": "unknown",
-      "note": "Список контрактів додається вручну; правила треба перевірити",
-      "source": ""
+      "pays": "yes",
+      "note": "Спеціальний Dividend Funding: власники шортів платять власникам лонгів з дня перед ex-date до ранку ex-date.",
+      "source": "https://docs.variational.io/omni/trading/rwa-perpetuals",
+      "url": "https://variational.io"
     },
     "LBank": {
       "type": "CEX",
-      "pays": "unknown",
-      "note": "Список контрактів додається вручну; правила треба перевірити",
-      "source": ""
+      "pays": "no",
+      "note": "Окремо дивіденди не нараховуються: після ex-date ціну ф'ючерса коригують.",
+      "source": "https://www.lbank.com/support/articles/2003070643385401344",
+      "url": "https://www.lbank.com"
     }
   }
 }

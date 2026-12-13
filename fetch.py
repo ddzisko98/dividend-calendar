@@ -135,36 +135,54 @@ def get_price(t, info):
     return price, currency
 
 
-def estimate_from_history(t, today, horizon):
-    """Оцінка ex-дати за історією виплат (коли дату ще ніхто не оголосив): минула виплата + типовий інтервал."""
+def hist_dates(t):
     try:
-        idx = sorted(x.date() for x in t.dividends.index)
+        return sorted(x.date() for x in t.dividends.index)
     except Exception:
-        return None
+        return []
+
+
+def estimate_from_history(t, today, horizon):
+    """Оцінка ex-дати за історією виплат, коли дату ще ніхто не оголосив.
+    Щомісячні платники: остання виплата + ~30 днів. Решта (квартал/півроку/рік): та сама дата торік (і за 2-3 роки)."""
+    idx = hist_dates(t)
     if len(idx) < 2:
         return None
-    idx = idx[-7:]
-    gaps = sorted((b - a).days for a, b in zip(idx, idx[1:]))
-    med = gaps[len(gaps) // 2]
-    if med > 300: iv = 365
-    elif 150 <= med <= 230: iv = 182
-    elif 60 <= med <= 120: iv = 91
-    elif 20 <= med <= 45: iv = 30
-    else: return None
-    if (today - idx[-1]).days > iv * 1.6:  # давно не платили — ймовірно, виплати припинено
+    if (today - idx[-1]).days > 400:  # понад 13 місяців без виплат — ймовірно, платити припинили
         return None
-    nxt = idx[-1]
-    for _ in range(40):
-        nxt += dt.timedelta(days=iv)
-        if nxt >= today:
-            break
-    else:
+    end = today + dt.timedelta(days=horizon)
+    seq = idx[-7:]
+    gaps = sorted((b - a).days for a, b in zip(seq, seq[1:]))
+    med = gaps[len(gaps) // 2] if gaps else 999
+
+    def snap(d):
+        if d.weekday() == 5: return d - dt.timedelta(days=1)
+        if d.weekday() == 6: return d + dt.timedelta(days=1)
+        return d
+
+    if 20 <= med <= 45:  # щомісячні
+        nxt = idx[-1]
+        for _ in range(40):
+            nxt += dt.timedelta(days=30)
+            if nxt >= today:
+                break
+        nxt = snap(nxt)
+        return nxt if today <= nxt <= end else None
+
+    cands = []  # (рік виплати, дата-кандидат): беремо виплати за останні 4 роки і переносимо на цей/наступний рік
+    for h in idx:
+        if (today - h).days > 4 * 366 or (today - h).days < 300:
+            continue
+        for yr in (today.year, today.year + 1):
+            try:
+                c = h.replace(year=yr)
+            except ValueError:  # 29 лютого
+                c = h.replace(year=yr, day=28)
+            if today <= snap(c) <= end:
+                cands.append((h, snap(c)))
+    if not cands:
         return None
-    if nxt > today + dt.timedelta(days=horizon):
-        return None
-    if nxt.weekday() == 5: nxt -= dt.timedelta(days=1)
-    elif nxt.weekday() == 6: nxt += dt.timedelta(days=1)
-    return nxt
+    return max(cands, key=lambda x: x[0])[1]  # від найсвіжішої підходящої виплати
 
 
 def yahoo_event(ysym, today, nas=None, trace=None, est_days=None):
@@ -218,7 +236,7 @@ def yahoo_event(ysym, today, nas=None, trace=None, est_days=None):
     pays = info_failed or (info.get("dividendRate") or info.get("trailingAnnualDividendRate") or 0) > 0
     if (not d or d < today) and est_days and pays:
         e = estimate_from_history(t, today, est_days)
-        tr.append(f"estimate={e}")
+        tr.append(f"estimate={e}; історія виплат={[str(x) for x in hist_dates(t)[-4:]]}")
         if e:
             d, estimated = e, True
     if not d or d < today:

@@ -84,16 +84,36 @@ def nasdaq_calendar(days=45):
     return out
 
 
-def yahoo_event(ysym, today, nas=None):
-    t = yf.Ticker(ysym)
-    try:  # для ETF Yahoo часто відповідає 404 "No fundamentals data" — тоді працюємо без info
-        info = t.info or {}
+def _num(x):
+    try:
+        return float(str(x).replace("$", "").replace(",", "").strip())
     except Exception:
-        info = {}
-    qt = info.get("quoteType")
-    if qt and qt not in ("EQUITY", "ETF"):
         return None
 
+
+def nasdaq_symbol(sym, today):
+    """Другий запасний варіант: історія/майбутні виплати конкретного тікера на Nasdaq (акції та ETF)."""
+    for cls in ("etf", "stocks"):
+        try:
+            d = http(f"https://api.nasdaq.com/api/quote/{sym}/dividends?assetclass={cls}")
+            rows = ((d.get("data") or {}).get("dividends") or {}).get("rows") or []
+            best = None
+            for r in rows:
+                try:
+                    dd = dt.datetime.strptime(r.get("exOrEffDate", ""), "%m/%d/%Y").date()
+                except Exception:
+                    continue
+                if dd >= today and (best is None or dd < best[0]):
+                    best = (dd, _num(r.get("amount")))
+            time.sleep(0.25)
+            if best:
+                return {"date": best[0].isoformat(), "amount": best[1], "annual": None, "name": None}
+        except Exception:
+            time.sleep(0.25)
+    return None
+
+
+def get_price(t, info):
     price = info.get("currentPrice") or info.get("regularMarketPrice") or info.get("navPrice")
     currency = info.get("currency")
     if not price:
@@ -110,22 +130,88 @@ def yahoo_event(ysym, today, nas=None):
                 price = float(h["Close"].iloc[-1])
         except Exception:
             pass
-    if not price:
+    return price, currency
+
+
+def estimate_from_history(t, today, horizon):
+    """Оцінка ex-дати за історією виплат (коли дату ще ніхто не оголосив): минула виплата + типовий інтервал."""
+    try:
+        idx = sorted(x.date() for x in t.dividends.index)
+    except Exception:
         return None
+    if len(idx) < 2:
+        return None
+    idx = idx[-7:]
+    gaps = sorted((b - a).days for a, b in zip(idx, idx[1:]))
+    med = gaps[len(gaps) // 2]
+    if med > 300: iv = 365
+    elif 150 <= med <= 230: iv = 182
+    elif 60 <= med <= 120: iv = 91
+    elif 20 <= med <= 45: iv = 30
+    else: return None
+    if (today - idx[-1]).days > iv * 1.6:  # давно не платили — ймовірно, виплати припинено
+        return None
+    nxt = idx[-1]
+    for _ in range(40):
+        nxt += dt.timedelta(days=iv)
+        if nxt >= today:
+            break
+    else:
+        return None
+    if nxt > today + dt.timedelta(days=horizon):
+        return None
+    if nxt.weekday() == 5: nxt -= dt.timedelta(days=1)
+    elif nxt.weekday() == 6: nxt += dt.timedelta(days=1)
+    return nxt
+
+
+def yahoo_event(ysym, today, nas=None, trace=None, est_days=None):
+    """Джерела по черзі: Yahoo info -> Yahoo calendar -> Nasdaq (календар дня) -> Nasdaq (по тікеру)."""
+    tr = trace if trace is not None else []
+    t = yf.Ticker(ysym)
+    try:  # для ETF Yahoo часто відповідає 404 "No fundamentals data" — тоді працюємо без info
+        info = t.info or {}
+    except Exception as e:
+        info = {}
+        tr.append("yahoo.info: " + str(e)[:60])
+    qt = info.get("quoteType")
+    if qt and qt not in ("EQUITY", "ETF"):
+        tr.append("quoteType=" + str(qt))
+        return None
+
+    price, currency = get_price(t, info)
+    tr.append(f"price={price}")
 
     d = None
     exd = info.get("exDividendDate")
     if exd:
         d = dt.datetime.fromtimestamp(exd, dt.timezone.utc).date()
+        tr.append(f"yahoo.info date={d}")
     if not d:
         try:
             v = (t.calendar or {}).get("Ex-Dividend Date")
             if v:
                 d = v if isinstance(v, dt.date) else dt.date.fromisoformat(str(v)[:10])
-        except Exception:
-            pass
-    if nas and (not d or d < today):  # Yahoo не дав (або дав стару) дату — беремо з Nasdaq
+                tr.append(f"yahoo.calendar date={d}")
+        except Exception as e:
+            tr.append("yahoo.calendar: " + str(e)[:60])
+    if d and d < today:
+        tr.append(f"yahoo date {d} вже минула")
+    if (not d or d < today) and nas:
         d = dt.date.fromisoformat(nas["date"])
+        tr.append(f"nasdaq.calendar date={d}")
+    if (not d or d < today) and ysym.isalpha() and len(ysym) <= 5:
+        n2 = nasdaq_symbol(ysym, today)
+        tr.append(f"nasdaq.symbol={n2}")
+        if n2:
+            nas = n2
+            d = dt.date.fromisoformat(n2["date"])
+    estimated = False
+    if (not d or d < today) and est_days:
+        e = estimate_from_history(t, today, est_days)
+        tr.append(f"estimate={e}")
+        if e:
+            d, estimated = e, True
     if not d or d < today:
         return None
 
@@ -139,11 +225,11 @@ def yahoo_event(ysym, today, nas=None):
         except Exception:
             last = None
     annual = info.get("dividendRate") or info.get("trailingAnnualDividendRate") or (nas or {}).get("annual")
-    return {"date": d.isoformat(), "name": info.get("shortName") or (nas or {}).get("name") or ysym,
+    return {"estimated": estimated, "date": d.isoformat(), "name": info.get("shortName") or (nas or {}).get("name") or ysym,
             "currency": currency or "USD",
             "amount": last, "annual": annual, "price": price,
-            "yield": round(last / price * 100, 3) if last else None,
-            "annualYield": round(annual / price * 100, 2) if annual else None}
+            "yield": round(last / price * 100, 3) if (last and price) else None,
+            "annualYield": round(annual / price * 100, 2) if (annual and price) else None}
 
 
 def main():
@@ -175,20 +261,43 @@ def main():
     events, unmapped = [], []
     for sym in sorted(universe):
         ysym = cfg["map"].get(sym, sym)
+        trace = []
         try:
-            ev = yahoo_event(ysym, today, nas_all.get(ysym.upper()) or nas_all.get(sym))
+            ev = yahoo_event(ysym, today, nas_all.get(ysym.upper()) or nas_all.get(sym), trace,
+                             int(cfg.get("days_ahead", 45)) if cfg.get("estimate_unconfirmed", True) else None)
         except Exception as e:
             ev = None
-            if sym in cfg.get("debug_symbols", ["EWY"]):
-                print("DEBUG ПОМИЛКА", sym, repr(e))
+            trace.append("ПОМИЛКА " + repr(e)[:80])
         time.sleep(0.4)
         if sym in cfg.get("debug_symbols", ["EWY"]):
-            print("DEBUG", sym, ysym, "nasdaq:", nas_all.get(ysym.upper()) or nas_all.get(sym), "->", ev)
+            print("DEBUG", sym, ysym, "|", " ; ".join(trace), "->", ev)
         if not ev or (ev["yield"] or 0) < cfg.get("min_yield_percent", 1.0):
             continue
         where = [{"name": n, "pays": pol["exchanges"].get(n, {}).get("pays", "unknown")}
                  for n, m in listings.items() if sym in m]
         events.append({"symbol": sym, "yahoo": ysym, **ev, "exchanges": where})
+    # ручні події з tickers.json -> manual_events (коли жодне джерело не знає дату)
+    for m in cfg.get("manual_events", []):
+        sym = m["symbol"].upper()
+        if any(e["symbol"] == sym and e["date"] == m["date"] for e in events):
+            continue
+        ysym = cfg["map"].get(sym, sym)
+        try:
+            t = yf.Ticker(ysym)
+            try:
+                info = t.info or {}
+            except Exception:
+                info = {}
+            price, currency = get_price(t, info)
+        except Exception:
+            price, currency, info = None, "USD", {}
+        amt = m.get("amount")
+        where = [{"name": n, "pays": pol["exchanges"].get(n, {}).get("pays", "unknown")}
+                 for n, mm in listings.items() if sym in mm]
+        events.append({"symbol": sym, "yahoo": ysym, "date": m["date"], "name": info.get("shortName") or ysym + " (вручну)",
+                       "currency": currency or "USD", "amount": amt, "annual": None, "price": price,
+                       "yield": round(amt / price * 100, 3) if (amt and price) else None, "annualYield": None,
+                       "exchanges": where, "manual": True})
     # тікери, які схожі на неамериканські (немає даних на Yahoo без мапінгу)
     for sym in sorted(universe):
         if sym not in cfg["map"] and not any(e["symbol"] == sym for e in events):

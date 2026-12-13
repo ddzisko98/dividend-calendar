@@ -1,8 +1,6 @@
 {
- "generated": "2026-12-13 17:00 UTC",
- "stale_exchanges": [
-  "Bybit"
- ],
+ "generated": "2026-12-13 17:10 UTC",
+ "stale_exchanges": [],
  "policies": {
   "checked": "2026-12-13",
   "exchanges": {
@@ -97,6 +95,10 @@
      "pays": "yes"
     },
     {
+     "name": "Bybit",
+     "pays": "yes"
+    },
+    {
      "name": "OKX",
      "pays": "yes"
     }
@@ -129,11 +131,22 @@
      "pays": "yes"
     },
     {
+     "name": "Bybit",
+     "pays": "yes"
+    },
+    {
      "name": "OKX",
      "pays": "yes"
     }
    ],
-   "announcements": []
+   "announcements": [
+    {
+     "ex": "Bitget",
+     "title": "[Important] Bitget Announcement on Cash Dividend Settlement for METAUSDT Stock Perps latest_news",
+     "url": "https://www.bitget.com/en/support/articles/12560603902650",
+     "ts": 1796778005
+    }
+   ]
   },
   {
    "symbol": "STRC",
@@ -198,11 +211,22 @@
      "pays": "yes"
     },
     {
+     "name": "Bybit",
+     "pays": "yes"
+    },
+    {
      "name": "OKX",
      "pays": "yes"
     }
    ],
-   "announcements": []
+   "announcements": [
+    {
+     "ex": "Bitget",
+     "title": "[Important] Bitget Announcement on Cash Dividend Settlement for BKNGUSDT、WMTUSDT Stock Perps latest_news",
+     "url": "https://www.bitget.com/en/support/articles/12560603902557",
+     "ts": 1796691605
+    }
+   ]
   },
   {
    "symbol": "BYD",
@@ -227,6 +251,10 @@
     },
     {
      "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "Bybit",
      "pays": "yes"
     }
    ],
@@ -258,11 +286,22 @@
      "pays": "yes"
     },
     {
+     "name": "Bybit",
+     "pays": "yes"
+    },
+    {
      "name": "OKX",
      "pays": "yes"
     }
    ],
-   "announcements": []
+   "announcements": [
+    {
+     "ex": "Bitget",
+     "title": "[Important] Bitget Announcement on Cash Dividend Settlement for GILDUSDT、MRKUSDT、STMUSDT Stock Perps latest_news",
+     "url": "https://www.bitget.com/en/support/articles/12560603902969",
+     "ts": 1797037205
+    }
+   ]
   },
   {
    "symbol": "STM",
@@ -288,9 +327,20 @@
     {
      "name": "Bitget",
      "pays": "yes"
+    },
+    {
+     "name": "Bybit",
+     "pays": "yes"
     }
    ],
-   "announcements": []
+   "announcements": [
+    {
+     "ex": "Bitget",
+     "title": "[Important] Bitget Announcement on Cash Dividend Settlement for GILDUSDT、MRKUSDT、STMUSDT Stock Perps latest_news",
+     "url": "https://www.bitget.com/en/support/articles/12560603902969",
+     "ts": 1797037205
+    }
+   ]
   },
   {
    "symbol": "DIS",
@@ -318,11 +368,22 @@
      "pays": "yes"
     },
     {
+     "name": "Bybit",
+     "pays": "yes"
+    },
+    {
      "name": "OKX",
      "pays": "yes"
     }
    ],
-   "announcements": []
+   "announcements": [
+    {
+     "ex": "Bitget",
+     "title": "[Important] Bitget Announcement on Cash Dividend Settlement for DISUSDT Stock Perps latest_news",
+     "url": "https://www.bitget.com/en/support/articles/12560603902991",
+     "ts": 1797123605
+    }
+   ]
   },
   {
    "symbol": "EWJ",
@@ -568,6 +629,10 @@
      "pays": "yes"
     },
     {
+     "name": "Bybit",
+     "pays": "yes"
+    },
+    {
      "name": "OKX",
      "pays": "yes"
     }
@@ -602,6 +667,10 @@
     },
     {
      "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "Bybit",
      "pays": "yes"
     },
     {
@@ -711,6 +780,10 @@
      "pays": "yes"
     },
     {
+     "name": "Bybit",
+     "pays": "yes"
+    },
+    {
      "name": "OKX",
      "pays": "yes"
     }
@@ -745,6 +818,10 @@
     },
     {
      "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "Bybit",
      "pays": "yes"
     }
    ],
@@ -880,6 +957,10 @@
     },
     {
      "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "Bybit",
      "pays": "yes"
     },
     {
@@ -1384,6 +1465,10 @@
      "pays": "yes"
     },
     {
+     "name": "Bybit",
+     "pays": "yes"
+    },
+    {
      "name": "OKX",
      "pays": "yes"
     }
@@ -1418,6 +1503,10 @@
     },
     {
      "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "Bybit",
      "pays": "yes"
     },
     {
@@ -1458,6 +1547,10 @@
      "pays": "yes"
     },
     {
+     "name": "Bybit",
+     "pays": "yes"
+    },
+    {
      "name": "OKX",
      "pays": "yes"
     }
@@ -1492,6 +1585,10 @@
     },
     {
      "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "Bybit",
      "pays": "yes"
     },
     {
@@ -1532,6 +1629,10 @@
      "pays": "yes"
     },
     {
+     "name": "Bybit",
+     "pays": "yes"
+    },
+    {
      "name": "OKX",
      "pays": "yes"
     }
@@ -1566,6 +1667,10 @@
     },
     {
      "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "Bybit",
      "pays": "yes"
     },
     {
@@ -1635,6 +1740,10 @@
     },
     {
      "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "Bybit",
      "pays": "yes"
     },
     {
@@ -1818,6 +1927,10 @@
      "pays": "yes"
     },
     {
+     "name": "Bybit",
+     "pays": "yes"
+    },
+    {
      "name": "OKX",
      "pays": "yes"
     }
@@ -1855,6 +1968,10 @@
      "pays": "yes"
     },
     {
+     "name": "Bybit",
+     "pays": "yes"
+    },
+    {
      "name": "OKX",
      "pays": "yes"
     }
@@ -1887,6 +2004,10 @@
      "pays": "yes"
     },
     {
+     "name": "Bybit",
+     "pays": "yes"
+    },
+    {
      "name": "OKX",
      "pays": "yes"
     }
@@ -1916,6 +2037,10 @@
     },
     {
      "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "Bybit",
      "pays": "yes"
     },
     {
@@ -1956,6 +2081,10 @@
      "pays": "yes"
     },
     {
+     "name": "Bybit",
+     "pays": "yes"
+    },
+    {
      "name": "OKX",
      "pays": "yes"
     }
@@ -1985,6 +2114,10 @@
     },
     {
      "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "Bybit",
      "pays": "yes"
     },
     {
@@ -2021,6 +2154,10 @@
      "pays": "yes"
     },
     {
+     "name": "Bybit",
+     "pays": "yes"
+    },
+    {
      "name": "OKX",
      "pays": "yes"
     }
@@ -2050,6 +2187,10 @@
     },
     {
      "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "Bybit",
      "pays": "yes"
     },
     {
@@ -2146,6 +2287,10 @@
      "pays": "yes"
     },
     {
+     "name": "Bybit",
+     "pays": "yes"
+    },
+    {
      "name": "OKX",
      "pays": "yes"
     }
@@ -2175,6 +2320,10 @@
     },
     {
      "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "Bybit",
      "pays": "yes"
     },
     {
@@ -2210,6 +2359,10 @@
      "pays": "yes"
     },
     {
+     "name": "Bybit",
+     "pays": "yes"
+    },
+    {
      "name": "OKX",
      "pays": "yes"
     }
@@ -2239,6 +2392,10 @@
     },
     {
      "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "Bybit",
      "pays": "yes"
     },
     {
@@ -2274,11 +2431,22 @@
      "pays": "yes"
     },
     {
+     "name": "Bybit",
+     "pays": "yes"
+    },
+    {
      "name": "OKX",
      "pays": "yes"
     }
    ],
-   "announcements": []
+   "announcements": [
+    {
+     "ex": "Bitget",
+     "title": "[Important] Bitget Announcement on Cash Dividend Settlement for OXYUSDT、TSMUSDT Stock Perps latest_news",
+     "url": "https://www.bitget.com/en/support/articles/12560603902385",
+     "ts": 1796605205
+    }
+   ]
   }
  ],
  "no_dividend_or_unmapped": [
@@ -2471,11 +2639,53 @@
  "diagnostics": {
   "EWY": "price=142.38999938964844 ; nasdaq.symbol=None ; estimate=2026-12-16; історія виплат=['2022-12-13', '2023-12-20', '2024-12-17', '2025-12-16']"
  },
- "announcements_failed": [
-  "Bybit",
-  "OKX",
-  "Bitget"
- ],
+ "announcements_failed": [],
+ "announce_diag": {
+  "Binance:49": {
+   "статей": 0,
+   "ключі": [
+    "code",
+    "data",
+    "message",
+    "messageDetail",
+    "success"
+   ],
+   "перша": null
+  },
+  "Binance:93": {
+   "статей": 0,
+   "ключі": [
+    "code",
+    "data",
+    "message",
+    "messageDetail",
+    "success"
+   ],
+   "перша": null
+  },
+  "Binance:48": {
+   "статей": 0,
+   "ключі": [
+    "code",
+    "data",
+    "message",
+    "messageDetail",
+    "success"
+   ],
+   "перша": null
+  },
+  "Binance:161": {
+   "статей": 0,
+   "ключі": [
+    "code",
+    "data",
+    "message",
+    "messageDetail",
+    "success"
+   ],
+   "перша": null
+  }
+ },
  "exchange_fields": {
   "Bitget": {
    "поля": [
@@ -2519,6 +2729,44 @@
    "маркер акції": {
     "False": 464,
     "True": 462
+   }
+  },
+  "Bybit": {
+   "поля": [
+    "baseCoin",
+    "contractType",
+    "copyTrading",
+    "deliveryFeeRate",
+    "deliveryTime",
+    "displayName",
+    "forbidUplWithdrawal",
+    "fullName",
+    "fundingInterval",
+    "isPreListing",
+    "launchTime",
+    "leverageFilter",
+    "lotSizeFilter",
+    "lowerFundingRate",
+    "marketRegion",
+    "preListingInfo",
+    "priceFilter",
+    "priceScale",
+    "quoteCoin",
+    "riskParameters",
+    "settleCoin",
+    "status",
+    "symbol",
+    "symbolId",
+    "symbolType",
+    "tags",
+    "underlyingTicker",
+    "unifiedMarginTrade",
+    "upperFundingRate"
+   ],
+   "маркер акції": {
+    "None": 463,
+    "False": 187,
+    "True": 256
    }
   },
   "OKX": {

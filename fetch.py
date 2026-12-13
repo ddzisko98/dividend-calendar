@@ -258,6 +258,57 @@ def collect_announcements(cfg, today):
             failed.append(name)
     return items, failed
 
+def _article_text(d):
+    """Текст анонсу Binance: поле body буває рядком JSON (редактор) або простим текстом."""
+    body = (d.get("data") or {}).get("body")
+    if not body:
+        return ""
+    try:
+        obj = json.loads(body) if isinstance(body, str) else body
+    except Exception:
+        return str(body)
+    parts = []
+    def walk(x):
+        if isinstance(x, dict):
+            if isinstance(x.get("text"), str):
+                parts.append(x["text"])
+            for v in x.values():
+                walk(v)
+        elif isinstance(x, list):
+            for v in x:
+                walk(v)
+    walk(obj)
+    return " ".join(parts) if parts else str(body)
+
+SNAP_RE = re.compile(r"Users with (.{2,300}?) holdings on the record date snapshot at (\d{4}-\d{2}-\d{2} \d{2}:\d{2}) \(UTC\)")
+
+def bstocks_dates(items, today, limit=5):
+    """Анонси bStocks містять час знімка власників: 20:00 за Нью-Йорком напередодні ex-дати.
+    Звідси виводимо ex-дату для кожного тікера (це висновок із часу знімка, а не пряма цитата)."""
+    from zoneinfo import ZoneInfo
+    ny, out = ZoneInfo("America/New_York"), {}
+    cands = [a for a in items if a["ex"] == "Binance" and "bstock" in a["title"].lower() and "dividend" in a["title"].lower()][:limit]
+    for a in cands:
+        code = a["url"].rsplit("/", 1)[-1]
+        try:
+            d = jget("https://www.binance.com/bapi/composite/v1/public/cms/article/detail/query?articleCode=" + code, proxy_first=True)
+        except Exception as e:
+            print("Binance bStocks: не вдалося відкрити анонс:", str(e)[:120])
+            continue
+        text = re.sub(r"\s+", " ", _article_text(d))
+        found = 0
+        for m in SNAP_RE.finditer(text):
+            snap = dt.datetime.strptime(m.group(2), "%Y-%m-%d %H:%M").replace(tzinfo=dt.timezone.utc)
+            loc = snap.astimezone(ny)
+            if loc.hour != 20:      # очікуємо 20:00 ET; інший час не трактуємо
+                continue
+            ex = (loc + dt.timedelta(days=1)).date().isoformat()
+            for tok in re.findall(r"[A-Z0-9]+", m.group(1)):
+                if tok.endswith("B") and len(tok) > 2:
+                    out.setdefault(tok[:-1], ex); found += 1
+        print(f"Binance bStocks: тікерів із датою знімка: {found} (анонс {code[:8]}…, текст {len(text)} символів)")
+    return out
+
 def match_announcements(sym, ev_date, items):
     pat = re.compile(r"(?<![A-Za-z0-9])" + re.escape(sym) + (r"(?:USDT|USDC)(?![A-Za-z0-9])" if len(sym) <= 2 else r"(?:USDT|USDC)?(?![A-Za-z0-9])"))
     try:
@@ -586,6 +637,10 @@ def main():
         return res
 
     ann_items, ann_failed = collect_announcements(cfg, today)
+    try:
+        bdates = bstocks_dates(ann_items, today) if "Binance" not in skip else {}
+    except Exception as e:
+        print("Binance bStocks ПОМИЛКА:", repr(e)[:120]); bdates = {}
     nas_all = nasdaq_calendar(int(cfg.get("days_ahead", 45)))
     nas_all.update(massive_calendar(int(cfg.get("days_ahead", 45))))  # Massive має пріоритет над Nasdaq
     events, unmapped = [], []
@@ -632,6 +687,9 @@ def main():
             kept.append(sym)
         if not ev or (ev["yield"] or 0) < cfg.get("min_yield_percent", 1.0):
             continue
+        bd = bdates.get(sym)
+        if ev and ev.get("estimated") and bd and bd >= today.isoformat():   # дата з анонсу Binance точніша за оцінку
+            ev = {**ev, "date": bd, "estimated": False, "dateSource": "binance", "basis": None}
         ann = match_announcements(sym, ev["date"], ann_items)
         if sym in prev:   # біржа не відповіла цього разу, лишаємо анонси з минулого запуску
             ann += [x for x in prev[sym].get("announcements", []) if x["ex"] in ann_failed and not any(x["ex"] == y["ex"] for y in ann)]

@@ -100,6 +100,9 @@ a.ex:hover{border-color:var(--accent)}
 #pop .go:hover{filter:brightness(1.08)}
 #pop .ver{margin-top:12px;color:var(--mute);font-size:13px}
 #pop .ver a{margin-left:8px;color:var(--ink)}
+#pop.pin{box-shadow:var(--shadow),0 0 0 2px var(--accent)}
+#pop .x{border:0;background:none;color:var(--mute);font:inherit;font-size:20px;line-height:1;cursor:pointer;padding:0 0 0 10px}
+#pop .x:hover{color:var(--ink)}
 #pop .none-ex{color:var(--mute);font-size:13px}
 
 footer{margin-top:36px;color:var(--mute);font-size:13px;max-width:70ch}
@@ -228,7 +231,7 @@ function render(){
 }
 
 /* спливаюче вікно з посиланнями */
-const pop=$("pop");let anchor=null,hideT=null;
+const pop=$("pop");let anchor=null,hideT=null,showT=null,pinned=false;
 function show(btn){
   const [sym,date]=btn.dataset.id.split("|"),e=D.events.find(x=>x.symbol===sym&&x.date===date);if(!e)return;
   clearTimeout(hideT);if(anchor)anchor.setAttribute("aria-expanded","false");anchor=btn;btn.setAttribute("aria-expanded","true");
@@ -237,25 +240,42 @@ function show(btn){
     return u?`<a class="lk ${p}" href="${esc(u)}" target="_blank" rel="noopener" title="${esc(note(x.name))}">${body}</a>`:`<div class="lk ${p}">${body}</div>`}).join("");
   const ys=e.yahoo||e.symbol,us=/^[A-Za-z]{1,5}$/.test(ys);
   const ver=`<div class="ver">Перевірити вручну: ${us?`<a href="https://www.nasdaq.com/market-activity/stocks/${esc(ys.toLowerCase())}/dividend-history" target="_blank" rel="noopener">Nasdaq</a> `:""}<a href="https://finance.yahoo.com/quote/${encodeURIComponent(ys)}/history/?filter=div" target="_blank" rel="noopener">Yahoo</a> <a href="https://www.google.com/search?q=${encodeURIComponent(e.symbol+" ex-dividend date")}" target="_blank" rel="noopener">Google</a></div>`;
-  pop.innerHTML=`<div class="h"><b>${esc(e.symbol)}</b><span class="nm">${esc(e.date)}</span></div><div class="nm">${esc(e.name)}</div>`+
+  pop.innerHTML=`<div class="h"><b>${esc(e.symbol)}</b><span class="nm">${esc(e.date)}<button class="x" aria-label="Закрити">×</button></span></div><div class="nm">${esc(e.name)}</div>`+
     `<dl><dt>${SRC(e)}</dt><dd>${e.amount!=null?e.amount+" "+esc(e.currency):"–"}</dd><dt>За виплату</dt><dd>${e.yield!=null?e.yield+"%":"–"}</dd><dt>Річних</dt><dd>${e.annualYield!=null?e.annualYield+"%":"–"}</dd></dl>`+
     (e.estimated?`<p class="est-note">Дату ще не оголошено. Це оцінка за історією виплат, точність кілька днів.${e.basis&&e.basis.length?`<br>Останні ex-дати: ${e.basis.slice().reverse().map(esc).join(", ")}`:""}</p>`:"")+
     (e.exchanges.some(x=>x.name==="Binance")?`<a class="go" href="${esc(link("Binance",e.symbol))}" target="_blank" rel="noopener">Відкрити ${esc(e.symbol)}USDT на Binance</a>`:"")+
     (links||`<div class="none-ex">Немає на жодній з обраних бірж.</div>`)+ver;
-  pop.classList.add("on");
-  const r=btn.getBoundingClientRect(),w=pop.offsetWidth,hh=pop.offsetHeight;
-  let x=Math.min(Math.max(10,r.left),innerWidth-w-10),yy=r.bottom+6;
-  if(yy+hh>innerHeight-10)yy=Math.max(10,r.top-hh-6);
+  pop.classList.add("on");pop.classList.toggle("pin",pinned);place();
+}
+/* вікно стикається з плиткою без зазору, тож курсор переходить у нього напряму */
+function place(){
+  if(!anchor||!pop.classList.contains("on"))return;
+  const r=anchor.getBoundingClientRect(),w=pop.offsetWidth,hh=pop.offsetHeight;
+  const x=Math.min(Math.max(10,r.left),innerWidth-w-10);
+  let yy=r.bottom-2;
+  if(yy+hh>innerHeight-10)yy=Math.max(10,r.top-hh+2);
   pop.style.left=x+"px";pop.style.top=yy+"px";
 }
-function hide(){pop.classList.remove("on");if(anchor){anchor.setAttribute("aria-expanded","false");anchor=null}}
-function later(){clearTimeout(hideT);hideT=setTimeout(hide,220)}
-document.addEventListener("mouseover",ev=>{const b=ev.target.closest("[data-id]");if(b&&matchMedia("(hover:hover)").matches)show(b)});
-document.addEventListener("mouseout",ev=>{if(ev.target.closest("[data-id]"))later()});
-pop.addEventListener("mouseenter",()=>clearTimeout(hideT));pop.addEventListener("mouseleave",later);
-document.addEventListener("click",ev=>{const b=ev.target.closest("[data-id]");if(b){show(b);return}if(!ev.target.closest("#pop"))hide()});
+function hide(){clearTimeout(hideT);clearTimeout(showT);pinned=false;pop.classList.remove("on","pin");if(anchor){anchor.setAttribute("aria-expanded","false");anchor=null}}
+function later(){clearTimeout(hideT);hideT=setTimeout(hide,450)}
+const canHover=()=>matchMedia("(hover:hover)").matches;
+document.addEventListener("mouseover",ev=>{
+  const b=ev.target.closest("[data-id]");if(!b||!canHover()||pinned)return;
+  if(b===anchor){clearTimeout(hideT);return}
+  clearTimeout(showT);showT=setTimeout(()=>show(b),anchor?250:120);
+});
+document.addEventListener("mouseout",ev=>{if(ev.target.closest("[data-id]")){clearTimeout(showT);if(!pinned)later()}});
+pop.addEventListener("mouseenter",()=>clearTimeout(hideT));
+pop.addEventListener("mouseleave",()=>{if(!pinned)later()});
+/* клік закріплює вікно: воно лишається, поки не клікнеш поза ним, не натиснеш × або Esc */
+document.addEventListener("click",ev=>{
+  if(ev.target.closest(".x")){hide();return}
+  const b=ev.target.closest("[data-id]");
+  if(b){if(pinned&&anchor===b){hide();return}pinned=true;show(b);return}
+  if(!ev.target.closest("#pop"))hide();
+});
 document.addEventListener("keydown",ev=>{if(ev.key==="Escape")hide()});
-addEventListener("scroll",hide,{passive:true});
+addEventListener("scroll",place,{passive:true});addEventListener("resize",place);
 
 $("prev").onclick=()=>{cur.setMonth(cur.getMonth()-1);hide();render()};
 $("next2").onclick=()=>{cur.setMonth(cur.getMonth()+1);hide();render()};

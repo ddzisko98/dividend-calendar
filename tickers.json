@@ -15,7 +15,7 @@
   },
   "extra_symbols": [],
   "blocklist": [],
-  "min_yield_percent": 1.0,
+  "min_yield_percent": 0,
   "manual_listings": {
     "Variational": [],
     "LBank": []

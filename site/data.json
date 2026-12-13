@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13 15:39 UTC",
+ "generated": "2026-12-13 15:53 UTC",
  "stale_exchanges": [],
  "policies": {
   "checked": "2026-12-13",
@@ -86,10 +86,6 @@
     {
      "name": "Binance",
      "pays": "yes"
-    },
-    {
-     "name": "GRVT",
-     "pays": "no"
     }
    ]
   },
@@ -111,10 +107,6 @@
     {
      "name": "Binance",
      "pays": "yes"
-    },
-    {
-     "name": "GRVT",
-     "pays": "no"
     }
    ]
   },
@@ -141,10 +133,6 @@
     {
      "name": "Binance",
      "pays": "yes"
-    },
-    {
-     "name": "GRVT",
-     "pays": "no"
     }
    ]
   },
@@ -229,10 +217,6 @@
     {
      "name": "Binance",
      "pays": "yes"
-    },
-    {
-     "name": "GRVT",
-     "pays": "no"
     }
    ]
   },
@@ -259,10 +243,6 @@
     {
      "name": "Binance",
      "pays": "yes"
-    },
-    {
-     "name": "GRVT",
-     "pays": "no"
     }
    ]
   },
@@ -310,10 +290,6 @@
     {
      "name": "Binance",
      "pays": "yes"
-    },
-    {
-     "name": "GRVT",
-     "pays": "no"
     }
    ]
   },
@@ -366,10 +342,6 @@
     {
      "name": "Binance",
      "pays": "yes"
-    },
-    {
-     "name": "GRVT",
-     "pays": "no"
     }
    ]
   },
@@ -391,10 +363,6 @@
     {
      "name": "Binance",
      "pays": "yes"
-    },
-    {
-     "name": "GRVT",
-     "pays": "no"
     }
    ]
   },
@@ -421,10 +389,6 @@
     {
      "name": "Binance",
      "pays": "yes"
-    },
-    {
-     "name": "GRVT",
-     "pays": "no"
     }
    ]
   },
@@ -451,10 +415,6 @@
     {
      "name": "Binance",
      "pays": "yes"
-    },
-    {
-     "name": "GRVT",
-     "pays": "no"
     }
    ]
   },
@@ -502,10 +462,6 @@
     {
      "name": "Binance",
      "pays": "yes"
-    },
-    {
-     "name": "GRVT",
-     "pays": "no"
     }
    ]
   },
@@ -579,10 +535,6 @@
     {
      "name": "Binance",
      "pays": "yes"
-    },
-    {
-     "name": "GRVT",
-     "pays": "no"
     }
    ]
   },
@@ -609,10 +561,6 @@
     {
      "name": "Binance",
      "pays": "yes"
-    },
-    {
-     "name": "GRVT",
-     "pays": "no"
     }
    ]
   },
@@ -639,10 +587,6 @@
     {
      "name": "Binance",
      "pays": "yes"
-    },
-    {
-     "name": "GRVT",
-     "pays": "no"
     }
    ]
   },
@@ -669,10 +613,6 @@
     {
      "name": "Binance",
      "pays": "yes"
-    },
-    {
-     "name": "GRVT",
-     "pays": "no"
     }
    ]
   },
@@ -699,10 +639,6 @@
     {
      "name": "Binance",
      "pays": "yes"
-    },
-    {
-     "name": "GRVT",
-     "pays": "no"
     }
    ]
   },
@@ -729,10 +665,6 @@
     {
      "name": "Binance",
      "pays": "yes"
-    },
-    {
-     "name": "GRVT",
-     "pays": "no"
     }
    ]
   },
@@ -759,10 +691,6 @@
     {
      "name": "Binance",
      "pays": "yes"
-    },
-    {
-     "name": "GRVT",
-     "pays": "no"
     }
    ]
   },
@@ -784,10 +712,6 @@
     {
      "name": "Binance",
      "pays": "yes"
-    },
-    {
-     "name": "GRVT",
-     "pays": "no"
     }
    ]
   },
@@ -835,10 +759,6 @@
     {
      "name": "Binance",
      "pays": "yes"
-    },
-    {
-     "name": "GRVT",
-     "pays": "no"
     }
    ]
   },
@@ -860,10 +780,6 @@
     {
      "name": "Binance",
      "pays": "yes"
-    },
-    {
-     "name": "GRVT",
-     "pays": "no"
     }
    ]
   },
@@ -890,10 +806,27 @@
     {
      "name": "Binance",
      "pays": "yes"
-    },
+    }
+   ]
+  },
+  {
+   "symbol": "ABBV",
+   "yahoo": "ABBV",
+   "estimated": false,
+   "basis": null,
+   "date": "2027-01-15",
+   "name": "AbbVie Inc.",
+   "currency": "USD",
+   "amount": 1.73,
+   "amountSource": "last",
+   "annual": 6.92,
+   "price": 290.7799987792969,
+   "yield": 0.595,
+   "annualYield": 2.38,
+   "exchanges": [
     {
-     "name": "GRVT",
-     "pays": "no"
+     "name": "Binance",
+     "pays": "yes"
     }
    ]
   },
@@ -941,10 +874,6 @@
     {
      "name": "Binance",
      "pays": "yes"
-    },
-    {
-     "name": "GRVT",
-     "pays": "no"
     }
    ]
   },
@@ -992,10 +921,6 @@
     {
      "name": "Binance",
      "pays": "yes"
-    },
-    {
-     "name": "GRVT",
-     "pays": "no"
     }
    ]
   },
@@ -1059,10 +984,6 @@
     {
      "name": "Binance",
      "pays": "yes"
-    },
-    {
-     "name": "GRVT",
-     "pays": "no"
     }
    ]
   },
@@ -1084,10 +1005,6 @@
     {
      "name": "Binance",
      "pays": "yes"
-    },
-    {
-     "name": "GRVT",
-     "pays": "no"
     }
    ]
   },
@@ -1109,10 +1026,6 @@
     {
      "name": "Binance",
      "pays": "yes"
-    },
-    {
-     "name": "GRVT",
-     "pays": "no"
     }
    ]
   }
@@ -1120,7 +1033,6 @@
  "no_dividend_or_unmapped": [
   "AAOI",
   "AAPL",
-  "ABBV",
   "ADBE",
   "AGPU",
   "AKAM",

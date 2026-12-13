@@ -1,0 +1,11 @@
+{
+  "checked": "2026-12-13",
+  "exchanges": {
+    "Binance":     {"type": "CEX", "pays": "yes",     "note": "Дивідендна корекція для нетто-позицій на момент ex-date", "source": "https://ventureburn.com/binance-samsungusdt-dividend-adjustment/"},
+    "Bybit":       {"type": "CEX", "pays": "yes",     "note": "Лонги отримують суму дивіденду, шорти платять", "source": "https://www.bybit.com/en/help-center/article/Cash-Dividend-Settlement-for-TradFi-Perpetual-Contracts"},
+    "OKX":         {"type": "CEX", "pays": "no",      "note": "Дивідендна корекція не застосовується", "source": "https://okx-api.aperture.finance/nb/help/stock-perpetuals-faq"},
+    "BingX":       {"type": "CEX", "pays": "yes",     "note": "Через одноразову спеціальну комісію фандингу; не для контрактів не 24/7 та левередж-ETF", "source": "https://bingx.com/en/support/articles/18079409985423"},
+    "HTX":         {"type": "CEX", "pays": "yes",     "note": "Механізм розрахунку дивідендів з 28.09", "source": "https://www.htx.com/support/105044222712813/"},
+    "Hyperliquid": {"type": "DEX", "pays": "unknown", "note": "Ринки HIP-3 створюють різні команди, правила треба перевіряти по кожному ринку", "source": ""}
+  }
+}

@@ -1,0 +1,62 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Календар дивідендів</title>
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--mut:#777;--card:#f4f5f7;--line:#ddd;--acc:#2a6df4}
+@media(prefers-color-scheme:dark){:root{--bg:#16181c;--fg:#e8e8e8;--mut:#999;--card:#22252b;--line:#333;--acc:#6d9cff}}
+body{margin:0;padding:16px;background:var(--bg);color:var(--fg);font:14px system-ui,sans-serif}
+h1{margin:0 0 4px;font-size:20px}h2{font-size:16px;margin-top:28px}.sub{color:var(--mut);margin-bottom:12px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+button,select,input{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:6px 10px;font:inherit}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;min-width:640px}
+.dow{color:var(--mut);text-align:center;font-size:12px}
+.day{min-height:92px;background:var(--card);border-radius:6px;padding:4px;overflow:hidden}
+.day.off{opacity:.35}.num{font-size:12px;color:var(--mut)}
+.ev{margin-top:3px;padding:2px 4px;border-radius:4px;background:var(--bg);border-left:3px solid var(--acc);font-size:12px}
+.ev.hi{border-left-color:#e8590c}
+table{width:100%;border-collapse:collapse;margin-top:8px}
+th,td{text-align:left;padding:6px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mut);font-weight:500}
+.tag{display:inline-block;padding:1px 6px;border-radius:10px;background:var(--card);margin:1px 3px 1px 0;font-size:12px;border:1px solid var(--line)}
+.yes{border-color:#2f9e44;color:#2f9e44}.no{border-color:#e03131;color:#e03131}.unknown{color:var(--mut)}
+.wrap{overflow-x:auto}.warn{background:var(--card);padding:8px;border-radius:6px;margin-bottom:10px}
+</style></head><body>
+<h1>Календар дивідендів</h1>
+<div class="sub" id="gen"></div><div id="warn"></div>
+<div class="sub">Дата = ex-dividend. Біржі: <span class="tag yes">✓ нараховує</span><span class="tag no">✗ не нараховує</span><span class="tag unknown">? невідомо</span> Сума — остання виплата (орієнтовно), у валюті акції.</div>
+<div class="bar"><button id="prev">←</button><b id="title"></b><button id="next">→</button>
+<select id="ex"><option value="">Усі біржі</option></select>
+<select id="pay"><option value="">Будь-яка політика</option><option value="yes">Лише ті, де нараховують</option></select>
+<label>Мін. % <input id="miny" type="number" step="0.1" value="0" style="width:70px"></label></div>
+<div class="wrap"><div class="grid" id="cal"></div></div>
+<div class="wrap"><table><thead><tr><th>Ex-дата</th><th>Тікер</th><th>Компанія</th><th>Остання сума</th><th>% за виплату</th><th>% річних</th><th>Біржі</th></tr></thead><tbody id="rows"></tbody></table></div>
+<h2>Правила бірж щодо дивідендів</h2>
+<div class="wrap"><table><thead><tr><th>Біржа</th><th>Тип</th><th>Нараховує</th><th>Примітка</th><th>Джерело</th></tr></thead><tbody id="pol"></tbody></table></div>
+<div class="sub" id="chk"></div>
+<script>
+const MN=["Січень","Лютий","Березень","Квітень","Травень","Червень","Липень","Серпень","Вересень","Жовтень","Листопад","Грудень"];
+const $=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const SYM={yes:"✓",no:"✗",unknown:"?"};
+let D,cur=new Date();cur.setDate(1);
+fetch("data.json?"+Date.now()).then(r=>r.json()).then(d=>{D=d;init()});
+function init(){
+$("gen").textContent="Оновлено "+D.generated;
+if(D.stale_exchanges.length)$("warn").innerHTML=`<div class="warn">Не вдалося оновити списки бірж: ${esc(D.stale_exchanges.join(", "))} (показано старі дані).</div>`;
+[...new Set(D.events.flatMap(e=>e.exchanges.map(x=>x.name)))].sort().forEach(x=>{const o=document.createElement("option");o.value=o.textContent=x;$("ex").appendChild(o)});
+$("pol").innerHTML=Object.entries(D.policies.exchanges).map(([n,p])=>`<tr><td><b>${esc(n)}</b></td><td>${p.type}</td><td><span class="tag ${p.pays}">${SYM[p.pays]}</span></td><td>${esc(p.note)}</td><td>${p.source?`<a href="${esc(p.source)}" target="_blank" rel="noopener">link</a>`:"—"}</td></tr>`).join("");
+$("chk").textContent="Правила бірж перевірені: "+D.policies.checked+". Біржі змінюють їх — перед угодою перевіряй специфікацію контракту.";
+if(D.events.length){const f=new Date(D.events[0].date);cur=new Date(f.getFullYear(),f.getMonth(),1)}
+render()}
+function filt(){const x=$("ex").value,m=parseFloat($("miny").value)||0,p=$("pay").value;
+return D.events.filter(e=>(!x||e.exchanges.some(a=>a.name===x))&&(!p||e.exchanges.some(a=>a.pays===p&&(!x||a.name===x)))&&((e.yield||0)>=m))}
+function tags(e){return e.exchanges.map(x=>`<span class="tag ${x.pays}">${esc(x.name)} ${SYM[x.pays]}</span>`).join("")||"—"}
+function render(){
+const y=cur.getFullYear(),m=cur.getMonth(),ev=filt();$("title").textContent=MN[m]+" "+y;
+const first=(new Date(y,m,1).getDay()+6)%7,dim=new Date(y,m+1,0).getDate();
+let h=["Пн","Вт","Ср","Чт","Пт","Сб","Нд"].map(d=>`<div class="dow">${d}</div>`).join("");
+for(let i=0;i<first;i++)h+=`<div class="day off"></div>`;
+for(let d=1;d<=dim;d++){const iso=`${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+h+=`<div class="day"><div class="num">${d}</div>`+ev.filter(e=>e.date===iso).map(e=>`<div class="ev ${e.yield>=1?"hi":""}" title="${esc(e.name)}"><b>${esc(e.symbol)}</b> ${e.yield!=null?e.yield+"%":""}</div>`).join("")+`</div>`}
+$("cal").innerHTML=h;const pre=`${y}-${String(m+1).padStart(2,"0")}`;
+$("rows").innerHTML=ev.filter(e=>e.date.startsWith(pre)).map(e=>`<tr><td>${e.date}</td><td><b>${esc(e.symbol)}</b></td><td>${esc(e.name)}</td><td>${e.amount!=null?e.amount+" "+esc(e.currency):"—"}</td><td>${e.yield!=null?e.yield+"%":"—"}</td><td>${e.annualYield!=null?e.annualYield+"%":"—"}</td><td>${tags(e)}</td></tr>`).join("")}
+$("prev").onclick=()=>{cur.setMonth(cur.getMonth()-1);render()};$("next").onclick=()=>{cur.setMonth(cur.getMonth()+1);render()};
+$("ex").onchange=$("pay").onchange=$("miny").oninput=render;
+</script></body></html>

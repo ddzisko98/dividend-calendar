@@ -12,7 +12,7 @@ button,select,input{background:var(--card);color:var(--fg);border:1px solid var(
 .day{min-height:92px;background:var(--card);border-radius:6px;padding:4px;overflow:hidden}
 .day.off{opacity:.35}.num{font-size:12px;color:var(--mut)}
 .ev{margin-top:3px;padding:2px 4px;border-radius:4px;background:var(--bg);border-left:3px solid var(--acc);font-size:12px}
-.ev.hi{border-left-color:#e8590c}
+.ev.hi{border-left-color:#e8590c}.ev.est{border-left-style:dashed;opacity:.75}.tag.est{border-style:dashed;color:var(--mut)}
 table{width:100%;border-collapse:collapse;margin-top:8px}
 th,td{text-align:left;padding:6px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mut);font-weight:500}
 .tag{display:inline-block;padding:1px 6px;border-radius:10px;background:var(--card);margin:1px 3px 1px 0;font-size:12px;border:1px solid var(--line)}
@@ -21,7 +21,7 @@ th,td{text-align:left;padding:6px;border-bottom:1px solid var(--line);vertical-a
 </style></head><body>
 <h1>Календар дивідендів</h1>
 <div class="sub" id="gen"></div><div id="warn"></div>
-<div class="sub">Дата = ex-dividend. Біржі: <span class="tag yes">✓ нараховує</span><span class="tag no">✗ не нараховує</span><span class="tag unknown">? невідомо</span> Сума — остання виплата (орієнтовно), у валюті акції.</div>
+<div class="sub">Дата = ex-dividend. Біржі: <span class="tag yes">✓ нараховує</span><span class="tag no">✗ не нараховує</span><span class="tag unknown">? невідомо</span> Сума — остання виплата (орієнтовно), у валюті акції. <span class="tag est">~ оцінка</span> — дату ще не оголошено, вона розрахована за історією виплат (±кілька днів).</div>
 <div class="bar"><button id="prev">←</button><b id="title"></b><button id="next">→</button>
 <select id="ex"><option value="">Усі біржі</option></select>
 <select id="pay"><option value="">Будь-яка політика</option><option value="yes">Лише ті, де нараховують</option></select>
@@ -54,9 +54,9 @@ const first=(new Date(y,m,1).getDay()+6)%7,dim=new Date(y,m+1,0).getDate();
 let h=["Пн","Вт","Ср","Чт","Пт","Сб","Нд"].map(d=>`<div class="dow">${d}</div>`).join("");
 for(let i=0;i<first;i++)h+=`<div class="day off"></div>`;
 for(let d=1;d<=dim;d++){const iso=`${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
-h+=`<div class="day"><div class="num">${d}</div>`+ev.filter(e=>e.date===iso).map(e=>`<div class="ev ${e.yield>=1?"hi":""}" title="${esc(e.name)}"><b>${esc(e.symbol)}</b> ${e.yield!=null?e.yield+"%":""}</div>`).join("")+`</div>`}
+h+=`<div class="day"><div class="num">${d}</div>`+ev.filter(e=>e.date===iso).map(e=>`<div class="ev ${e.yield>=1?"hi":""} ${e.estimated?"est":""}" title="${esc(e.name)}${e.estimated?" — орієнтовна дата (ще не оголошена)":""}"><b>${e.estimated?"~":""}${esc(e.symbol)}</b> ${e.yield!=null?e.yield+"%":""}</div>`).join("")+`</div>`}
 $("cal").innerHTML=h;const pre=`${y}-${String(m+1).padStart(2,"0")}`;
-$("rows").innerHTML=ev.filter(e=>e.date.startsWith(pre)).map(e=>`<tr><td>${e.date}</td><td><b>${esc(e.symbol)}</b></td><td>${esc(e.name)}</td><td>${e.amount!=null?e.amount+" "+esc(e.currency):"—"}</td><td>${e.yield!=null?e.yield+"%":"—"}</td><td>${e.annualYield!=null?e.annualYield+"%":"—"}</td><td>${tags(e)}</td></tr>`).join("")}
+$("rows").innerHTML=ev.filter(e=>e.date.startsWith(pre)).map(e=>`<tr><td>${e.estimated?"~":""}${e.date}${e.estimated?` <span class="tag est" title="Дату ще не оголошено — оцінка за історією виплат">оцінка</span>`:""}</td><td><b>${esc(e.symbol)}</b></td><td>${esc(e.name)}</td><td>${e.amount!=null?e.amount+" "+esc(e.currency):"—"}</td><td>${e.yield!=null?e.yield+"%":"—"}</td><td>${e.annualYield!=null?e.annualYield+"%":"—"}</td><td>${tags(e)}</td></tr>`).join("")}
 $("prev").onclick=()=>{cur.setMonth(cur.getMonth()-1);render()};$("next").onclick=()=>{cur.setMonth(cur.getMonth()+1);render()};
 $("ex").onchange=$("pay").onchange=$("miny").oninput=render;
 </script></body></html>

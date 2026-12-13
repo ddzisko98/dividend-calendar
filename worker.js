@@ -1,5 +1,6 @@
 // Cloudflare Worker для сайту:
 //  1) /api/binance — проксі до Binance Futures (GitHub Binance блокує, тому запитуємо звідси);
+//     /api/x?u=<https-адреса> — те саме для Bybit, Bitget, OKX та анонсів бірж (білий список хостів);
 //  2) закритий доступ за персональними посиланнями + журнал візитів (IP, країна, місто, час);
 //  3) /admin — створення та відкликання запрошень, перегляд візитів.
 // Закритий доступ вмикається лише коли налаштовані і KV (DB), і секрет ADMIN_KEY.
@@ -67,6 +68,23 @@ async function binance(url, request) {
     { status: 502, headers: { "content-type": "application/json" } });
 }
 
+
+// Загальний проксі лише для публічних даних бірж (GET), із білим списком хостів.
+// Потрібен, бо GitHub (США) блокують Binance/Bybit та інші; Cloudflare запитує з Європи.
+const PROXY_HOSTS = ["fapi.binance.com", "www.binance.com", "api.bybit.com", "api.bitget.com", "www.okx.com"];
+async function exchangeProxy(url, request) {
+  let target;
+  try { target = new URL(url.searchParams.get("u") || ""); } catch (e) { return new Response("bad url", { status: 400 }); }
+  if (request.method !== "GET" || target.protocol !== "https:" || !PROXY_HOSTS.includes(target.hostname))
+    return new Response("not allowed", { status: 403 });
+  try {
+    const r = await fetch(target.toString(), { headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" } });
+    return new Response(await r.text(), { status: r.status, headers: { "content-type": r.headers.get("content-type") || "application/json", "cache-control": "public, max-age=600" } });
+  } catch (e) {
+    return new Response(JSON.stringify({ error: String(e) }), { status: 502, headers: { "content-type": "application/json" } });
+  }
+}
+
 async function invite(env, t) {
   if (!t || !/^[0-9a-f]{32}$/.test(t)) return null;
   const inv = await env.DB.get("inv:" + t, "json");
@@ -122,6 +140,7 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url), p = url.pathname;
     if (p === "/api/binance") return binance(url, request);
+    if (p === "/api/x") return exchangeProxy(url, request);
     if (!(env.DB && env.ADMIN_KEY)) return env.ASSETS.fetch(request);  // закритий доступ ще не налаштований
 
     const ck = cookies(request);

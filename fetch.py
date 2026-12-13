@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Збирає дивіденди та біржі -> site/data.json. Запуск: python fetch.py"""
-import json, os, time, datetime as dt, urllib.request
+import json, os, re, time, datetime as dt, urllib.request, urllib.parse
 import logging
 import yfinance as yf
 logging.getLogger("yfinance").setLevel(logging.CRITICAL)
@@ -52,8 +52,183 @@ def apex():
             out[sym.split("-")[0].replace("USDT", "").upper()] = False
     return out
 
-# Variational та LBank: автоматичного підключення поки немає — додавай тікери вручну в tickers.json -> manual_listings
-FETCHERS = {"Binance": binance}
+# ---- запити до бірж: напряму, а якщо не вийшло (блок США) — через проксі на Cloudflare ----
+PROXY_BASE = BINANCE_PROXY.rsplit("/api/", 1)[0]
+
+def jget(url):
+    try:
+        return http(url)
+    except Exception as e:
+        try:
+            return http(PROXY_BASE + "/api/x?u=" + urllib.parse.quote(url, safe=""))
+        except Exception as e2:
+            raise RuntimeError(f"напряму: {str(e)[:60]}; проксі: {str(e2)[:60]}")
+
+STOCK_WORDS = ("stock", "equit", "rwa", "tradfi", "tradifi", "xstock")
+
+def stock_marker(rec):
+    """True: схоже на акцію/TradFi; False: поле є і каже, що це не акція; None: поля немає взагалі."""
+    seen = False
+    for k in ("isRwa", "symbolType", "instCategory", "assetType", "category", "contractCategory"):
+        v = rec.get(k)
+        if v in (None, "", []):
+            continue
+        seen = True
+        v = str(v).strip().lower()
+        if k == "instCategory":      # OKX: 3 = акції
+            if v == "3":
+                return True
+            continue
+        if k == "isRwa":
+            if v in ("yes", "true", "1"):
+                return True
+            continue
+        if any(w in v for w in STOCK_WORDS):
+            return True
+    return False if seen else None
+
+FIELD_DIAG = {}
+
+def note_fields(name, recs, marks):
+    from collections import Counter
+    FIELD_DIAG[name] = {"поля": sorted(recs[0].keys())[:40] if recs else [],
+                        "маркер акції": dict(Counter(str(m) for m in marks))}
+
+def bybit():
+    out, recs, marks, cur = {}, [], [], ""
+    for _ in range(6):
+        d = jget("https://api.bybit.com/v5/market/instruments-info?category=linear&limit=1000" + (f"&cursor={urllib.parse.quote(cur)}" if cur else ""))
+        r = d["result"]
+        for i in r.get("list", []):
+            if i.get("status") == "Trading" and "perpetual" in str(i.get("contractType", "")).lower():
+                m = stock_marker(i); recs.append(i); marks.append(m)
+                out[str(i["baseCoin"]).upper()] = m
+        cur = r.get("nextPageCursor") or ""
+        if not cur:
+            break
+    note_fields("Bybit", recs, marks)
+    return out
+
+def bitget():
+    d = jget("https://api.bitget.com/api/v2/mix/market/contracts?productType=USDT-FUTURES")
+    out, recs, marks = {}, [], []
+    for i in d.get("data", []):
+        if str(i.get("symbolStatus", "normal")).lower() in ("normal", "listed", "online"):
+            m = stock_marker(i); recs.append(i); marks.append(m)
+            out[str(i["baseCoin"]).upper()] = m
+    note_fields("Bitget", recs, marks)
+    return out
+
+def okx():
+    d = jget("https://www.okx.com/api/v5/public/instruments?instType=SWAP")
+    out, recs, marks = {}, [], []
+    for i in d.get("data", []):
+        if i.get("state") == "live" and str(i.get("instId", "")).endswith("-USDT-SWAP"):
+            m = stock_marker(i); recs.append(i); marks.append(m)
+            out[i["instId"].split("-")[0].upper()] = m
+    note_fields("OKX", recs, marks)
+    return out
+
+
+# ---- анонси бірж: беремо заголовки за останні тижні, шукаємо тікер + слово dividend ----
+DIV_RE = re.compile(r"dividend|ex-div|special funding|corporate action|дивіденд", re.I)
+
+def _ts(x):
+    try:
+        x = float(x)
+        return int(x / 1000) if x > 1e11 else int(x)
+    except Exception:
+        return 0
+
+def ann_binance(cats):
+    out = []
+    for c in cats:
+        d = jget(f"https://www.binance.com/bapi/composite/v1/public/cms/article/catalog/list/query?catalogId={c}&pageNo=1&pageSize=50")
+        for cat in (d.get("data") or {}).get("catalogs", []):
+            for a in cat.get("articles", []):
+                out.append({"ex": "Binance", "title": a.get("title", ""), "ts": _ts(a.get("releaseDate")),
+                            "url": "https://www.binance.com/en/support/announcement/" + str(a.get("code", ""))})
+    return out
+
+def ann_bybit(types):
+    out = []
+    for t in types:
+        d = jget(f"https://api.bybit.com/v5/announcements/index?locale=en-US&type={t}&limit=50&page=1")
+        for a in (d.get("result") or {}).get("list", []):
+            out.append({"ex": "Bybit", "title": a.get("title", "") + " " + a.get("description", ""),
+                        "ts": _ts(a.get("dateTimestamp") or a.get("startDateTimestamp")), "url": a.get("url", "")})
+    return out
+
+def ann_okx(types):
+    out = []
+    for t in types:
+        for page in (1, 2):
+            d = jget(f"https://www.okx.com/api/v5/support/announcements?annType={t}&page={page}")
+            for blk in d.get("data", []):
+                for a in blk.get("details", []):
+                    out.append({"ex": "OKX", "title": a.get("title", ""), "ts": _ts(a.get("pTime")), "url": a.get("url", "")})
+    return out
+
+def ann_bitget(types):
+    out = []
+    for t in types:
+        d = jget(f"https://api.bitget.com/api/v2/public/annoucements?language=en_US&annType={t}&limit=50")
+        for a in d.get("data", []):
+            out.append({"ex": "Bitget", "title": a.get("annTitle", "") + " " + a.get("annDesc", ""),
+                        "ts": _ts(a.get("cTime")), "url": a.get("annUrl", "")})
+    return out
+
+ANN_DEFAULTS = {
+    "Binance": (ann_binance, [49, 93, 48]),
+    "Bybit": (ann_bybit, ["latest_bybit_news", "product_updates", "other"]),
+    "OKX": (ann_okx, ["announcements-latest-announcements"]),
+    "Bitget": (ann_bitget, ["latest_news", "product_updates"]),
+}
+
+def collect_announcements(cfg, today):
+    """Повертає (список анонсів про дивіденди, імена бірж, у яких запит не вдався)."""
+    window = int(cfg.get("announce_days", 60))
+    cutoff = int((dt.datetime.combine(today, dt.time()) - dt.timedelta(days=window)).replace(tzinfo=dt.timezone.utc).timestamp())
+    items, failed = [], []
+    for name, (fn, default) in ANN_DEFAULTS.items():
+        types = cfg.get("announce_types", {}).get(name, default)
+        try:
+            got = [a for a in fn(types) if a["ts"] >= cutoff]
+            div, k = [], set()
+            for a in got:
+                if DIV_RE.search(a["title"]) and (a["url"] or a["title"]) not in k:
+                    k.add(a["url"] or a["title"]); div.append(a)
+            print(f"Анонси {name}: {len(got)} за {window} дн., про дивіденди: {len(div)}")
+            seen = {(x["ex"], x["url"] or x["title"]) for x in items}
+            items += [x for x in div if (x["ex"], x["url"] or x["title"]) not in seen]
+        except Exception as e:
+            print(f"Анонси {name} ПОМИЛКА:", str(e)[:140])
+            failed.append(name)
+    return items, failed
+
+def match_announcements(sym, ev_date, items):
+    pat = re.compile(r"(?<![A-Za-z0-9])" + re.escape(sym) + (r"(?:USDT|USDC)(?![A-Za-z0-9])" if len(sym) <= 2 else r"(?:USDT|USDC)?(?![A-Za-z0-9])"))
+    try:
+        d0 = dt.date.fromisoformat(ev_date)
+    except Exception:
+        return []
+    res = []
+    for a in items:
+        if not pat.search(a["title"]):
+            continue
+        dates = re.findall(r"20\d\d-\d\d-\d\d", a["title"])  # якщо в анонсі є дати, одна з них має збігатися з ex-датою (±2 дні)
+        if dates and not any(abs((dt.date.fromisoformat(x) - d0).days) <= 2 for x in dates if _valid(x)):
+            continue
+        res.append({"ex": a["ex"], "title": a["title"].strip()[:160], "url": a["url"], "ts": a["ts"]})
+    return res
+
+def _valid(x):
+    try:
+        dt.date.fromisoformat(x); return True
+    except Exception:
+        return False
+
+FETCHERS = {"Binance": binance, "Bitget": bitget, "Bybit": bybit, "OKX": okx}
 
 
 def nasdaq_calendar(days=45):
@@ -301,7 +476,7 @@ def yahoo_event(ysym, today, nas=None, trace=None, est_days=None):
             last = None
     annual = info.get("dividendRate") or info.get("trailingAnnualDividendRate") or (nas or {}).get("annual")
     basis = [x.isoformat() for x in hist_dates(t)[-4:]] if estimated else None
-    return {"estimated": estimated, "basis": basis, "dateSource": dsrc, "date": d.isoformat(), "name": info.get("shortName") or (nas or {}).get("name") or ysym,
+    return {"maybeEtf": bool(qt == "ETF" or info_failed), "estimated": estimated, "basis": basis, "dateSource": dsrc, "date": d.isoformat(), "name": info.get("shortName") or (nas or {}).get("name") or ysym,
             "currency": currency or "USD",
             "amount": last, "amountSource": source, "annual": annual, "price": price,
             "yield": round(last / price * 100, 3) if (last and price) else None,
@@ -312,6 +487,8 @@ def main():
     cfg = json.load(open(P("tickers.json")))
     global BINANCE_PROXY
     BINANCE_PROXY = cfg.get("binance_proxy", BINANCE_PROXY)
+    global PROXY_BASE
+    PROXY_BASE = BINANCE_PROXY.rsplit("/api/", 1)[0]
     pol = json.load(open(P("exchanges.json")))
     cache_path = P("listings.json")
     cache = json.load(open(cache_path)) if os.path.exists(cache_path) else {}
@@ -335,6 +512,20 @@ def main():
     universe -= set(cfg.get("blocklist", []))
 
     today = dt.datetime.now(dt.timezone.utc).date()
+    bin_l = listings.get("Binance", {})
+
+    def where_for(sym):
+        res = []
+        for n, m in listings.items():
+            if sym not in m:
+                continue
+            v = m[sym]
+            if n != "Binance" and not (v is True or (v is None and bin_l.get(sym) is True)):
+                continue   # крипта з таким самим тікером (LTC, STX…), а не акція
+            res.append({"name": n, "pays": pol["exchanges"].get(n, {}).get("pays", "none")})
+        return res
+
+    ann_items, ann_failed = collect_announcements(cfg, today)
     nas_all = nasdaq_calendar(int(cfg.get("days_ahead", 45)))
     nas_all.update(massive_calendar(int(cfg.get("days_ahead", 45))))  # Massive має пріоритет над Nasdaq
     events, unmapped = [], []
@@ -377,13 +568,14 @@ def main():
     for sym, ysym, ev, trace in results:
         failed = any(("ПОМИЛКА" in x) or x == "price=None" or x == "час вичерпано" for x in trace)
         if not ev and failed and sym in prev and prev[sym].get("date", "") >= today.isoformat():
-            ev = {k: v for k, v in prev[sym].items() if k not in ("symbol", "yahoo", "exchanges")}
+            ev = {k: v for k, v in prev[sym].items() if k not in ("symbol", "yahoo", "exchanges", "announcements")}
             kept.append(sym)
         if not ev or (ev["yield"] or 0) < cfg.get("min_yield_percent", 1.0):
             continue
-        where = [{"name": n, "pays": pol["exchanges"].get(n, {}).get("pays", "none")}
-                 for n, m in listings.items() if sym in m]
-        events.append({"symbol": sym, "yahoo": ysym, **ev, "exchanges": where})
+        ann = match_announcements(sym, ev["date"], ann_items)
+        if sym in prev:   # біржа не відповіла цього разу, лишаємо анонси з минулого запуску
+            ann += [x for x in prev[sym].get("announcements", []) if x["ex"] in ann_failed and not any(x["ex"] == y["ex"] for y in ann)]
+        events.append({"symbol": sym, "yahoo": ysym, **ev, "exchanges": where_for(sym), "announcements": ann})
     if kept:
         print("Yahoo/Nasdaq збійнули, лишив минулі дані для:", ", ".join(kept))
     # ручні події з tickers.json -> manual_events (коли жодне джерело не знає дату)
@@ -402,12 +594,11 @@ def main():
         except Exception:
             price, currency, info = None, "USD", {}
         amt = m.get("amount")
-        where = [{"name": n, "pays": pol["exchanges"].get(n, {}).get("pays", "none")}
-                 for n, mm in listings.items() if sym in mm]
+        where = where_for(sym)
         events.append({"symbol": sym, "yahoo": ysym, "date": m["date"], "name": info.get("shortName") or ysym + " (вручну)",
                        "currency": currency or "USD", "amount": amt, "annual": None, "price": price,
                        "yield": round(amt / price * 100, 3) if (amt and price) else None, "annualYield": None,
-                       "exchanges": where, "manual": True})
+                       "exchanges": where, "announcements": match_announcements(sym, m["date"], ann_items), "manual": True})
     # тікери, які схожі на неамериканські (немає даних на Yahoo без мапінгу)
     for sym in sorted(universe):
         if sym not in cfg["map"] and not any(e["symbol"] == sym for e in events):
@@ -416,7 +607,8 @@ def main():
     events.sort(key=lambda e: (e["date"], e["symbol"]))
     out = {"generated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
            "stale_exchanges": stale, "policies": pol, "events": events, "no_dividend_or_unmapped": unmapped,
-           "kept_from_previous": kept, "diagnostics": diag}
+           "kept_from_previous": kept, "diagnostics": diag, "announcements_failed": ann_failed,
+           "exchange_fields": FIELD_DIAG}
     json.dump(out, open(P("site", "data.json"), "w"), ensure_ascii=False, indent=1)
     print("Подій:", len(events))
 

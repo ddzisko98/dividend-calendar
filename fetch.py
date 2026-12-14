@@ -185,7 +185,7 @@ def okx():
 
 
 # ---- анонси бірж: беремо заголовки за останні тижні, шукаємо тікер + слово dividend ----
-DIV_RE = re.compile(r"dividend|ex-div|special funding|corporate action|дивіденд", re.I)
+DIV_RE = re.compile(r"dividend|ex-div|special funding|corporate action|capital gain|дивіденд", re.I)
 
 def _ts(x):
     try:
@@ -302,7 +302,7 @@ def collect_announcements(cfg, today):
             failed.append(name)
     for m in cfg.get("manual_announcements", []):     # посилання, які автопошук міг не побачити
         if m.get("url") and not any(x["url"] == m["url"] for x in items):
-            items.append({"ex": m.get("ex", "?"), "title": m.get("title", ""), "ts": 0, "url": m["url"]})
+            items.append({"ex": m.get("ex", "?"), "title": m.get("title", ""), "ts": 0, "url": m["url"], "manual": True})
     return items, failed
 
 def _article_text(d):
@@ -356,6 +356,49 @@ def bstocks_dates(items, today, limit=5):
         print(f"Binance bStocks: тікерів із датою знімка: {found} (анонс {code[:8]}…, текст {len(text)} символів)")
     return out
 
+MONTHS = {m: i + 1 for i, m in enumerate("january february march april may june july august september october november december".split())}
+MONTHS.update({k[:3]: v for k, v in list(MONTHS.items())})
+_MN = "|".join(sorted(MONTHS, key=len, reverse=True))
+ISO_RE = re.compile(r"(?<!\d)(20\d\d)-(\d\d)-(\d\d)(?!\d)")
+MDY_RE = re.compile(rf"\b({_MN})\.?\s+(\d{{1,2}})(?:st|nd|rd|th)?,?\s+(20\d\d)\b", re.I)
+DMY_RE = re.compile(rf"\b(\d{{1,2}})(?:st|nd|rd|th)?\s+({_MN})\.?,?\s+(20\d\d)\b", re.I)
+
+def text_dates(text):
+    """Усі дати, які згадано в тексті анонсу (ISO, «December 15, 2026», «15 December 2026»)."""
+    out = set()
+    def add(y, m, d):
+        try:
+            out.add(dt.date(int(y), int(m), int(d)).isoformat())
+        except Exception:
+            pass
+    for y, m, d in ISO_RE.findall(text or ""):
+        add(y, m, d)
+    for mo, d, y in MDY_RE.findall(text or ""):
+        add(y, MONTHS[mo.lower()], d)
+    for d, mo, y in DMY_RE.findall(text or ""):
+        add(y, MONTHS[mo.lower()], d)
+    return out
+
+ANN_META = {}      # url -> {"d": [дати з тексту]}: щоб не відкривати кожен анонс щоразу і знати, до якої виплати він належить
+
+def annotate_meta(items, limit=40):
+    """Для кожного анонсу про дивіденд запам'ятовує дати з його тексту. Невдалі спроби не кешуємо, щоб повторити наступного разу."""
+    keep, n = {}, 0
+    for a in items:
+        u = a.get("url")
+        if not u or a.get("manual"):
+            continue
+        m = ANN_META.get(u)
+        if m is None and n < limit:
+            n += 1
+            txt = ann_full_text(a)
+            if txt:
+                m = {"d": sorted(text_dates(a["title"] + " " + txt))[:40]}
+        if m is not None:
+            keep[u] = m
+    ANN_META.clear()
+    ANN_META.update(keep)
+
 def match_announcements(sym, ev_date, items):
     pat = re.compile(r"(?<![A-Za-z0-9])" + re.escape(sym) + (r"(?:USDT|USDC)(?![A-Za-z0-9])" if len(sym) <= 2 else r"(?:USDT|USDC)?(?![A-Za-z0-9])"))
     try:
@@ -366,9 +409,19 @@ def match_announcements(sym, ev_date, items):
     for a in items:
         if not pat.search(a["title"]):
             continue
-        dates = re.findall(r"20\d\d-\d\d-\d\d", a["title"])  # якщо в анонсі є дати, одна з них має збігатися з ex-датою (±2 дні)
-        if dates and not any(abs((dt.date.fromisoformat(x) - d0).days) <= 2 for x in dates if _valid(x)):
-            continue
+        if not a.get("manual"):
+            # Анонс належить цій виплаті лише якщо в ньому є дата поруч з ex-датою (±3 дні).
+            # Інакше до майбутньої виплати чіплялися б анонси минулих (так було з SKHYNIX).
+            dates = text_dates(a["title"]) | {x for x in ANN_META.get(a["url"], {}).get("d", []) if _valid(x)}
+            if dates:
+                if not any(abs((dt.date.fromisoformat(x) - d0).days) <= 3 for x in dates):
+                    continue
+            elif a["ts"]:
+                gap = (d0 - dt.datetime.fromtimestamp(a["ts"], dt.timezone.utc).date()).days   # скільки днів від анонсу до ex-дати
+                if not (-10 <= gap <= 21):
+                    continue
+            else:
+                continue       # ні дат у тексті, ні часу публікації: не прив'язуємо, щоб не чіпляти чужі виплати
         res.append({"ex": a["ex"], "title": a["title"].strip()[:200], "url": a["url"], "ts": a["ts"],
                     "kind": "bStocks" if "bstock" in a["title"].lower() else ""})
     return res
@@ -404,7 +457,7 @@ def html_to_text(h):
     h = re.sub(r"<[^>]+>", " ", h)
     return re.sub(r"\s+", " ", _h.unescape(h)).strip()
 
-TEXT_CACHE, FETCH_LEFT = {}, [30]       # текст анонсу тягнемо один раз за запуск і не більше 30 разів
+TEXT_CACHE, FETCH_LEFT = {}, [90]       # текст анонсу тягнемо один раз за запуск і не більше 90 разів
 
 def ann_url_variants(a):
     u = a["url"]
@@ -425,6 +478,9 @@ def ann_full_text(a):
                 code = a["url"].rsplit("/", 1)[-1]
                 d = jget("https://www.binance.com/bapi/composite/v1/public/cms/article/detail/query?articleCode=" + code, proxy_first=True)
                 txt = re.sub(r"\s+", " ", _article_text(d))
+                pub = (d.get("data") or {}).get("publishDate") or (d.get("data") or {}).get("releaseDate")
+                if not a.get("ts") and isinstance(pub, (int, float)) and pub > 0:
+                    a["ts"] = int(pub / 1000) if pub > 1e11 else int(pub)
             else:
                 for u in ann_url_variants(a):
                     try:
@@ -463,23 +519,7 @@ CUR_MAP = {"US$": "USD", "$": "USD", "USDT": "USD", "KOREAN WON": "KRW", "HK$": 
 def _n(x):
     return float(x.replace(",", ""))
 
-def parse_amount(text, sym):
-    """Шукає в тексті анонсу суму дивіденду на акцію (одне число або діапазон) і/або відсоток корекції.
-    Якщо в анонсі кілька тікерів (таблиця), беремо лише шматок після нашого тікера."""
-    t = re.sub(r"\s+", " ", text or "")
-    if not t:
-        return None
-    spat = re.compile(r"(?<![A-Za-z0-9])" + re.escape(sym) + r"(?:USDT|USDC)?(?![A-Za-z0-9])")
-    others = {m.group(1) for m in re.finditer(r"(?<![A-Za-z0-9])([A-Z0-9]{2,15})USDT(?![A-Za-z0-9])", t)} - {sym}
-    if others:
-        opat = re.compile(r"(?<![A-Za-z0-9])(?:" + "|".join(map(re.escape, sorted(others))) + r")USDT(?![A-Za-z0-9])")
-        segs = []
-        for m in spat.finditer(t):
-            nxt = opat.search(t, m.end())
-            segs.append(t[m.start(): min(nxt.start() if nxt else len(t), m.start() + 400)])
-        t = " ".join(segs)
-        if not t:
-            return None
+def _scan(t):
     best = None
     for kind, rx in AMT_PATS:
         for m in rx.finditer(t):
@@ -495,9 +535,7 @@ def parse_amount(text, sym):
                     lo, cur, hi = _n(g[0]), g[1], None
             except ValueError:
                 continue
-            if hi is not None and hi <= lo:
-                continue
-            if lo <= 0:
+            if (hi is not None and hi <= lo) or lo <= 0:
                 continue
             key = (m.start(), 0 if hi is not None else 1)
             if best is None or key < best[0]:
@@ -512,7 +550,31 @@ def parse_amount(text, sym):
     pm = PCT_RE.search(t)
     if pm and 0 < abs(float(pm.group(1))) <= 60:
         res["pct"] = abs(float(pm.group(1)))
-    return res or None
+    return res
+
+def parse_amount(text, sym):
+    """Шукає в тексті анонсу суму дивіденду на акцію (одне число або діапазон) і/або відсоток корекції.
+    Якщо в анонсі кілька тікерів, дивимось шматок після нашого тікера, а якщо там суми нема, шматок перед ним."""
+    t = re.sub(r"\s+", " ", text or "")
+    if not t:
+        return None
+    spat = re.compile(r"(?<![A-Za-z0-9])" + re.escape(sym) + r"(?:USDT|USDC)?(?![A-Za-z0-9])")
+    others = {m.group(1) for m in re.finditer(r"(?<![A-Za-z0-9])([A-Z0-9]{2,15})USDT(?![A-Za-z0-9])", t)} - {sym}
+    if not others:
+        return _scan(t) or None
+    opat = re.compile(r"(?<![A-Za-z0-9])(?:" + "|".join(map(re.escape, sorted(others))) + r")USDT(?![A-Za-z0-9])")
+    after, before = [], []
+    for m in spat.finditer(t):
+        nxt = opat.search(t, m.end())
+        after.append(t[m.start(): min(nxt.start() if nxt else len(t), m.start() + 400)])
+        lo = max([x.end() for x in opat.finditer(t, 0, m.start())] or [0])
+        before.append(t[max(lo, m.start() - 260): m.start()])
+    r = _scan(" ".join(after))
+    if not r.get("amount"):
+        r2 = _scan(" ".join(before))
+        if r2.get("amount"):
+            r = {**r, **{k: v for k, v in r2.items() if k != "pct" or "pct" not in r}}
+    return r or None
 
 def enrich_amounts(anns, sym, ev_date, today):
     """Для анонсів поруч з ex-датою відкриває текст і дістає суму."""
@@ -619,7 +681,7 @@ def fast_refresh(pol, where_for, ann_items, ann_failed, bdates, stale, today):
         ev = apply_announced(ev, ann, sym)
         events.append({"symbol": sym, "yahoo": pe.get("yahoo"), **ev, "exchanges": where_for(sym), "announcements": ann})
     events.sort(key=lambda e: (e["date"], e["symbol"]))
-    core = clean({"events": events, "stale_exchanges": stale, "announcements_failed": ann_failed})
+    core = clean({"events": events, "stale_exchanges": stale, "announcements_failed": ann_failed, "ann_meta": ANN_META})
     dump = lambda d: json.dumps(d, sort_keys=True, ensure_ascii=False)
     if dump(core) == dump({k: old.get(k) for k in core}):
         print("Швидкий режим: змін немає, файл не змінюю. Суми з анонсів:", ANNOUNCED_LOG or "немає")
@@ -932,7 +994,16 @@ def main():
             res.append({"name": n, "pays": pays_})
         return res
 
+    try:
+        ANN_META.update(json.load(open(P("site", "data.json"))).get("ann_meta", {}))
+    except Exception:
+        pass
     ann_items, ann_failed = collect_announcements(cfg, today)
+    try:
+        annotate_meta(ann_items)
+        print("Дати з анонсів: опрацьовано", len(ANN_META), "анонсів")
+    except Exception as e:
+        print("Дати з анонсів ПОМИЛКА:", repr(e)[:120])
     try:
         bdates = bstocks_dates(ann_items, today) if "Binance" not in skip else {}
     except Exception as e:
@@ -1028,7 +1099,7 @@ def main():
     out = {"generated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
            "stale_exchanges": stale, "policies": pol, "events": events, "no_dividend_or_unmapped": unmapped,
            "kept_from_previous": kept, "diagnostics": diag, "announcements_failed": ann_failed, "announce_diag": ANN_DIAG,
-           "exchange_fields": FIELD_DIAG}
+           "exchange_fields": FIELD_DIAG, "ann_meta": ANN_META}
     save_data(out)
     print("Подій:", len(events), "| суми з анонсів:", ANNOUNCED_LOG or "немає")
 

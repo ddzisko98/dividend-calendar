@@ -372,17 +372,25 @@ def tget(url, proxy_first=False):
 def html_to_text(h):
     import html as _h
     h = re.sub(r"(?is)<(style|noscript)\b.*?</\1>", " ", h)
-    h = h.replace('\\"', '"').replace("\\u003c", "<").replace("\\u003e", ">").replace("\\n", " ")   # сторінки-SPA кладуть текст у JSON
+    h = h.replace('\\"', '"').replace("\\n", " ")   # сторінки-SPA кладуть текст у JSON
+    h = re.sub(r"\\u([0-9a-fA-F]{4})", lambda m: m.group(0) if 0xD800 <= int(m.group(1), 16) <= 0xDFFF else chr(int(m.group(1), 16)), h)
     h = re.sub(r"<[^>]+>", " ", h)
     return re.sub(r"\s+", " ", _h.unescape(h)).strip()
 
 TEXT_CACHE, FETCH_LEFT = {}, [30]       # текст анонсу тягнемо один раз за запуск і не більше 30 разів
 
+def ann_url_variants(a):
+    u = a["url"]
+    out = [u]
+    if "okx.com/help/" in u:        # у OKX мовні варіанти сторінки відображаються по-різному
+        out += [u.replace("okx.com/help/", "okx.com/en-us/help/"), u.replace("okx.com/help/", "okx.com/en-us/help/").replace("/en-us/", "/")]
+    return list(dict.fromkeys(out))
+
 def ann_full_text(a):
     key = a.get("url") or a["title"]
     if key in TEXT_CACHE:
         return TEXT_CACHE[key]
-    txt = ""
+    txt, why = "", ""
     if FETCH_LEFT[0] > 0 and a.get("url"):
         FETCH_LEFT[0] -= 1
         try:
@@ -391,15 +399,28 @@ def ann_full_text(a):
                 d = jget("https://www.binance.com/bapi/composite/v1/public/cms/article/detail/query?articleCode=" + code, proxy_first=True)
                 txt = re.sub(r"\s+", " ", _article_text(d))
             else:
-                txt = html_to_text(tget(a["url"]))
+                for u in ann_url_variants(a):
+                    try:
+                        t = html_to_text(tget(u))
+                    except Exception as e:
+                        why = str(e)[:110]
+                        continue
+                    if len(t) > len(txt):
+                        txt = t
+                    if re.search(r"per share", t, re.I):
+                        break
         except Exception as e:
-            ANN_DIAG["текст " + a["ex"]] = str(e)[:110]
+            why = str(e)[:110]
+        has = bool(re.search(r"per share", txt, re.I))
+        print(f"Текст анонсу {a['ex']}: {len(txt)} символів, є «per share»: {'так' if has else 'ні'}" + (f", помилка: {why}" if why and not txt else "") + f" ({a['url'][-48:]})")
+        if why and not txt:
+            ANN_DIAG["текст " + a["ex"]] = why
     TEXT_CACHE[key] = txt
     return txt
 
 _NUM = r"\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?"
 _CUR = r"(?<![A-Za-z])(?:US\$|USDT|USD|\$|KRW|Korean Won|HK\$|HKD|JPY|yen|EUR|GBP|CNY|RMB|TWD|NT\$|INR|BRL)(?![A-Za-z])"
-_SEP = r"\s*(?:to|and|-|–|—|~)\s*"
+_SEP = r"\s*(?:to|and|-|‐|‑|‒|–|—|―|−|~)\s*"
 _GAP = r"(?:[A-Za-z\-]+\s+){0,3}?"
 AMT_PATS = [
     ("r",  re.compile(rf"({_CUR})\s*({_NUM}){_SEP}(?:{_CUR}\s*)?({_NUM})\s*{_GAP}per share", re.I)),

@@ -1,8 +1,15 @@
 name: update-data
 on:
   schedule:
-    - cron: "0 */6 * * *"
+    - cron: "7,37 * * * *"     # швидке оновлення кожні 30 хв: анонси бірж, списки бірж, суми з анонсів
+    - cron: "20 */3 * * *"     # повне оновлення кожні 3 год: календарі, ціни, оцінки
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "full = повний запуск, fast = лише анонси"
+        default: "full"
+        type: choice
+        options: [full, fast]
 permissions:
   contents: write
 concurrency:
@@ -21,6 +28,7 @@ jobs:
       - run: python fetch.py
         env:
           MASSIVE_API_KEY: ${{ secrets.MASSIVE_API_KEY }}
+          MODE: ${{ (github.event_name == 'schedule' && github.event.schedule == '7,37 * * * *') && 'fast' || inputs.mode || 'full' }}
       - run: |
           git config user.name "data-bot"
           git config user.email "data-bot@users.noreply.github.com"

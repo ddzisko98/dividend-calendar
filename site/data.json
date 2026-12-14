@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14 21:37 UTC",
+ "generated": "2026-12-14 22:02 UTC",
  "stale_exchanges": [],
  "policies": {
   "checked": "2026-12-13",
@@ -143,7 +143,7 @@
      "ex": "Binance",
      "title": "Binance Will Support the Cash Dividend Distribution of Meta Platforms, Inc. (META), iShares MSCI South Korea ETF (EWY), iShares MSCI Brazil ETF (EWZ), iShares MSCI Brazil Small-Cap ETF (EWZS), iShares",
      "url": "https://www.binance.com/en/support/announcement/6aa342d0fc094247b161cb8624824485",
-     "ts": 1796979608,
+     "ts": 0,
      "kind": "bStocks"
     },
     {
@@ -286,14 +286,14 @@
      "ex": "Binance",
      "title": "Binance Will Support the Capital Gains Distribution of iShares MSCI South Korea ETF (EWY), iShares MSCI Taiwan ETF (EWT), iShares Future AI & Tech ETF (ARTY) via bStocks",
      "url": "https://www.binance.com/en/support/announcement/2f624db7b7af45299cc9701ff3697719",
-     "ts": 1797217206,
+     "ts": 0,
      "kind": "bStocks"
     },
     {
      "ex": "Binance",
      "title": "Binance Will Support the Cash Dividend Distribution of Meta Platforms, Inc. (META), iShares MSCI South Korea ETF (EWY), iShares MSCI Brazil ETF (EWZ), iShares MSCI Brazil Small-Cap ETF (EWZS), iShares",
      "url": "https://www.binance.com/en/support/announcement/6aa342d0fc094247b161cb8624824485",
-     "ts": 1796979608,
+     "ts": 0,
      "kind": "bStocks"
     }
    ]
@@ -351,10 +351,10 @@
    "currency": "USD",
    "amount": 0.501,
    "amountSource": "estimate",
-   "annual": 0.702,
+   "annual": null,
    "price": 86.36000061035156,
    "yield": 0.58,
-   "annualYield": 0.81,
+   "annualYield": null,
    "exchanges": [
     {
      "name": "Binance",
@@ -374,7 +374,7 @@
      "ex": "Binance",
      "title": "Binance Will Support the Cash Dividend Distribution of Meta Platforms, Inc. (META), iShares MSCI South Korea ETF (EWY), iShares MSCI Brazil ETF (EWZ), iShares MSCI Brazil Small-Cap ETF (EWZS), iShares",
      "url": "https://www.binance.com/en/support/announcement/6aa342d0fc094247b161cb8624824485",
-     "ts": 1796979608,
+     "ts": 0,
      "kind": "bStocks"
     }
    ]
@@ -396,10 +396,10 @@
    "currency": "USD",
    "amount": 2.816,
    "amountSource": "estimate",
-   "annual": 0.973,
+   "annual": null,
    "price": 80.56999969482422,
    "yield": 3.495,
-   "annualYield": 1.21,
+   "annualYield": null,
    "exchanges": [
     {
      "name": "Binance",
@@ -419,21 +419,21 @@
      "ex": "Binance",
      "title": "Notice of Updates on the Special Dividend Funding Amount of EWYUSDT, EWTUSDT and ARTYUSDT Perpetual Contracts",
      "url": "https://www.binance.com/en/support/announcement/838676f930e840e5b8cb5ad4632dd30d",
-     "ts": 1797253384,
+     "ts": 0,
      "kind": ""
     },
     {
      "ex": "Binance",
      "title": "Binance Will Support the Capital Gains Distribution of iShares MSCI South Korea ETF (EWY), iShares MSCI Taiwan ETF (EWT), iShares Future AI & Tech ETF (ARTY) via bStocks",
      "url": "https://www.binance.com/en/support/announcement/2f624db7b7af45299cc9701ff3697719",
-     "ts": 1797217206,
+     "ts": 0,
      "kind": "bStocks"
     },
     {
      "ex": "Binance",
      "title": "Binance Will Support the Cash Dividend Distribution of Meta Platforms, Inc. (META), iShares MSCI South Korea ETF (EWY), iShares MSCI Brazil ETF (EWZ), iShares MSCI Brazil Small-Cap ETF (EWZS), iShares",
      "url": "https://www.binance.com/en/support/announcement/6aa342d0fc094247b161cb8624824485",
-     "ts": 1796979608,
+     "ts": 0,
      "kind": "bStocks"
     }
    ]
@@ -455,16 +455,16 @@
    "currency": "USD",
    "amount": 13.245,
    "amountSource": "announced",
-   "annual": null,
+   "annual": 13.245,
    "price": 139.47000122070312,
    "yield": 9.497,
-   "annualYield": null,
+   "annualYield": 9.5,
    "base": {
     "amount": 2.037,
     "amountSource": "estimate",
     "yield": 1.461,
-    "annual": 0.63,
-    "annualYield": 0.45
+    "annual": null,
+    "annualYield": null
    },
    "amountMin": 11.03,
    "amountMax": 15.46,
@@ -492,21 +492,21 @@
      "ex": "Binance",
      "title": "Notice of Updates on the Special Dividend Funding Amount of EWYUSDT, EWTUSDT and ARTYUSDT Perpetual Contracts",
      "url": "https://www.binance.com/en/support/announcement/838676f930e840e5b8cb5ad4632dd30d",
-     "ts": 1797253384,
+     "ts": 0,
      "kind": ""
     },
     {
      "ex": "Binance",
      "title": "Binance Will Support the Capital Gains Distribution of iShares MSCI South Korea ETF (EWY), iShares MSCI Taiwan ETF (EWT), iShares Future AI & Tech ETF (ARTY) via bStocks",
      "url": "https://www.binance.com/en/support/announcement/2f624db7b7af45299cc9701ff3697719",
-     "ts": 1797217206,
+     "ts": 0,
      "kind": "bStocks"
     },
     {
      "ex": "Binance",
      "title": "Binance Will Support the Cash Dividend Distribution of Meta Platforms, Inc. (META), iShares MSCI South Korea ETF (EWY), iShares MSCI Brazil ETF (EWZ), iShares MSCI Brazil Small-Cap ETF (EWZS), iShares",
      "url": "https://www.binance.com/en/support/announcement/6aa342d0fc094247b161cb8624824485",
-     "ts": 1796979608,
+     "ts": 0,
      "kind": "bStocks"
     },
     {
@@ -572,7 +572,7 @@
      "ex": "Binance",
      "title": "Binance Will Support the Cash Dividend Distribution of Meta Platforms, Inc. (META), iShares MSCI South Korea ETF (EWY), iShares MSCI Brazil ETF (EWZ), iShares MSCI Brazil Small-Cap ETF (EWZS), iShares",
      "url": "https://www.binance.com/en/support/announcement/6aa342d0fc094247b161cb8624824485",
-     "ts": 1796979608,
+     "ts": 0,
      "kind": "bStocks"
     }
    ]
@@ -617,7 +617,7 @@
      "ex": "Binance",
      "title": "Binance Will Support the Cash Dividend Distribution of Meta Platforms, Inc. (META), iShares MSCI South Korea ETF (EWY), iShares MSCI Brazil ETF (EWZ), iShares MSCI Brazil Small-Cap ETF (EWZS), iShares",
      "url": "https://www.binance.com/en/support/announcement/6aa342d0fc094247b161cb8624824485",
-     "ts": 1796979608,
+     "ts": 0,
      "kind": "bStocks"
     }
    ]
@@ -662,7 +662,7 @@
      "ex": "Binance",
      "title": "Binance Will Support the Cash Dividend Distribution of Meta Platforms, Inc. (META), iShares MSCI South Korea ETF (EWY), iShares MSCI Brazil ETF (EWZ), iShares MSCI Brazil Small-Cap ETF (EWZS), iShares",
      "url": "https://www.binance.com/en/support/announcement/6aa342d0fc094247b161cb8624824485",
-     "ts": 1796979608,
+     "ts": 0,
      "kind": "bStocks"
     }
    ]
@@ -751,7 +751,7 @@
      "ex": "Binance",
      "title": "Binance Will Support the Cash Dividend Distribution of Meta Platforms, Inc. (META), iShares MSCI South Korea ETF (EWY), iShares MSCI Brazil ETF (EWZ), iShares MSCI Brazil Small-Cap ETF (EWZS), iShares",
      "url": "https://www.binance.com/en/support/announcement/6aa342d0fc094247b161cb8624824485",
-     "ts": 1796979608,
+     "ts": 0,
      "kind": "bStocks"
     }
    ]
@@ -879,7 +879,7 @@
      "ex": "Binance",
      "title": "Binance Will Support the Cash Dividend Distribution of Meta Platforms, Inc. (META), iShares MSCI South Korea ETF (EWY), iShares MSCI Brazil ETF (EWZ), iShares MSCI Brazil Small-Cap ETF (EWZS), iShares",
      "url": "https://www.binance.com/en/support/announcement/6aa342d0fc094247b161cb8624824485",
-     "ts": 1796979608,
+     "ts": 0,
      "kind": "bStocks"
     },
     {
@@ -972,7 +972,7 @@
      "ex": "Binance",
      "title": "Binance Will Support the Cash Dividend Distribution of Meta Platforms, Inc. (META), iShares MSCI South Korea ETF (EWY), iShares MSCI Brazil ETF (EWZ), iShares MSCI Brazil Small-Cap ETF (EWZS), iShares",
      "url": "https://www.binance.com/en/support/announcement/6aa342d0fc094247b161cb8624824485",
-     "ts": 1796979608,
+     "ts": 0,
      "kind": "bStocks"
     }
    ]

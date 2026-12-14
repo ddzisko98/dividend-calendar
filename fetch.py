@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Збирає дивіденди та біржі -> site/data.json. Запуск: python fetch.py"""
-import json, os, re, sys, time, datetime as dt, urllib.request, urllib.parse
+import json, math, os, re, sys, time, datetime as dt, urllib.request, urllib.parse
 import logging
 import yfinance as yf
 logging.getLogger("yfinance").setLevel(logging.CRITICAL)
@@ -9,6 +9,26 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 P = lambda *a: os.path.join(ROOT, *a)
 UA = {"User-Agent": "Mozilla/5.0", "Content-Type": "application/json"}
 
+
+def clean(o):
+    """NaN/Infinity роблять data.json невалідним для браузера (сайт тоді не відкривається), тож міняємо їх на null."""
+    if isinstance(o, float):
+        return o if math.isfinite(o) else None
+    if isinstance(o, dict):
+        return {k: clean(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple)):
+        return [clean(v) for v in o]
+    return o
+
+def save_data(out):
+    json.dump(clean(out), open(P("site", "data.json"), "w"), ensure_ascii=False, indent=1, allow_nan=False)
+
+def finite_price(p):
+    try:
+        p = float(p)
+        return p if (math.isfinite(p) and p > 0) else None
+    except Exception:
+        return None
 
 def http(url, body=None):
     data = json.dumps(body).encode() if body is not None else None
@@ -487,7 +507,7 @@ def apply_announced(ev, anns, sym=""):
     best = pick_announced(anns)
     if not best:
         return ev
-    r, price = best["amt"], ev.get("price")
+    r, price = best["amt"], finite_price(ev.get("price"))
     cur = (ev.get("currency") or "USD").upper()
     amt = lo = hi = None
     if r.get("amount") and r.get("currency") == cur:
@@ -544,21 +564,21 @@ def fast_refresh(pol, where_for, ann_items, ann_failed, bdates, stale, today):
         if pick_announced(ann):      # ціну оновлюємо лише там, де є сума з анонсу, щоб % був свіжий
             try:
                 p, _ = get_price(yf.Ticker(pe.get("yahoo") or sym), {})
-                if p:
-                    ev["price"] = float(p)
+                if finite_price(p):
+                    ev["price"] = finite_price(p)
             except Exception as e:
                 print("Швидкий режим: ціна", sym, "не оновилась:", str(e)[:60])
         ev = apply_announced(ev, ann, sym)
         events.append({"symbol": sym, "yahoo": pe.get("yahoo"), **ev, "exchanges": where_for(sym), "announcements": ann})
     events.sort(key=lambda e: (e["date"], e["symbol"]))
-    core = {"events": events, "stale_exchanges": stale, "announcements_failed": ann_failed}
+    core = clean({"events": events, "stale_exchanges": stale, "announcements_failed": ann_failed})
     dump = lambda d: json.dumps(d, sort_keys=True, ensure_ascii=False)
     if dump(core) == dump({k: old.get(k) for k in core}):
         print("Швидкий режим: змін немає, файл не змінюю. Суми з анонсів:", ANNOUNCED_LOG or "немає")
         return True
     out = {**old, **core, "generated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
            "announce_diag": ANN_DIAG, "exchange_fields": FIELD_DIAG}
-    json.dump(out, open(path, "w"), ensure_ascii=False, indent=1)
+    save_data(out)
     print("Швидкий режим: файл оновлено, подій:", len(events), "| суми з анонсів:", ANNOUNCED_LOG or "немає")
     return True
 
@@ -961,7 +981,7 @@ def main():
            "stale_exchanges": stale, "policies": pol, "events": events, "no_dividend_or_unmapped": unmapped,
            "kept_from_previous": kept, "diagnostics": diag, "announcements_failed": ann_failed, "announce_diag": ANN_DIAG,
            "exchange_fields": FIELD_DIAG}
-    json.dump(out, open(P("site", "data.json"), "w"), ensure_ascii=False, indent=1)
+    save_data(out)
     print("Подій:", len(events), "| суми з анонсів:", ANNOUNCED_LOG or "немає")
 
 FAST = "--fast" in sys.argv or os.environ.get("MODE") == "fast"

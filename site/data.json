@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14 22:02 UTC",
+ "generated": "2026-12-14 22:11 UTC",
  "stale_exchanges": [],
  "policies": {
   "checked": "2026-12-13",
@@ -63,47 +63,6 @@
   }
  },
  "events": [
-  {
-   "symbol": "LRCX",
-   "yahoo": "LRCX",
-   "maybeEtf": false,
-   "estimated": true,
-   "basis": [
-    "2026-03-04",
-    "2026-06-17",
-    "2026-09-23",
-    "2026-12-02"
-   ],
-   "dateSource": "estimate",
-   "date": "2026-12-14",
-   "name": "Lam Research Corporation",
-   "currency": "USD",
-   "amount": 0.33,
-   "amountSource": "estimate",
-   "annual": 1.32,
-   "price": 174.49000549316406,
-   "yield": 0.189,
-   "annualYield": 0.76,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "Bitget",
-     "pays": "yes"
-    },
-    {
-     "name": "Bybit",
-     "pays": "yes"
-    },
-    {
-     "name": "OKX",
-     "pays": "yes"
-    }
-   ],
-   "announcements": []
-  },
   {
    "symbol": "META",
    "yahoo": "META",
@@ -201,47 +160,6 @@
      "kind": ""
     }
    ]
-  },
-  {
-   "symbol": "WMT",
-   "yahoo": "WMT",
-   "maybeEtf": false,
-   "estimated": true,
-   "basis": [
-    "2026-03-20",
-    "2026-05-08",
-    "2026-08-21",
-    "2026-12-11"
-   ],
-   "dateSource": "estimate",
-   "date": "2026-12-14",
-   "name": "Walmart Inc.",
-   "currency": "USD",
-   "amount": 0.248,
-   "amountSource": "estimate",
-   "annual": 0.99,
-   "price": 122.5999984741211,
-   "yield": 0.202,
-   "annualYield": 0.81,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "Bitget",
-     "pays": "yes"
-    },
-    {
-     "name": "Bybit",
-     "pays": "yes"
-    },
-    {
-     "name": "OKX",
-     "pays": "yes"
-    }
-   ],
-   "announcements": []
   },
   {
    "symbol": "ARTY",
@@ -892,47 +810,6 @@
    ]
   },
   {
-   "symbol": "HPE",
-   "yahoo": "HPE",
-   "maybeEtf": false,
-   "estimated": true,
-   "basis": [
-    "2026-03-24",
-    "2026-06-16",
-    "2026-09-17",
-    "2026-12-09"
-   ],
-   "dateSource": "estimate",
-   "date": "2026-12-18",
-   "name": "Hewlett Packard Enterprise Comp",
-   "currency": "USD",
-   "amount": 0.17,
-   "amountSource": "estimate",
-   "annual": 0.68,
-   "price": 41.45000076293945,
-   "yield": 0.41,
-   "annualYield": 1.64,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "Bitget",
-     "pays": "yes"
-    },
-    {
-     "name": "Bybit",
-     "pays": "yes"
-    },
-    {
-     "name": "OKX",
-     "pays": "yes"
-    }
-   ],
-   "announcements": []
-  },
-  {
    "symbol": "SPY",
    "yahoo": "SPY",
    "maybeEtf": true,
@@ -1370,43 +1247,6 @@
    "announcements": []
   },
   {
-   "symbol": "MUU",
-   "yahoo": "MUU",
-   "maybeEtf": true,
-   "estimated": true,
-   "basis": [
-    "2026-03-24",
-    "2026-06-23",
-    "2026-09-22",
-    "2026-12-10"
-   ],
-   "dateSource": "estimate",
-   "date": "2026-12-23",
-   "name": "Direxion Daily MU Bull 2X ETF",
-   "currency": "USD",
-   "amount": 0.5,
-   "amountSource": "estimate",
-   "annual": null,
-   "price": 13.039999961853027,
-   "yield": 3.834,
-   "annualYield": null,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "Bitget",
-     "pays": "yes"
-    },
-    {
-     "name": "OKX",
-     "pays": "yes"
-    }
-   ],
-   "announcements": []
-  },
-  {
    "symbol": "SOXL",
    "yahoo": "SOXL",
    "maybeEtf": true,
@@ -1695,88 +1535,6 @@
    "announcements": []
   },
   {
-   "symbol": "COST",
-   "yahoo": "COST",
-   "maybeEtf": false,
-   "estimated": true,
-   "basis": [
-    "2026-05-01",
-    "2026-07-24",
-    "2026-10-30",
-    "2026-11-24"
-   ],
-   "dateSource": "estimate",
-   "date": "2026-12-28",
-   "name": "Costco Wholesale Corporation",
-   "currency": "USD",
-   "amount": 30.0,
-   "amountSource": "estimate",
-   "annual": 5.88,
-   "price": 1036.56005859375,
-   "yield": 2.894,
-   "annualYield": 0.57,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "Bitget",
-     "pays": "yes"
-    },
-    {
-     "name": "Bybit",
-     "pays": "yes"
-    },
-    {
-     "name": "OKX",
-     "pays": "yes"
-    }
-   ],
-   "announcements": []
-  },
-  {
-   "symbol": "HYUNDAI",
-   "yahoo": "005380.KS",
-   "maybeEtf": false,
-   "estimated": true,
-   "basis": [
-    "2026-02-26",
-    "2026-05-28",
-    "2026-08-28",
-    "2026-11-27"
-   ],
-   "dateSource": "estimate",
-   "date": "2026-12-28",
-   "name": "HyundaiMtr",
-   "currency": "KRW",
-   "amount": 2500.0,
-   "amountSource": "estimate",
-   "annual": 10000.0,
-   "price": 271000.0,
-   "yield": 0.923,
-   "annualYield": 3.69,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "Bitget",
-     "pays": "yes"
-    },
-    {
-     "name": "Bybit",
-     "pays": "yes"
-    },
-    {
-     "name": "OKX",
-     "pays": "yes"
-    }
-   ],
-   "announcements": []
-  },
-  {
    "symbol": "LGELECTRONICS",
    "yahoo": "066570.KS",
    "maybeEtf": false,
@@ -1838,47 +1596,6 @@
    "price": 159600.0,
    "yield": 1.648,
    "annualYield": 1.65,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "Bitget",
-     "pays": "yes"
-    },
-    {
-     "name": "Bybit",
-     "pays": "yes"
-    },
-    {
-     "name": "OKX",
-     "pays": "yes"
-    }
-   ],
-   "announcements": []
-  },
-  {
-   "symbol": "SKHYNIX",
-   "yahoo": "000660.KS",
-   "maybeEtf": false,
-   "estimated": true,
-   "basis": [
-    "2026-02-26",
-    "2026-05-28",
-    "2026-08-28",
-    "2026-11-27"
-   ],
-   "dateSource": "estimate",
-   "date": "2026-12-28",
-   "name": "SK hynix",
-   "currency": "KRW",
-   "amount": 20000.0,
-   "amountSource": "estimate",
-   "annual": 22625.0,
-   "price": 1191000.0,
-   "yield": 1.679,
-   "annualYield": 1.9,
    "exchanges": [
     {
      "name": "Binance",
@@ -2668,6 +2385,7 @@
   "COHR",
   "COIN",
   "COPPER",
+  "COST",
   "CRCL",
   "CRDO",
   "CRML",
@@ -2704,6 +2422,7 @@
   "HK0625",
   "HK1888",
   "HOOD",
+  "HPE",
   "HUT",
   "IBIT",
   "IBKR",
@@ -2720,6 +2439,7 @@
   "KSTR",
   "LITE",
   "LLY",
+  "LRCX",
   "LYTE",
   "MARA",
   "MCD",
@@ -2733,6 +2453,7 @@
   "MRNA",
   "MSTR",
   "MSTU",
+  "MUU",
   "MVLL",
   "NATGAS",
   "NBIS",
@@ -2803,6 +2524,7 @@
   "VRT",
   "WDC",
   "WEN",
+  "WMT",
   "XAG",
   "XAU",
   "XOM",

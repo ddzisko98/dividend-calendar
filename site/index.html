@@ -201,7 +201,9 @@ const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${Str
 const TODAY=iso(new Date());
 let D,cur=new Date();cur.setDate(1);
 
-fetch("data.json?"+Date.now()).then(r=>r.json()).then(d=>{D=d;init()}).catch(()=>{$("gen").textContent="Не вдалося завантажити дані. Оновіть сторінку за хвилину."});
+fetch("data.json?"+Date.now()).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.text()})
+  .then(t=>{D=JSON.parse(t.replace(/:\s*(?:-?Infinity|NaN)\b/g,": null"));init()})   /* NaN у файлі не повинен класти сайт */
+  .catch(e=>{$("gen").textContent="Не вдалося завантажити дані ("+(e&&e.message||e)+"). Оновіть сторінку за хвилину."});
 
 const URLS={Binance:"https://www.binance.com/en/futures/{T}USDT"};
 function link(name,sym){const p=D.policies&&D.policies.exchanges&&D.policies.exchanges[name];const u=(p&&p.url)||URLS[name];return u?u.replace("{T}",encodeURIComponent(sym)).replace("{t}",encodeURIComponent(sym.toLowerCase())):""}

@@ -399,6 +399,32 @@ def annotate_meta(items, limit=40):
     ANN_META.clear()
     ANN_META.update(keep)
 
+def paid_recently(ev, sym, items, today):
+    """Оцінка не має сенсу, якщо недавно вже була виплата (за анонсами бірж): так було з SKHYNIX/SAMSUNG у грудні після листопадової виплати."""
+    if not ev.get("estimated"):
+        return None
+    try:
+        d0 = dt.date.fromisoformat(ev["date"])
+        ds = sorted(dt.date.fromisoformat(x) for x in (ev.get("basis") or []))
+    except Exception:
+        return None
+    gaps = sorted((b - a).days for a, b in zip(ds, ds[1:]))
+    med = gaps[len(gaps) // 2] if gaps else 999
+    if med <= 45:      # щомісячні платники: оцінка «минула + 30 днів» нормальна
+        return None
+    quiet = max(45, int(med * 0.5))
+    pat = re.compile(r"(?<![A-Za-z0-9])" + re.escape(sym) + (r"(?:USDT|USDC)(?![A-Za-z0-9])" if len(sym) <= 2 else r"(?:USDT|USDC)?(?![A-Za-z0-9])"))
+    best = None
+    for a in items:
+        if not pat.search(a["title"]):
+            continue
+        dates = text_dates(a["title"]) | {x for x in ANN_META.get(a["url"], {}).get("d", []) if _valid(x)}
+        for x in dates:
+            d = dt.date.fromisoformat(x)
+            if d <= today and 0 <= (d0 - d).days < quiet and (best is None or d > best):
+                best = d
+    return best.isoformat() if best else None
+
 def match_announcements(sym, ev_date, items):
     pat = re.compile(r"(?<![A-Za-z0-9])" + re.escape(sym) + (r"(?:USDT|USDC)(?![A-Za-z0-9])" if len(sym) <= 2 else r"(?:USDT|USDC)?(?![A-Za-z0-9])"))
     try:
@@ -837,6 +863,8 @@ def estimate_from_history(t, today, horizon):
         nxt = snap(nxt)
         return nxt if today <= nxt <= end else None
 
+    last, quiet = idx[-1], max(45, int(med * 0.5))   # після свіжої виплати наступну раніше за половину типового інтервалу не чекаємо
+
     cands = []  # (рік виплати, дата-кандидат): беремо виплати за останні 4 роки і переносимо на цей/наступний рік
     for h in idx:
         if (today - h).days > 4 * 366 or (today - h).days < 300:
@@ -846,7 +874,7 @@ def estimate_from_history(t, today, horizon):
                 c = h.replace(year=yr)
             except ValueError:  # 29 лютого
                 c = h.replace(year=yr, day=28)
-            if today <= snap(c) <= end:
+            if today <= snap(c) <= end and (snap(c) - last).days >= quiet:
                 cands.append((h, snap(c)))
     if not cands:
         return None
@@ -1061,6 +1089,10 @@ def main():
         bd = bdates.get(sym)
         if ev and ev.get("estimated") and bd and bd >= today.isoformat():   # дата з анонсу Binance точніша за оцінку
             ev = {**ev, "date": bd, "estimated": False, "dateSource": "binance"}
+        pr = paid_recently(ev, sym, ann_items, today)
+        if pr:
+            print(f"Пропускаю оцінку {sym} {ev['date']}: виплата вже була {pr} (за анонсом)")
+            continue
         ann = match_announcements(sym, ev["date"], ann_items)
         if sym in prev:   # біржа не відповіла цього разу, лишаємо анонси з минулого запуску
             ann += [x for x in prev[sym].get("announcements", []) if x["ex"] in ann_failed and not any(x["ex"] == y["ex"] for y in ann)]

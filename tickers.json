@@ -58,5 +58,13 @@
     "TSLT",
     "BITO"
   ],
-  "_help_no_adjust": "Тікери, по яких Binance не робить дивідендну корекцію (плечові та крипто-ETF). У джерелі названо 6 із 11, решту додавай сюди."
+  "_help_no_adjust": "Тікери, по яких Binance не робить дивідендну корекцію (плечові та крипто-ETF). У джерелі названо 6 із 11, решту додавай сюди.",
+  "manual_announcements": [
+    {
+      "ex": "OKX",
+      "title": "EWY: OKX to process the year-end distribution as a large cash dividend",
+      "url": "https://www.okx.com/help/okx-to-process-the-ewy-year-end-distribution-as-a-large-cash-dividend-and-suspend-trading-in-affected-products"
+    }
+  ],
+  "_help_manual_announcements": "Запасний варіант: посилання на анонс біржі, якщо автопошук його не бачить. ex: біржа; title: має містити тікер; url: адреса анонсу. Сума береться з тексту сторінки."
 }

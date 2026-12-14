@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14 16:50 UTC",
+ "generated": "2026-12-14 21:37 UTC",
  "stale_exchanges": [],
  "policies": {
   "checked": "2026-12-13",
@@ -81,9 +81,9 @@
    "amount": 0.33,
    "amountSource": "estimate",
    "annual": 1.32,
-   "price": 179.07000732421875,
-   "yield": 0.184,
-   "annualYield": 0.74,
+   "price": 174.49000549316406,
+   "yield": 0.189,
+   "annualYield": 0.76,
    "exchanges": [
     {
      "name": "Binance",
@@ -117,9 +117,9 @@
    "amount": 0.525,
    "amountSource": "declared",
    "annual": 2.1,
-   "price": 669.9149780273438,
-   "yield": 0.078,
-   "annualYield": 0.31,
+   "price": 659.1400146484375,
+   "yield": 0.08,
+   "annualYield": 0.32,
    "exchanges": [
     {
      "name": "Binance",
@@ -143,7 +143,7 @@
      "ex": "Binance",
      "title": "Binance Will Support the Cash Dividend Distribution of Meta Platforms, Inc. (META), iShares MSCI South Korea ETF (EWY), iShares MSCI Brazil ETF (EWZ), iShares MSCI Brazil Small-Cap ETF (EWZS), iShares",
      "url": "https://www.binance.com/en/support/announcement/6aa342d0fc094247b161cb8624824485",
-     "ts": 0,
+     "ts": 1796979608,
      "kind": "bStocks"
     },
     {
@@ -168,9 +168,9 @@
    "amount": 0.03,
    "amountSource": "declared",
    "annual": 12.0,
-   "price": 93.33000183105469,
+   "price": 93.5199966430664,
    "yield": 0.032,
-   "annualYield": 12.86,
+   "annualYield": 12.83,
    "exchanges": [
     {
      "name": "Binance",
@@ -220,8 +220,8 @@
    "amount": 0.248,
    "amountSource": "estimate",
    "annual": 0.99,
-   "price": 122.29000091552734,
-   "yield": 0.203,
+   "price": 122.5999984741211,
+   "yield": 0.202,
    "annualYield": 0.81,
    "exchanges": [
     {
@@ -261,8 +261,8 @@
    "amount": 0.043,
    "amountSource": "estimate",
    "annual": null,
-   "price": 59.209999084472656,
-   "yield": 0.073,
+   "price": 58.040000915527344,
+   "yield": 0.074,
    "annualYield": null,
    "exchanges": [
     {
@@ -279,14 +279,21 @@
      "ex": "Binance",
      "title": "Notice of Updates on the Special Dividend Funding Amount of EWYUSDT, EWTUSDT and ARTYUSDT Perpetual Contracts",
      "url": "https://www.binance.com/en/support/announcement/838676f930e840e5b8cb5ad4632dd30d",
-     "ts": 0,
+     "ts": 1797253384,
      "kind": ""
+    },
+    {
+     "ex": "Binance",
+     "title": "Binance Will Support the Capital Gains Distribution of iShares MSCI South Korea ETF (EWY), iShares MSCI Taiwan ETF (EWT), iShares Future AI & Tech ETF (ARTY) via bStocks",
+     "url": "https://www.binance.com/en/support/announcement/2f624db7b7af45299cc9701ff3697719",
+     "ts": 1797217206,
+     "kind": "bStocks"
     },
     {
      "ex": "Binance",
      "title": "Binance Will Support the Cash Dividend Distribution of Meta Platforms, Inc. (META), iShares MSCI South Korea ETF (EWY), iShares MSCI Brazil ETF (EWZ), iShares MSCI Brazil Small-Cap ETF (EWZS), iShares",
      "url": "https://www.binance.com/en/support/announcement/6aa342d0fc094247b161cb8624824485",
-     "ts": 0,
+     "ts": 1796979608,
      "kind": "bStocks"
     }
    ]
@@ -304,9 +311,9 @@
    "amount": 0.2,
    "amountSource": "declared",
    "annual": 0.8,
-   "price": 77.3499984741211,
-   "yield": 0.259,
-   "annualYield": 1.03,
+   "price": 76.80999755859375,
+   "yield": 0.26,
+   "annualYield": 1.04,
    "exchanges": [
     {
      "name": "Binance",
@@ -345,8 +352,8 @@
    "amount": 0.501,
    "amountSource": "estimate",
    "annual": 0.702,
-   "price": 86.94999694824219,
-   "yield": 0.576,
+   "price": 86.36000061035156,
+   "yield": 0.58,
    "annualYield": 0.81,
    "exchanges": [
     {
@@ -367,7 +374,7 @@
      "ex": "Binance",
      "title": "Binance Will Support the Cash Dividend Distribution of Meta Platforms, Inc. (META), iShares MSCI South Korea ETF (EWY), iShares MSCI Brazil ETF (EWZ), iShares MSCI Brazil Small-Cap ETF (EWZS), iShares",
      "url": "https://www.binance.com/en/support/announcement/6aa342d0fc094247b161cb8624824485",
-     "ts": 0,
+     "ts": 1796979608,
      "kind": "bStocks"
     }
    ]
@@ -390,9 +397,9 @@
    "amount": 2.816,
    "amountSource": "estimate",
    "annual": 0.973,
-   "price": 81.4000015258789,
-   "yield": 3.459,
-   "annualYield": 1.2,
+   "price": 80.56999969482422,
+   "yield": 3.495,
+   "annualYield": 1.21,
    "exchanges": [
     {
      "name": "Binance",
@@ -412,14 +419,21 @@
      "ex": "Binance",
      "title": "Notice of Updates on the Special Dividend Funding Amount of EWYUSDT, EWTUSDT and ARTYUSDT Perpetual Contracts",
      "url": "https://www.binance.com/en/support/announcement/838676f930e840e5b8cb5ad4632dd30d",
-     "ts": 0,
+     "ts": 1797253384,
      "kind": ""
+    },
+    {
+     "ex": "Binance",
+     "title": "Binance Will Support the Capital Gains Distribution of iShares MSCI South Korea ETF (EWY), iShares MSCI Taiwan ETF (EWT), iShares Future AI & Tech ETF (ARTY) via bStocks",
+     "url": "https://www.binance.com/en/support/announcement/2f624db7b7af45299cc9701ff3697719",
+     "ts": 1797217206,
+     "kind": "bStocks"
     },
     {
      "ex": "Binance",
      "title": "Binance Will Support the Cash Dividend Distribution of Meta Platforms, Inc. (META), iShares MSCI South Korea ETF (EWY), iShares MSCI Brazil ETF (EWZ), iShares MSCI Brazil Small-Cap ETF (EWZS), iShares",
      "url": "https://www.binance.com/en/support/announcement/6aa342d0fc094247b161cb8624824485",
-     "ts": 0,
+     "ts": 1796979608,
      "kind": "bStocks"
     }
    ]
@@ -442,23 +456,23 @@
    "amount": 13.245,
    "amountSource": "announced",
    "annual": null,
-   "price": 141.67999267578125,
-   "yield": 9.349,
+   "price": 139.47000122070312,
+   "yield": 9.497,
    "annualYield": null,
    "base": {
     "amount": 2.037,
     "amountSource": "estimate",
-    "yield": 1.438,
+    "yield": 1.461,
     "annual": 0.63,
-    "annualYield": 0.44
+    "annualYield": 0.45
    },
    "amountMin": 11.03,
    "amountMax": 15.46,
    "announcedBy": "OKX",
    "announcedUrl": "https://www.okx.com/help/okx-to-process-the-ewy-year-end-distribution-as-a-large-cash-dividend-and-suspend-trading-in-affected-products",
    "announcedApprox": true,
-   "yieldMin": 7.785,
-   "yieldMax": 10.912,
+   "yieldMin": 7.909,
+   "yieldMax": 11.085,
    "exchanges": [
     {
      "name": "Binance",
@@ -478,14 +492,21 @@
      "ex": "Binance",
      "title": "Notice of Updates on the Special Dividend Funding Amount of EWYUSDT, EWTUSDT and ARTYUSDT Perpetual Contracts",
      "url": "https://www.binance.com/en/support/announcement/838676f930e840e5b8cb5ad4632dd30d",
-     "ts": 0,
+     "ts": 1797253384,
      "kind": ""
+    },
+    {
+     "ex": "Binance",
+     "title": "Binance Will Support the Capital Gains Distribution of iShares MSCI South Korea ETF (EWY), iShares MSCI Taiwan ETF (EWT), iShares Future AI & Tech ETF (ARTY) via bStocks",
+     "url": "https://www.binance.com/en/support/announcement/2f624db7b7af45299cc9701ff3697719",
+     "ts": 1797217206,
+     "kind": "bStocks"
     },
     {
      "ex": "Binance",
      "title": "Binance Will Support the Cash Dividend Distribution of Meta Platforms, Inc. (META), iShares MSCI South Korea ETF (EWY), iShares MSCI Brazil ETF (EWZ), iShares MSCI Brazil Small-Cap ETF (EWZS), iShares",
      "url": "https://www.binance.com/en/support/announcement/6aa342d0fc094247b161cb8624824485",
-     "ts": 0,
+     "ts": 1796979608,
      "kind": "bStocks"
     },
     {
@@ -529,8 +550,8 @@
    "amount": 0.331,
    "amountSource": "estimate",
    "annual": 0.902,
-   "price": 29.90999984741211,
-   "yield": 1.107,
+   "price": 29.829999923706055,
+   "yield": 1.11,
    "annualYield": 3.02,
    "exchanges": [
     {
@@ -551,7 +572,7 @@
      "ex": "Binance",
      "title": "Binance Will Support the Cash Dividend Distribution of Meta Platforms, Inc. (META), iShares MSCI South Korea ETF (EWY), iShares MSCI Brazil ETF (EWZ), iShares MSCI Brazil Small-Cap ETF (EWZS), iShares",
      "url": "https://www.binance.com/en/support/announcement/6aa342d0fc094247b161cb8624824485",
-     "ts": 0,
+     "ts": 1796979608,
      "kind": "bStocks"
     }
    ]
@@ -574,8 +595,8 @@
    "amount": 0.138,
    "amountSource": "estimate",
    "annual": null,
-   "price": 10.420000076293945,
-   "yield": 1.324,
+   "price": 10.380000114440918,
+   "yield": 1.329,
    "annualYield": null,
    "exchanges": [
     {
@@ -596,7 +617,7 @@
      "ex": "Binance",
      "title": "Binance Will Support the Cash Dividend Distribution of Meta Platforms, Inc. (META), iShares MSCI South Korea ETF (EWY), iShares MSCI Brazil ETF (EWZ), iShares MSCI Brazil Small-Cap ETF (EWZS), iShares",
      "url": "https://www.binance.com/en/support/announcement/6aa342d0fc094247b161cb8624824485",
-     "ts": 0,
+     "ts": 1796979608,
      "kind": "bStocks"
     }
    ]
@@ -619,8 +640,8 @@
    "amount": 0.75,
    "amountSource": "estimate",
    "annual": 2.017,
-   "price": 262.82501220703125,
-   "yield": 0.285,
+   "price": 260.9200134277344,
+   "yield": 0.287,
    "annualYield": 0.77,
    "exchanges": [
     {
@@ -641,7 +662,7 @@
      "ex": "Binance",
      "title": "Binance Will Support the Cash Dividend Distribution of Meta Platforms, Inc. (META), iShares MSCI South Korea ETF (EWY), iShares MSCI Brazil ETF (EWZ), iShares MSCI Brazil Small-Cap ETF (EWZS), iShares",
      "url": "https://www.binance.com/en/support/announcement/6aa342d0fc094247b161cb8624824485",
-     "ts": 0,
+     "ts": 1796979608,
      "kind": "bStocks"
     }
    ]
@@ -659,9 +680,9 @@
    "amount": 0.88,
    "amountSource": "declared",
    "annual": 3.52,
-   "price": 137.82000732421875,
-   "yield": 0.639,
-   "annualYield": 2.55,
+   "price": 138.99000549316406,
+   "yield": 0.633,
+   "annualYield": 2.53,
    "exchanges": [
     {
      "name": "Binance",
@@ -708,9 +729,9 @@
    "amount": 0.108333,
    "amountSource": "estimate",
    "annual": 3.135,
-   "price": 132.61000061035156,
-   "yield": 0.082,
-   "annualYield": 2.36,
+   "price": 129.36000061035156,
+   "yield": 0.084,
+   "annualYield": 2.42,
    "exchanges": [
     {
      "name": "Binance",
@@ -730,7 +751,7 @@
      "ex": "Binance",
      "title": "Binance Will Support the Cash Dividend Distribution of Meta Platforms, Inc. (META), iShares MSCI South Korea ETF (EWY), iShares MSCI Brazil ETF (EWZ), iShares MSCI Brazil Small-Cap ETF (EWZS), iShares",
      "url": "https://www.binance.com/en/support/announcement/6aa342d0fc094247b161cb8624824485",
-     "ts": 0,
+     "ts": 1796979608,
      "kind": "bStocks"
     }
    ]
@@ -748,9 +769,9 @@
    "amount": 0.09,
    "amountSource": "declared",
    "annual": 0.36,
-   "price": 40.47999954223633,
-   "yield": 0.222,
-   "annualYield": 0.89,
+   "price": 39.56999969482422,
+   "yield": 0.227,
+   "annualYield": 0.91,
    "exchanges": [
     {
      "name": "Binance",
@@ -788,7 +809,7 @@
    "amount": 1.0,
    "amountSource": "declared",
    "annual": 2.0,
-   "price": 132.30999755859375,
+   "price": 132.2100067138672,
    "yield": 0.756,
    "annualYield": 1.51,
    "exchanges": [
@@ -832,9 +853,9 @@
    "amount": 0.44,
    "amountSource": "declared",
    "annual": 1.76,
-   "price": 166.22000122070312,
-   "yield": 0.265,
-   "annualYield": 1.06,
+   "price": 164.5,
+   "yield": 0.267,
+   "annualYield": 1.07,
    "exchanges": [
     {
      "name": "Binance",
@@ -858,7 +879,7 @@
      "ex": "Binance",
      "title": "Binance Will Support the Cash Dividend Distribution of Meta Platforms, Inc. (META), iShares MSCI South Korea ETF (EWY), iShares MSCI Brazil ETF (EWZ), iShares MSCI Brazil Small-Cap ETF (EWZS), iShares",
      "url": "https://www.binance.com/en/support/announcement/6aa342d0fc094247b161cb8624824485",
-     "ts": 0,
+     "ts": 1796979608,
      "kind": "bStocks"
     },
     {
@@ -888,9 +909,9 @@
    "amount": 0.17,
    "amountSource": "estimate",
    "annual": 0.68,
-   "price": 41.904998779296875,
-   "yield": 0.406,
-   "annualYield": 1.62,
+   "price": 41.45000076293945,
+   "yield": 0.41,
+   "annualYield": 1.64,
    "exchanges": [
     {
      "name": "Binance",
@@ -909,15 +930,7 @@
      "pays": "yes"
     }
    ],
-   "announcements": [
-    {
-     "ex": "Binance",
-     "title": "Binance Will Support the Cash Dividend Distribution of Alphabet Inc. (GOOGL), BitMine Immersion Technologies, Inc. (BMNR), Hewlett Packard Enterprise (HPE) and Taiwan Semiconductor Manufacturing Compa",
-     "url": "https://www.binance.com/en/support/announcement/a565007f5e9d42c28c4fd79608282b5a",
-     "ts": 0,
-     "kind": "bStocks"
-    }
-   ]
+   "announcements": []
   },
   {
    "symbol": "SPY",
@@ -937,8 +950,8 @@
    "amount": 1.889,
    "amountSource": "estimate",
    "annual": 5.662,
-   "price": 703.22998046875,
-   "yield": 0.269,
+   "price": 697.4299926757812,
+   "yield": 0.271,
    "annualYield": 0.81,
    "exchanges": [
     {
@@ -959,7 +972,7 @@
      "ex": "Binance",
      "title": "Binance Will Support the Cash Dividend Distribution of Meta Platforms, Inc. (META), iShares MSCI South Korea ETF (EWY), iShares MSCI Brazil ETF (EWZ), iShares MSCI Brazil Small-Cap ETF (EWZS), iShares",
      "url": "https://www.binance.com/en/support/announcement/6aa342d0fc094247b161cb8624824485",
-     "ts": 0,
+     "ts": 1796979608,
      "kind": "bStocks"
     }
    ]
@@ -982,8 +995,8 @@
    "amount": 1.743,
    "amountSource": "estimate",
    "annual": null,
-   "price": 37.03110122680664,
-   "yield": 4.707,
+   "price": 36.84000015258789,
+   "yield": 4.731,
    "annualYield": null,
    "exchanges": [
     {
@@ -1014,9 +1027,9 @@
    "amount": 0.72,
    "amountSource": "declared",
    "annual": 2.88,
-   "price": 355.1499938964844,
-   "yield": 0.203,
-   "annualYield": 0.81,
+   "price": 348.1199951171875,
+   "yield": 0.207,
+   "annualYield": 0.83,
    "exchanges": [
     {
      "name": "Binance",
@@ -1055,8 +1068,8 @@
    "amount": 1.05,
    "amountSource": "estimate",
    "annual": 1.05,
-   "price": 85.23500061035156,
-   "yield": 1.232,
+   "price": 85.3499984741211,
+   "yield": 1.23,
    "annualYield": 1.23,
    "exchanges": [
     {
@@ -1092,8 +1105,8 @@
    "amount": 0.633,
    "amountSource": "estimate",
    "annual": null,
-   "price": 76.5,
-   "yield": 0.827,
+   "price": 75.91000366210938,
+   "yield": 0.834,
    "annualYield": null,
    "exchanges": [
     {
@@ -1125,8 +1138,8 @@
    "amount": 0.751,
    "amountSource": "estimate",
    "annual": 1.77,
-   "price": 639.6500244140625,
-   "yield": 0.117,
+   "price": 631.7999877929688,
+   "yield": 0.119,
    "annualYield": 0.28,
    "exchanges": [
     {
@@ -1162,8 +1175,8 @@
    "amount": 1.105,
    "amountSource": "estimate",
    "annual": null,
-   "price": 424.4599914550781,
-   "yield": 0.26,
+   "price": 414.8800048828125,
+   "yield": 0.266,
    "annualYield": null,
    "exchanges": [
     {
@@ -1194,8 +1207,8 @@
    "amount": 0.231,
    "amountSource": "declared",
    "annual": 0.92,
-   "price": 128.2100067138672,
-   "yield": 0.18,
+   "price": 127.5999984741211,
+   "yield": 0.181,
    "annualYield": 0.72,
    "exchanges": [
     {
@@ -1235,8 +1248,8 @@
    "amount": 0.138,
    "amountSource": "estimate",
    "annual": null,
-   "price": 157.5399932861328,
-   "yield": 0.088,
+   "price": 155.88999938964844,
+   "yield": 0.089,
    "annualYield": null,
    "exchanges": [
     {
@@ -1272,9 +1285,9 @@
    "amount": 0.38,
    "amountSource": "estimate",
    "annual": 2.16,
-   "price": 58.33000183105469,
-   "yield": 0.651,
-   "annualYield": 3.7,
+   "price": 58.279998779296875,
+   "yield": 0.652,
+   "annualYield": 3.71,
    "exchanges": [
     {
      "name": "Binance",
@@ -1309,8 +1322,8 @@
    "amount": 0.0057,
    "amountSource": "estimate",
    "annual": null,
-   "price": 6.53000020980835,
-   "yield": 0.087,
+   "price": 6.239999771118164,
+   "yield": 0.091,
    "annualYield": null,
    "exchanges": [
     {
@@ -1341,9 +1354,9 @@
    "amount": 0.72,
    "amountSource": "declared",
    "annual": 2.88,
-   "price": 93.69999694824219,
-   "yield": 0.768,
-   "annualYield": 3.07,
+   "price": 93.36000061035156,
+   "yield": 0.771,
+   "annualYield": 3.08,
    "exchanges": [
     {
      "name": "Binance",
@@ -1374,8 +1387,8 @@
    "amount": 0.5,
    "amountSource": "estimate",
    "annual": null,
-   "price": 14.375,
-   "yield": 3.478,
+   "price": 13.039999961853027,
+   "yield": 3.834,
    "annualYield": null,
    "exchanges": [
     {
@@ -1411,8 +1424,8 @@
    "amount": 0.093,
    "amountSource": "estimate",
    "annual": null,
-   "price": 33.22999954223633,
-   "yield": 0.28,
+   "price": 30.709999084472656,
+   "yield": 0.303,
    "annualYield": null,
    "exchanges": [
     {
@@ -1448,8 +1461,8 @@
    "amount": 0.436,
    "amountSource": "estimate",
    "annual": null,
-   "price": 50.02009963989258,
-   "yield": 0.872,
+   "price": 53.470001220703125,
+   "yield": 0.815,
    "annualYield": null,
    "exchanges": [
     {
@@ -1485,8 +1498,8 @@
    "amount": 0.351,
    "amountSource": "estimate",
    "annual": null,
-   "price": 30.655000686645508,
-   "yield": 1.145,
+   "price": 30.59000015258789,
+   "yield": 1.147,
    "annualYield": null,
    "exchanges": [
     {
@@ -1522,8 +1535,8 @@
    "amount": 0.071,
    "amountSource": "estimate",
    "annual": null,
-   "price": 8.515000343322754,
-   "yield": 0.834,
+   "price": 8.5,
+   "yield": 0.835,
    "annualYield": null,
    "exchanges": [
     {
@@ -1559,8 +1572,8 @@
    "amount": 0.473,
    "amountSource": "estimate",
    "annual": null,
-   "price": 54.43000030517578,
-   "yield": 0.869,
+   "price": 55.56999969482422,
+   "yield": 0.851,
    "annualYield": null,
    "exchanges": [
     {
@@ -1592,8 +1605,8 @@
    "amount": 0.473,
    "amountSource": "estimate",
    "annual": null,
-   "price": 47.6879997253418,
-   "yield": 0.992,
+   "price": 49.380001068115234,
+   "yield": 0.958,
    "annualYield": null,
    "exchanges": [
     {
@@ -1629,8 +1642,8 @@
    "amount": 0.227,
    "amountSource": "estimate",
    "annual": null,
-   "price": 37.44499969482422,
-   "yield": 0.606,
+   "price": 37.529998779296875,
+   "yield": 0.605,
    "annualYield": null,
    "exchanges": [
     {
@@ -1662,8 +1675,8 @@
    "amount": 0.156,
    "amountSource": "estimate",
    "annual": null,
-   "price": 45.660099029541016,
-   "yield": 0.342,
+   "price": 44.060001373291016,
+   "yield": 0.354,
    "annualYield": null,
    "exchanges": [
     {
@@ -1699,8 +1712,8 @@
    "amount": 30.0,
    "amountSource": "estimate",
    "annual": 5.88,
-   "price": 1037.6500244140625,
-   "yield": 2.891,
+   "price": 1036.56005859375,
+   "yield": 2.894,
    "annualYield": 0.57,
    "exchanges": [
     {
@@ -1740,9 +1753,9 @@
    "amount": 2500.0,
    "amountSource": "estimate",
    "annual": 10000.0,
-   "price": null,
-   "yield": null,
-   "annualYield": null,
+   "price": 271000.0,
+   "yield": 0.923,
+   "annualYield": 3.69,
    "exchanges": [
     {
      "name": "Binance",
@@ -1781,9 +1794,9 @@
    "amount": 500.0,
    "amountSource": "estimate",
    "annual": 1350.0,
-   "price": null,
-   "yield": null,
-   "annualYield": null,
+   "price": 151600.0,
+   "yield": 0.33,
+   "annualYield": 0.89,
    "exchanges": [
     {
      "name": "Binance",
@@ -1822,9 +1835,9 @@
    "amount": 2630.0,
    "amountSource": "estimate",
    "annual": 2630.0,
-   "price": null,
-   "yield": null,
-   "annualYield": null,
+   "price": 159600.0,
+   "yield": 1.648,
+   "annualYield": 1.65,
    "exchanges": [
     {
      "name": "Binance",
@@ -1863,9 +1876,9 @@
    "amount": 20000.0,
    "amountSource": "estimate",
    "annual": 22625.0,
-   "price": null,
-   "yield": null,
-   "annualYield": null,
+   "price": 1191000.0,
+   "yield": 1.679,
+   "annualYield": 1.9,
    "exchanges": [
     {
      "name": "Binance",
@@ -1884,15 +1897,7 @@
      "pays": "yes"
     }
    ],
-   "announcements": [
-    {
-     "ex": "Binance",
-     "title": "Important Updates on Dividend Adjustment Process of SKHYNIXUSDT and SKHYUSDT Perpetual Contracts",
-     "url": "https://www.binance.com/en/support/announcement/44edf62f435a45ebb5dbc890f827e156",
-     "ts": 0,
-     "kind": ""
-    }
-   ]
+   "announcements": []
   },
   {
    "symbol": "MU",
@@ -1912,8 +1917,8 @@
    "amount": 0.15,
    "amountSource": "estimate",
    "annual": 0.6,
-   "price": 776.6400146484375,
-   "yield": 0.019,
+   "price": 739.6500244140625,
+   "yield": 0.02,
    "annualYield": 0.08,
    "exchanges": [
     {
@@ -1952,8 +1957,8 @@
    "amount": 0.846,
    "amountSource": "estimate",
    "annual": null,
-   "price": 6.276299953460693,
-   "yield": 13.479,
+   "price": 6.539999961853027,
+   "yield": 12.936,
    "annualYield": null,
    "exchanges": [
     {
@@ -1985,9 +1990,9 @@
    "amount": 4601.0,
    "amountSource": "estimate",
    "annual": 18404.0,
-   "price": null,
-   "yield": null,
-   "annualYield": null,
+   "price": 175500.0,
+   "yield": 2.622,
+   "annualYield": 10.49,
    "exchanges": [
     {
      "name": "Binance",
@@ -2026,8 +2031,8 @@
    "amount": 0.228,
    "amountSource": "estimate",
    "annual": null,
-   "price": 10.260000228881836,
-   "yield": 2.222,
+   "price": 10.15999984741211,
+   "yield": 2.244,
    "annualYield": null,
    "exchanges": [
     {
@@ -2063,8 +2068,8 @@
    "amount": 0.032,
    "amountSource": "estimate",
    "annual": null,
-   "price": 12.359999656677246,
-   "yield": 0.259,
+   "price": 12.300000190734863,
+   "yield": 0.26,
    "annualYield": null,
    "exchanges": [
     {
@@ -2095,9 +2100,9 @@
    "amount": 0.42,
    "amountSource": "declared",
    "annual": 1.68,
-   "price": 121.63999938964844,
-   "yield": 0.345,
-   "annualYield": 1.38,
+   "price": 119.01000213623047,
+   "yield": 0.353,
+   "annualYield": 1.41,
    "exchanges": [
     {
      "name": "Binance",
@@ -2136,7 +2141,7 @@
    "amount": 0.5,
    "amountSource": "estimate",
    "annual": 2.0,
-   "price": 706.9450073242188,
+   "price": 703.5800170898438,
    "yield": 0.071,
    "annualYield": 0.28,
    "exchanges": [
@@ -2172,9 +2177,9 @@
    "amount": 1.65,
    "amountSource": "declared",
    "annual": 6.6,
-   "price": 295.7099914550781,
-   "yield": 0.558,
-   "annualYield": 2.23,
+   "price": 294.0899963378906,
+   "yield": 0.561,
+   "annualYield": 2.24,
    "exchanges": [
     {
      "name": "Binance",
@@ -2208,8 +2213,8 @@
    "amount": 0.06,
    "amountSource": "declared",
    "annual": 0.24,
-   "price": 153.41000366210938,
-   "yield": 0.039,
+   "price": 147.50999450683594,
+   "yield": 0.041,
    "annualYield": 0.16,
    "exchanges": [
     {
@@ -2249,9 +2254,9 @@
    "amount": 0.5,
    "amountSource": "estimate",
    "annual": 2.0,
-   "price": 100.58499908447266,
-   "yield": 0.497,
-   "annualYield": 1.99,
+   "price": 98.5999984741211,
+   "yield": 0.507,
+   "annualYield": 2.03,
    "exchanges": [
     {
      "name": "Binance",
@@ -2285,9 +2290,9 @@
    "amount": 1.82,
    "amountSource": "declared",
    "annual": 6.92,
-   "price": 288.8500061035156,
-   "yield": 0.63,
-   "annualYield": 2.4,
+   "price": 286.5799865722656,
+   "yield": 0.635,
+   "annualYield": 2.41,
    "exchanges": [
     {
      "name": "Binance",
@@ -2326,9 +2331,9 @@
    "amount": 1.71,
    "amountSource": "estimate",
    "annual": 6.84,
-   "price": 234.9499969482422,
-   "yield": 0.728,
-   "annualYield": 2.91,
+   "price": 233.94000244140625,
+   "yield": 0.731,
+   "annualYield": 2.92,
    "exchanges": [
     {
      "name": "Binance",
@@ -2358,9 +2363,9 @@
    "amount": 0.63,
    "amountSource": "declared",
    "annual": 2.52,
-   "price": 307.5150146484375,
-   "yield": 0.205,
-   "annualYield": 0.82,
+   "price": 298.6099853515625,
+   "yield": 0.211,
+   "annualYield": 0.84,
    "exchanges": [
     {
      "name": "Binance",
@@ -2399,9 +2404,9 @@
    "amount": 1.63,
    "amountSource": "estimate",
    "annual": 6.52,
-   "price": 535.47998046875,
-   "yield": 0.304,
-   "annualYield": 1.22,
+   "price": 532.2000122070312,
+   "yield": 0.306,
+   "annualYield": 1.23,
    "exchanges": [
     {
      "name": "Binance",
@@ -2427,9 +2432,9 @@
    "amount": 0.53,
    "amountSource": "declared",
    "annual": 2.12,
-   "price": 96.51000213623047,
-   "yield": 0.549,
-   "annualYield": 2.2,
+   "price": 95.88999938964844,
+   "yield": 0.553,
+   "annualYield": 2.21,
    "exchanges": [
     {
      "name": "Binance",
@@ -2455,9 +2460,9 @@
    "amount": 0.43,
    "amountSource": "declared",
    "annual": 1.72,
-   "price": 27.719900131225586,
-   "yield": 1.551,
-   "annualYield": 6.2,
+   "price": 27.959999084472656,
+   "yield": 1.538,
+   "annualYield": 6.15,
    "exchanges": [
     {
      "name": "Binance",
@@ -2491,9 +2496,9 @@
    "amount": 2.64,
    "amountSource": "declared",
    "annual": 10.56,
-   "price": 473.6400146484375,
-   "yield": 0.557,
-   "annualYield": 2.23,
+   "price": 474.8299865722656,
+   "yield": 0.556,
+   "annualYield": 2.22,
    "exchanges": [
     {
      "name": "Binance",
@@ -2527,9 +2532,9 @@
    "amount": 0.98,
    "amountSource": "declared",
    "annual": 3.92,
-   "price": 433.80499267578125,
-   "yield": 0.226,
-   "annualYield": 0.9,
+   "price": 428.19000244140625,
+   "yield": 0.229,
+   "annualYield": 0.92,
    "exchanges": [
     {
      "name": "Binance",
@@ -2548,15 +2553,7 @@
      "pays": "yes"
     }
    ],
-   "announcements": [
-    {
-     "ex": "Binance",
-     "title": "Binance Will Support the Microsoft Corporation (MSFT) and Applied Materials, Inc. (AMAT) Cash Dividend Distribution via bStocks",
-     "url": "https://www.binance.com/en/support/announcement/d1bc1b9ca8ab4bb9800b205162964aea",
-     "ts": 0,
-     "kind": "bStocks"
-    }
-   ]
+   "announcements": []
   },
   {
    "symbol": "AMAT",
@@ -2571,9 +2568,9 @@
    "amount": 0.53,
    "amountSource": "last",
    "annual": 2.12,
-   "price": 301.1700134277344,
-   "yield": 0.176,
-   "annualYield": 0.7,
+   "price": 297.2699890136719,
+   "yield": 0.178,
+   "annualYield": 0.71,
    "exchanges": [
     {
      "name": "Binance",
@@ -2592,15 +2589,7 @@
      "pays": "yes"
     }
    ],
-   "announcements": [
-    {
-     "ex": "Binance",
-     "title": "Binance Will Support the Microsoft Corporation (MSFT) and Applied Materials, Inc. (AMAT) Cash Dividend Distribution via bStocks",
-     "url": "https://www.binance.com/en/support/announcement/d1bc1b9ca8ab4bb9800b205162964aea",
-     "ts": 0,
-     "kind": "bStocks"
-    }
-   ]
+   "announcements": []
   },
   {
    "symbol": "TSM",
@@ -2615,9 +2604,9 @@
    "amount": 1.06,
    "amountSource": "last",
    "annual": 4.03,
-   "price": 326.92999267578125,
-   "yield": 0.324,
-   "annualYield": 1.23,
+   "price": 323.20001220703125,
+   "yield": 0.328,
+   "annualYield": 1.25,
    "exchanges": [
     {
      "name": "Binance",
@@ -2636,15 +2625,7 @@
      "pays": "yes"
     }
    ],
-   "announcements": [
-    {
-     "ex": "Binance",
-     "title": "Binance Will Support the Cash Dividend Distribution of Alphabet Inc. (GOOGL), BitMine Immersion Technologies, Inc. (BMNR), Hewlett Packard Enterprise (HPE) and Taiwan Semiconductor Manufacturing Compa",
-     "url": "https://www.binance.com/en/support/announcement/a565007f5e9d42c28c4fd79608282b5a",
-     "ts": 0,
-     "kind": "bStocks"
-    }
-   ]
+   "announcements": []
   }
  ],
  "no_dividend_or_unmapped": [
@@ -2835,7 +2816,7 @@
  ],
  "kept_from_previous": [],
  "diagnostics": {
-  "EWY": "price=141.67999267578125 ; nasdaq.symbol=None ; estimate=2026-12-16; історія виплат=['2022-12-13', '2023-12-20', '2024-12-17', '2025-12-16']"
+  "EWY": "price=139.47000122070312 ; nasdaq.symbol=None ; estimate=2026-12-16; історія виплат=['2022-12-13', '2023-12-20', '2024-12-17', '2025-12-16']"
  },
  "announcements_failed": [],
  "announce_diag": {
@@ -2987,6 +2968,169 @@
     "True": 255,
     "False": 297
    }
+  }
+ },
+ "ann_meta": {
+  "https://www.binance.com/en/support/announcement/838676f930e840e5b8cb5ad4632dd30d": {
+   "d": [
+    "2026-12-14"
+   ]
+  },
+  "https://www.binance.com/en/support/announcement/24799231888c4dd8b7321d12d8caa82d": {
+   "d": [
+    "2026-12-10",
+    "2026-12-14",
+    "2026-12-17"
+   ]
+  },
+  "https://www.binance.com/en/support/announcement/2f624db7b7af45299cc9701ff3697719": {
+   "d": [
+    "2026-12-14",
+    "2026-12-15"
+   ]
+  },
+  "https://www.binance.com/en/support/announcement/6aa342d0fc094247b161cb8624824485": {
+   "d": [
+    "2026-12-11",
+    "2026-12-12",
+    "2026-12-14",
+    "2026-12-15",
+    "2026-12-17",
+    "2026-12-18"
+   ]
+  },
+  "https://www.binance.com/en/support/announcement/a565007f5e9d42c28c4fd79608282b5a": {
+   "d": [
+    "2026-12-04",
+    "2026-12-06",
+    "2026-12-07",
+    "2026-12-08",
+    "2026-12-09",
+    "2026-12-10"
+   ]
+  },
+  "https://www.binance.com/en/support/announcement/b3fb3864ae1743ce8a2c4eb3417e09f4": {
+   "d": [
+    "2026-11-27",
+    "2026-11-29",
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03"
+   ]
+  },
+  "https://www.binance.com/en/support/announcement/2125a821be8f480b99d46c7c82b12958": {
+   "d": [
+    "2026-11-27",
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04"
+   ]
+  },
+  "https://www.binance.com/en/support/announcement/44edf62f435a45ebb5dbc890f827e156": {
+   "d": [
+    "2026-11-26",
+    "2026-11-27",
+    "2026-11-29",
+    "2026-11-30"
+   ]
+  },
+  "https://www.binance.com/en/support/announcement/d1bc1b9ca8ab4bb9800b205162964aea": {
+   "d": [
+    "2026-11-16",
+    "2026-11-18",
+    "2026-11-19"
+   ]
+  },
+  "https://www.binance.com/en/support/announcement/f3b32b406278474ab27c02685b33540c": {
+   "d": [
+    "2026-11-06",
+    "2026-11-09",
+    "2026-11-10",
+    "2026-11-11",
+    "2026-11-12",
+    "2026-11-13"
+   ]
+  },
+  "https://www.binance.com/en/support/announcement/c88b113255244de1953dd416c4806bc3": {
+   "d": [
+    "2026-09-28",
+    "2026-11-05",
+    "2026-11-06"
+   ]
+  },
+  "https://www.binance.com/en/support/announcement/b3609ecc681f4be1a56da77f5fd26c9f": {
+   "d": [
+    "2026-10-23",
+    "2026-10-26",
+    "2026-10-27"
+   ]
+  },
+  "https://announcements.bybit.com/en-US/article/rwa-earn-introduces-jpe-access-sbi-s-japan-high-dividend-equity-strategy--artae4e5d515b50/": {
+   "d": [
+    "2026-11-09",
+    "2026-11-20"
+   ]
+  },
+  "https://www.bitget.com/en/support/articles/12560603903086": {
+   "d": [
+    "2026-12-14",
+    "2026-12-16"
+   ]
+  },
+  "https://www.bitget.com/en/support/articles/12560603903085": {
+   "d": [
+    "2026-12-14",
+    "2026-12-15"
+   ]
+  },
+  "https://www.bitget.com/en/support/articles/12560603903009": {
+   "d": [
+    "2026-12-14",
+    "2026-12-17"
+   ]
+  },
+  "https://www.bitget.com/en/support/articles/12560603902991": {
+   "d": [
+    "2026-12-13",
+    "2026-12-16"
+   ]
+  },
+  "https://www.bitget.com/en/support/articles/12560603902969": {
+   "d": [
+    "2026-12-12",
+    "2026-12-15"
+   ]
+  },
+  "https://www.bitget.com/en/support/articles/12560603902650": {
+   "d": [
+    "2026-12-09",
+    "2026-12-12",
+    "2026-12-14"
+   ]
+  },
+  "https://www.bitget.com/en/support/articles/12560603902997": {
+   "d": [
+    "2026-12-13",
+    "2026-12-14",
+    "2026-12-15"
+   ]
+  },
+  "https://www.bitget.com/en/support/articles/12560603902980": {
+   "d": [
+    "2026-12-12",
+    "2026-12-18",
+    "2026-12-19",
+    "2026-12-21",
+    "2026-12-24",
+    "2026-12-25",
+    "2026-12-28",
+    "2026-12-31",
+    "2027-01-01",
+    "2027-01-04"
+   ]
   }
  }
 }

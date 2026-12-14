@@ -91,6 +91,8 @@ select,input[type=number]{background:var(--surface);color:var(--ink);border:1px 
 .lrow .tk a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
 .lrow .tk a:hover{text-decoration-color:var(--accent);color:var(--accent)}
 .lrow .est-tag{display:inline-block;margin-left:6px;padding:0 6px;border-radius:6px;background:var(--est-soft);color:var(--est);font-size:12px}
+.ann{color:var(--accent);font-weight:600}
+#pop dd.ann{color:var(--accent)}
 .srcn{display:block;color:var(--mute);font-size:12px}
 .empty{padding:26px 12px;color:var(--mute)}
 
@@ -107,6 +109,7 @@ a.ex:hover{border-color:var(--accent)}
 #pop dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:12px 0}
 #pop dt{color:var(--mute);font-size:13px} #pop dd{margin:0;text-align:right}
 #pop .est-note{margin:0 0 10px;padding:6px 8px;border-radius:8px;background:var(--est-soft);color:var(--est);font-size:12.5px}
+#pop .est-note.ann-note{background:var(--accent-soft);color:var(--accent)}
 #pop .lk{display:flex;justify-content:space-between;gap:10px;padding:8px 10px;margin-top:6px;border-radius:10px;border:1px solid var(--line);text-decoration:none}
 #pop .lk:hover{border-color:var(--accent);background:var(--accent-soft)}
 #pop .lk span:last-child{color:var(--mute);font-size:13px}
@@ -161,6 +164,7 @@ footer{margin-top:36px;color:var(--mute);font-size:13px;max-width:70ch}
   <div class="legend">
     <span><b style="color:var(--est)">~</b> дату не оголошено, це оцінка за історією виплат</span>
     <span><b>≈</b> дата підтверджена, але суму ще не оголошено: взято останню виплату</span>
+    <span><b class="an">≈</b> зелена сума: біржа вказала її в анонсі (приблизна, до податків). Без анонсу стоїть торішня</span>
     <span><b class="an">●</b> біржа опублікувала анонс про дивіденд по ф'ючерсу</span>
     <span><b class="an soft">○</b> є лише анонс bStocks (спот): дата дивіденду відома, але корекцію ф'ючерса ще не оголошено</span>
   </div>
@@ -173,7 +177,7 @@ footer{margin-top:36px;color:var(--mute);font-size:13px;max-width:70ch}
     <div id="rows"></div>
   </section>
 
-  <footer>% за виплату = сума дивіденду ÷ поточна ціна акції. Binance рахує корекцію як дивіденд ÷ mark-ціна контракту в момент відсічки, тож реальний % трохи відрізняється. Для оцінених дат сума береться з минулої виплати і може відрізнятися від наступної. Біржі змінюють правила, тому перед угодою перевір специфікацію контракту. Позначка анонсу ставиться, якщо в заголовку анонсу біржі є тікер і слово dividend, тому відкрий анонс і звір дату та суму.</footer>
+  <footer>% за виплату = сума дивіденду ÷ поточна ціна акції. Binance рахує корекцію як дивіденд ÷ mark-ціна контракту в момент відсічки, тож реальний % трохи відрізняється. Для оцінених дат сума береться з минулої виплати і може відрізнятися від наступної. Щойно біржа називає суму в анонсі, у таблиці стоїть вона, а без анонсу торішня. Анонси бірж перевіряються кожні 30 хвилин, ціни й календарі оновлюються повністю кожні 3 години, тож час у «Дані оновлено» змінюється лише тоді, коли щось справді змінилося. Біржі змінюють правила, тому перед угодою перевір специфікацію контракту. Позначка анонсу ставиться, якщо в заголовку анонсу біржі є тікер і слово dividend, тому відкрий анонс і звір дату та суму.</footer>
 </div>
 
 <div id="pop" role="dialog" aria-label="Деталі дивіденду"></div>
@@ -184,7 +188,13 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const SYM={yes:"✓",no:"✗",none:"–"};
 const WORD={yes:"нараховує",no:"не нараховує",none:"правил немає"};
-const SRC=e=>e.amountSource==="declared"?"Оголошена сума":e.estimated?"Сума (торішня)":"Остання виплата";
+const AN=e=>e.amountSource==="announced";
+const fnum=x=>x==null?"":String(+(+x).toFixed(4));
+const rng=(a,b)=>a!=null&&b!=null?fnum(a)+"–"+fnum(b):null;
+/* сума з анонсу біржі показується як діапазон або одне число зі знаком ≈ */
+const amtTxt=e=>e.amount==null?"–":(AN(e)?"≈ "+fnum(e.amount):e.amount)+" "+esc(e.currency);
+const yTxt=e=>e.yield==null?"–":(AN(e)?"≈ ":"")+e.yield+"%";
+const SRC=e=>AN(e)?"Сума за анонсом "+esc(e.announcedBy):e.amountSource==="declared"?"Оголошена сума":e.estimated?"Сума (торішня)":"Остання виплата";
 const DSRC={binance:"Binance (з анонсу bStocks)",massive:"Massive (підтверджена)",nasdaq:"Nasdaq",yahoo:"Yahoo",estimate:"оцінка"};
 const pays=p=>p==="yes"||p==="no"?p:"none";
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
@@ -241,7 +251,7 @@ function renderKpis(){
   $("kpis").innerHTML=
     `<div class="kpi"><div class="l">Виплат попереду</div><div class="v">${up.length}</div><div class="s">за поточними фільтрами</div></div>`+
     `<div class="kpi"><div class="l">Середній % за виплату</div><div class="v">${avg!=null?avg.toFixed(2)+"%":"–"}</div><div class="s">${withY.length} із сумою й ціною</div></div>`+
-    `<div class="kpi"><div class="l">Найбільший %</div><div class="v">${top?top.yield+"%":"–"}</div><div class="s">${top?esc(top.symbol)+" · "+top.date+" · підтверджена дата":"немає підтверджених дат"}${topAll&&(!top||topAll.yield>top.yield)?`<br>з оцінками до ${topAll.yield}% (${esc(topAll.symbol)})`:""}</div></div>`+
+    `<div class="kpi"><div class="l">Найбільший %</div><div class="v">${top?(AN(top)?"≈ ":"")+top.yield+"%":"–"}</div><div class="s">${top?esc(top.symbol)+" · "+top.date+" · підтверджена дата"+(AN(top)?" · сума з анонсу "+esc(top.announcedBy):""):"немає підтверджених дат"}${topAll&&(!top||topAll.yield>top.yield)?`<br>з оцінками до ${topAll.yield}% (${esc(topAll.symbol)})`:""}</div></div>`+
     `<div class="kpi hot"><div class="l">Найближча відсічка</div><div class="v">${near?(near.e.estimated?"≈ ":"")+left(near.c):"–"}</div><div class="s">${near?esc(near.e.symbol)+" · "+fmtLocal(near.c):"Binance, акції США й Кореї"}</div></div>`;
 }
 
@@ -268,7 +278,7 @@ function render(){
 
   const up=filt().filter(e=>e.date>=TODAY).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,4);
   $("nextBox").hidden=!up.length;
-  $("next").innerHTML=up.map(e=>`<li><button data-id="${esc(e.symbol+"|"+e.date)}"><span class="t">${esc(e.symbol)}</span><span class="d">${e.estimated?"~":""}${when(e.date)}</span>${e.yield!=null?`<span class="y">${e.yield}%</span>`:""}</button></li>`).join("");
+  $("next").innerHTML=up.map(e=>`<li><button data-id="${esc(e.symbol+"|"+e.date)}"><span class="t">${esc(e.symbol)}</span><span class="d">${e.estimated?"~":""}${when(e.date)}</span>${e.yield!=null?`<span class="y">${AN(e)?"≈ ":""}${e.yield}%</span>`:""}</button></li>`).join("");
 
   const first=(new Date(y,m,1).getDay()+6)%7,dim=new Date(y,m+1,0).getDate();
   let h=["Пн","Вт","Ср","Чт","Пт","Сб","Нд"].map(d=>`<div class="dow">${d}</div>`).join("");
@@ -276,7 +286,7 @@ function render(){
   for(let d=1;d<=dim;d++){
     const key=`${pre}-${String(d).padStart(2,"0")}`;
     h+=`<div class="day${key===TODAY?" today":""}"><div class="n">${d}</div>`+
-      ev.filter(e=>e.date===key).map(e=>`<button class="ev${e.estimated?" est":""}" data-id="${esc(e.symbol+"|"+e.date)}" aria-expanded="false"><span class="row"><b>${e.estimated?"~":""}${esc(e.symbol)}${annDot(e)}</b><span class="pc">${e.yield!=null?((!e.estimated&&e.amountSource!=="declared")?"≈":"")+e.yield+"%":""}</span></span><i style="width:${Math.min(100,(e.yield||0)*40)}%"></i></button>`).join("")+`</div>`;
+      ev.filter(e=>e.date===key).map(e=>`<button class="ev${e.estimated?" est":""}" data-id="${esc(e.symbol+"|"+e.date)}" aria-expanded="false"><span class="row"><b>${e.estimated?"~":""}${esc(e.symbol)}${annDot(e)}</b><span class="pc${AN(e)?" ann":""}">${e.yield!=null?((!e.estimated&&e.amountSource!=="declared"&&!AN(e))?"≈":AN(e)?"≈ ":"")+e.yield+"%":""}</span></span><i style="width:${Math.min(100,(e.yield||0)*40)}%"></i></button>`).join("")+`</div>`;
   }
   $("cal").innerHTML=h;
 
@@ -284,7 +294,7 @@ function render(){
   $("ltitle").textContent="Виплати: "+MN[m].toLowerCase();
   $("rows").innerHTML=month.length?
     `<div class="lrow head"><span>Ex-дата</span><span>Тікер</span><span>Компанія</span><span>Сума</span><span>За виплату</span><span>Річних</span><span>Біржі</span></div>`+
-    month.map(e=>`<div class="lrow"><span>${e.estimated?"~":""}${e.date}${e.estimated?`<span class="est-tag">оцінка</span>`:""}</span><span class="tk">${(()=>{const x=e.exchanges.find(z=>z.name==="Binance")||e.exchanges[0],u=x&&link(x.name,e.symbol);return u?`<a href="${esc(u)}" target="_blank" rel="noopener" title="Відкрити на ${esc(x.name)}">${esc(e.symbol)}</a>`:esc(e.symbol)})()}</span><span>${esc(e.name)}</span><span data-l="Сума">${e.amount!=null?e.amount+" "+esc(e.currency)+`<small class="srcn">${e.amountSource==="declared"?"оголошена":e.estimated?"торішня":"остання виплата"}</small>`:"–"}</span><span data-l="За виплату">${e.yield!=null?e.yield+"%":"–"}</span><span data-l="Річних">${e.annualYield!=null?e.annualYield+"%":"–"}</span><span class="c-ex">${chips(e,true)}</span></div>`).join(""):
+    month.map(e=>`<div class="lrow"><span>${e.estimated?"~":""}${e.date}${e.estimated?`<span class="est-tag">оцінка</span>`:""}</span><span class="tk">${(()=>{const x=e.exchanges.find(z=>z.name==="Binance")||e.exchanges[0],u=x&&link(x.name,e.symbol);return u?`<a href="${esc(u)}" target="_blank" rel="noopener" title="Відкрити на ${esc(x.name)}">${esc(e.symbol)}</a>`:esc(e.symbol)})()}</span><span>${esc(e.name)}</span><span data-l="Сума"${AN(e)?' class="ann"':""}>${e.amount!=null?amtTxt(e)+`<small class="srcn">${AN(e)?"за анонсом "+esc(e.announcedBy):e.amountSource==="declared"?"оголошена":e.estimated?"торішня":"остання виплата"}</small>`:"–"}</span><span data-l="За виплату"${AN(e)?' class="ann"':""}>${yTxt(e)}</span><span data-l="Річних">${e.annualYield!=null?e.annualYield+"%":"–"}</span><span class="c-ex">${chips(e,true)}</span></div>`).join(""):
     `<div class="empty">У цьому місяці немає виплат за обраними фільтрами. Спробуйте інший місяць або зніміть фільтр.</div>`;
 }
 
@@ -301,7 +311,8 @@ function show(btn){
   const ys=e.yahoo||e.symbol,us=/^[A-Za-z]{1,5}$/.test(ys);
   const ver=`<div class="ver">Перевірити вручну: ${us?`<a href="https://www.nasdaq.com/market-activity/stocks/${esc(ys.toLowerCase())}/dividend-history" target="_blank" rel="noopener">Nasdaq</a> `:""}<a href="https://finance.yahoo.com/quote/${encodeURIComponent(ys)}/history/?filter=div" target="_blank" rel="noopener">Yahoo</a> <a href="https://www.google.com/search?hl=uk&lr=lang_uk&q=${encodeURIComponent("Дата ex-dividend і сума наступного дивіденду "+e.name+" ("+e.symbol+")")}" target="_blank" rel="noopener">Google</a></div>`;
   pop.innerHTML=`<div class="h"><b>${esc(e.symbol)}</b><span class="nm">${esc(e.date)}<button class="x" aria-label="Закрити">×</button></span></div><div class="nm">${esc(e.name)}</div>`+
-    `<dl><dt>${SRC(e)}</dt><dd>${e.amount!=null?e.amount+" "+esc(e.currency):"–"}</dd><dt>Джерело дати</dt><dd>${DSRC[e.dateSource]||"–"}</dd>${(()=>{const c=cutoff(e);return c?`<dt>Відсічка Binance</dt><dd>${e.estimated?"≈ ":""}${fmtLocal(c)}<small class="srcn">через ${left(c)}</small></dd>`:""})()}<dt>За виплату (за поточною ціною)</dt><dd>${e.yield!=null?e.yield+"%":"–"}</dd><dt>Річних (прогноз)</dt><dd>${e.annualYield!=null?e.annualYield+"%":"–"}</dd></dl>`+
+    `<dl><dt>${SRC(e)}</dt><dd${AN(e)?' class="ann"':""}>${amtTxt(e)}</dd><dt>Джерело дати</dt><dd>${DSRC[e.dateSource]||"–"}</dd>${(()=>{const c=cutoff(e);return c?`<dt>Відсічка Binance</dt><dd>${e.estimated?"≈ ":""}${fmtLocal(c)}<small class="srcn">через ${left(c)}</small></dd>`:""})()}<dt>За виплату (за поточною ціною)</dt><dd>${yTxt(e)}</dd><dt>Річних (прогноз)</dt><dd>${e.annualYield!=null?e.annualYield+"%":"–"}</dd></dl>`+
+    (AN(e)?`<p class="est-note ann-note">Суму взято з анонсу ${esc(e.announcedBy)}${e.announcedUrl?` (<a href="${esc(e.announcedUrl)}" target="_blank" rel="noopener">відкрити</a>)`:""}. ${e.amountMin!=null&&e.amountMax!=null?`Біржа дала діапазон ${fnum(e.amountMin)}–${fnum(e.amountMax)}, у таблиці його середина. `:""}${e.announcedApprox?"Це оцінка біржі до податків: остаточну суму оголошує емітент, і біржа може її не перераховувати.":"Перевір на самій біржі, чи це остаточна сума."}</p>`:"")+
     (e.estimated?`<p class="est-note">Дату ще не оголошено. Це оцінка за історією виплат, точність кілька днів.${e.maybeEtf?" У грудні ETF часто додають до виплати ще й capital gains, тому реальна сума може бути значно більшою за торішню.":""}${e.basis&&e.basis.length?`<br>Останні ex-дати: ${e.basis.slice().reverse().map(esc).join(", ")}`:""}</p>`:"")+
     `<div class="lks">${links}</div>`+annBox+ver;
   pop.classList.add("on");pop.classList.toggle("pin",pinned);place();

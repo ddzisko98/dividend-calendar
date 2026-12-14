@@ -221,13 +221,35 @@ def ann_bybit(types):
     return out
 
 def ann_okx(types):
-    out = []
-    # без annType: OKX повертає всі анонси (параметр необов'язковий), тож не залежимо від назв категорій
-    for page in (1, 2, 3):
-        d = jget(f"https://www.okx.com/api/v5/support/announcements?page={page}")
-        for blk in d.get("data", []):
-            for a in blk.get("details", []):
-                out.append({"ex": "OKX", "title": a.get("title", ""), "ts": _ts(a.get("pTime")), "url": a.get("url", "")})
+    """OKX ділить анонси на категорії, і стаття про дивіденд може бути не в «останніх». Беремо всі категорії, до 4 сторінок кожна."""
+    out, info, tl = [], {}, []
+    try:
+        d = jget("https://www.okx.com/api/v5/support/announcement-types")
+        tl = [x.get("annType") for x in d.get("data", []) if x.get("annType")]
+    except Exception as e:
+        ANN_DIAG["OKX типи"] = str(e)[:100]
+    for t in list(dict.fromkeys(tl + [""])):          # "" = запит без категорії
+        n = 0
+        for page in range(1, 5):
+            try:
+                d = jget("https://www.okx.com/api/v5/support/announcements?page=%d" % page + ("&annType=" + urllib.parse.quote(t) if t else ""))
+            except Exception as e:
+                ANN_DIAG["OKX:" + (t or "усі")] = str(e)[:100]
+                break
+            blocks, got = d.get("data", []), 0
+            for blk in blocks:
+                for a in blk.get("details", []):
+                    out.append({"ex": "OKX", "title": a.get("title", ""), "ts": _ts(a.get("pTime")), "url": a.get("url", "")})
+                    got += 1
+            n += got
+            try:
+                tp = int((blocks[0].get("totalPage") if blocks else 0) or 0)
+            except Exception:
+                tp = 0
+            if got == 0 or page >= tp:
+                break
+        info[t or "усі"] = n
+    ANN_DIAG["OKX категорії"] = info
     return out
 
 def ann_bitget(types):
@@ -271,11 +293,16 @@ def collect_announcements(cfg, today):
                 if DIV_RE.search(a["title"]) and (a["url"] or a["title"]) not in k:
                     k.add(a["url"] or a["title"]); div.append(a)
             print(f"Анонси {name}: {len(got)} за {window} дн., про дивіденди: {len(div)}", {k: v for k, v in ANN_DIAG.items() if k.startswith(name)} or "")
+            for a in div[:14]:
+                print("   •", a["title"].strip()[:110])
             seen = {(x["ex"], x["url"] or x["title"]) for x in items}
             items += [x for x in div if (x["ex"], x["url"] or x["title"]) not in seen]
         except Exception as e:
             print(f"Анонси {name} ПОМИЛКА:", str(e)[:140])
             failed.append(name)
+    for m in cfg.get("manual_announcements", []):     # посилання, які автопошук міг не побачити
+        if m.get("url") and not any(x["url"] == m["url"] for x in items):
+            items.append({"ex": m.get("ex", "?"), "title": m.get("title", ""), "ts": 0, "url": m["url"]})
     return items, failed
 
 def _article_text(d):

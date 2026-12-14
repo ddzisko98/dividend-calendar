@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13 19:17 UTC",
+ "generated": "2026-12-14 02:49 UTC",
  "stale_exchanges": [],
  "policies": {
   "checked": "2026-12-13",
@@ -753,6 +753,13 @@
      "url": "https://www.binance.com/en/support/announcement/6aa342d0fc094247b161cb8624824485",
      "ts": 0,
      "kind": "bStocks"
+    },
+    {
+     "ex": "Bitget",
+     "title": "[Important] Bitget Announcement on Cash Dividend Settlement for CRMUSDT Stock Perps latest_news",
+     "url": "https://www.bitget.com/en/support/articles/12560603903009",
+     "ts": 1797210005,
+     "kind": ""
     }
    ]
   },
@@ -1621,9 +1628,9 @@
    "amount": 2500.0,
    "amountSource": "estimate",
    "annual": 10000.0,
-   "price": 271500.0,
-   "yield": 0.921,
-   "annualYield": 3.68,
+   "price": 270000.0,
+   "yield": 0.926,
+   "annualYield": 3.7,
    "exchanges": [
     {
      "name": "Binance",
@@ -1662,9 +1669,9 @@
    "amount": 500.0,
    "amountSource": "estimate",
    "annual": 1350.0,
-   "price": 145700.0,
-   "yield": 0.343,
-   "annualYield": 0.93,
+   "price": 150300.0,
+   "yield": 0.333,
+   "annualYield": 0.9,
    "exchanges": [
     {
      "name": "Binance",
@@ -1703,9 +1710,9 @@
    "amount": 2630.0,
    "amountSource": "estimate",
    "annual": 2630.0,
-   "price": 159000.0,
-   "yield": 1.654,
-   "annualYield": 1.65,
+   "price": 160000.0,
+   "yield": 1.644,
+   "annualYield": 1.64,
    "exchanges": [
     {
      "name": "Binance",
@@ -1744,9 +1751,9 @@
    "amount": 20000.0,
    "amountSource": "estimate",
    "annual": 22625.0,
-   "price": 1165000.0,
-   "yield": 1.717,
-   "annualYield": 1.94,
+   "price": 1211000.0,
+   "yield": 1.652,
+   "annualYield": 1.87,
    "exchanges": [
     {
      "name": "Binance",
@@ -1866,9 +1873,9 @@
    "amount": 4601.0,
    "amountSource": "estimate",
    "annual": 18404.0,
-   "price": 175900.0,
-   "yield": 2.616,
-   "annualYield": 10.46,
+   "price": 176800.0,
+   "yield": 2.602,
+   "annualYield": 10.41,
    "exchanges": [
     {
      "name": "Binance",
@@ -2524,13 +2531,6 @@
      "url": "https://www.binance.com/en/support/announcement/a565007f5e9d42c28c4fd79608282b5a",
      "ts": 0,
      "kind": "bStocks"
-    },
-    {
-     "ex": "Bitget",
-     "title": "[Important] Bitget Announcement on Cash Dividend Settlement for OXYUSDT、TSMUSDT Stock Perps latest_news",
-     "url": "https://www.bitget.com/en/support/articles/12560603902385",
-     "ts": 1796605205,
-     "kind": ""
     }
    ]
   }

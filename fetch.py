@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Збирає дивіденди та біржі -> site/data.json. Запуск: python fetch.py"""
-import json, os, re, time, datetime as dt, urllib.request, urllib.parse
+import json, os, re, sys, time, datetime as dt, urllib.request, urllib.parse
 import logging
 import yfinance as yf
 logging.getLogger("yfinance").setLevel(logging.CRITICAL)
@@ -335,6 +335,234 @@ def _valid(x):
 FETCHERS = {"Binance": binance, "Bitget": bitget, "Bybit": bybit, "OKX": okx}
 
 
+# ---- суми дивідендів з самих анонсів бірж ----
+def tget(url, proxy_first=False):
+    """Текст сторінки (не JSON): напряму, а якщо не вийшло, через наш проксі."""
+    px = PROXY_BASE + "/api/x?u=" + urllib.parse.quote(url, safe="")
+    errs = []
+    for u in ([px, url] if proxy_first else [url, px]):
+        try:
+            req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0", "Accept": "text/html,application/json;q=0.9,*/*;q=0.8"})
+            with urllib.request.urlopen(req, timeout=25) as r:
+                return r.read(2_000_000).decode("utf8", "replace")
+        except Exception as e:
+            errs.append(("проксі: " if u == px else "напряму: ") + _err(e))
+    raise RuntimeError("; ".join(errs))
+
+def html_to_text(h):
+    import html as _h
+    h = re.sub(r"(?is)<(style|noscript)\b.*?</\1>", " ", h)
+    h = h.replace('\\"', '"').replace("\\u003c", "<").replace("\\u003e", ">").replace("\\n", " ")   # сторінки-SPA кладуть текст у JSON
+    h = re.sub(r"<[^>]+>", " ", h)
+    return re.sub(r"\s+", " ", _h.unescape(h)).strip()
+
+TEXT_CACHE, FETCH_LEFT = {}, [30]       # текст анонсу тягнемо один раз за запуск і не більше 30 разів
+
+def ann_full_text(a):
+    key = a.get("url") or a["title"]
+    if key in TEXT_CACHE:
+        return TEXT_CACHE[key]
+    txt = ""
+    if FETCH_LEFT[0] > 0 and a.get("url"):
+        FETCH_LEFT[0] -= 1
+        try:
+            if a["ex"] == "Binance":
+                code = a["url"].rsplit("/", 1)[-1]
+                d = jget("https://www.binance.com/bapi/composite/v1/public/cms/article/detail/query?articleCode=" + code, proxy_first=True)
+                txt = re.sub(r"\s+", " ", _article_text(d))
+            else:
+                txt = html_to_text(tget(a["url"]))
+        except Exception as e:
+            ANN_DIAG["текст " + a["ex"]] = str(e)[:110]
+    TEXT_CACHE[key] = txt
+    return txt
+
+_NUM = r"\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?"
+_CUR = r"(?<![A-Za-z])(?:US\$|USDT|USD|\$|KRW|Korean Won|HK\$|HKD|JPY|yen|EUR|GBP|CNY|RMB|TWD|NT\$|INR|BRL)(?![A-Za-z])"
+_SEP = r"\s*(?:to|and|-|–|—|~)\s*"
+_GAP = r"(?:[A-Za-z\-]+\s+){0,3}?"
+AMT_PATS = [
+    ("r",  re.compile(rf"({_CUR})\s*({_NUM}){_SEP}(?:{_CUR}\s*)?({_NUM})\s*{_GAP}per share", re.I)),
+    ("r2", re.compile(rf"({_NUM}){_SEP}({_NUM})\s*({_CUR})\s*{_GAP}per share", re.I)),
+    ("s",  re.compile(rf"({_CUR})\s*({_NUM})\s*{_GAP}per share", re.I)),
+    ("s2", re.compile(rf"({_NUM})\s*({_CUR})\s*{_GAP}per share", re.I)),
+    ("e",  re.compile(rf"per share\s*(?:of|is|:|=|at|was)?\s*({_CUR})\s*({_NUM})", re.I)),
+    ("e2", re.compile(rf"per share\s*(?:of|is|:|=|at|was)?\s*({_NUM})\s*({_CUR})", re.I)),
+]
+PCT_RE = re.compile(r"(?:equivalent to|equals?|approximately|about|adjustment(?: rate| ratio)?(?: of| is|:)?|special funding(?: rate| fee)?(?: of| is|:)?)\s*(?:approximately|about|around)?\s*(-?\d+(?:\.\d+)?)\s*%", re.I)
+CUR_MAP = {"US$": "USD", "$": "USD", "USDT": "USD", "KOREAN WON": "KRW", "HK$": "HKD", "YEN": "JPY", "RMB": "CNY", "NT$": "TWD"}
+
+def _n(x):
+    return float(x.replace(",", ""))
+
+def parse_amount(text, sym):
+    """Шукає в тексті анонсу суму дивіденду на акцію (одне число або діапазон) і/або відсоток корекції.
+    Якщо в анонсі кілька тікерів (таблиця), беремо лише шматок після нашого тікера."""
+    t = re.sub(r"\s+", " ", text or "")
+    if not t:
+        return None
+    spat = re.compile(r"(?<![A-Za-z0-9])" + re.escape(sym) + r"(?:USDT|USDC)?(?![A-Za-z0-9])")
+    others = {m.group(1) for m in re.finditer(r"(?<![A-Za-z0-9])([A-Z0-9]{2,15})USDT(?![A-Za-z0-9])", t)} - {sym}
+    if others:
+        opat = re.compile(r"(?<![A-Za-z0-9])(?:" + "|".join(map(re.escape, sorted(others))) + r")USDT(?![A-Za-z0-9])")
+        segs = []
+        for m in spat.finditer(t):
+            nxt = opat.search(t, m.end())
+            segs.append(t[m.start(): min(nxt.start() if nxt else len(t), m.start() + 400)])
+        t = " ".join(segs)
+        if not t:
+            return None
+    best = None
+    for kind, rx in AMT_PATS:
+        for m in rx.finditer(t):
+            g = m.groups()
+            try:
+                if kind == "r":
+                    cur, lo, hi = g[0], _n(g[1]), _n(g[2])
+                elif kind == "r2":
+                    lo, hi, cur = _n(g[0]), _n(g[1]), g[2]
+                elif kind in ("s", "e"):
+                    cur, lo, hi = g[0], _n(g[1]), None
+                else:
+                    lo, cur, hi = _n(g[0]), g[1], None
+            except ValueError:
+                continue
+            if hi is not None and hi <= lo:
+                continue
+            if lo <= 0:
+                continue
+            key = (m.start(), 0 if hi is not None else 1)
+            if best is None or key < best[0]:
+                best = (key, cur, lo, hi, m)
+    res = {}
+    if best:
+        _, cur, lo, hi, m = best
+        cur = CUR_MAP.get(cur.upper(), CUR_MAP.get(cur, cur.upper()))
+        ctx = t[max(0, m.start() - 160): m.end() + 160]
+        res = {"amount": round((lo + hi) / 2, 4) if hi else lo, "min": lo if hi else None, "max": hi, "currency": cur,
+               "approx": bool(re.search(r"estimat|approx|expect|forecast|indicativ|preliminar|≈|~", ctx, re.I))}
+    pm = PCT_RE.search(t)
+    if pm and 0 < abs(float(pm.group(1))) <= 60:
+        res["pct"] = abs(float(pm.group(1)))
+    return res or None
+
+def enrich_amounts(anns, sym, ev_date, today):
+    """Для анонсів поруч з ex-датою відкриває текст і дістає суму."""
+    try:
+        d0 = dt.date.fromisoformat(ev_date)
+    except Exception:
+        return
+    if not (-5 <= (d0 - today).days <= 14):
+        return
+    for a in anns:
+        if a.get("kind") == "bStocks" or a.get("amt"):
+            continue
+        r = parse_amount(a["title"] + " . " + ann_full_text(a), sym)
+        if r:
+            a["amt"] = r
+
+EX_ORDER = {"Binance": 0, "OKX": 1, "Bitget": 2, "Bybit": 3}
+ANNOUNCED_KEYS = ("amountMin", "amountMax", "announcedBy", "announcedUrl", "announcedApprox", "yieldMin", "yieldMax", "base")
+
+def revert_announced(ev):
+    """Повертає подію до суми з історії (щоб щоразу рахувати від чистої бази)."""
+    if "base" not in ev:
+        return ev
+    out = {k: v for k, v in ev.items() if k not in ANNOUNCED_KEYS}
+    out.update(ev["base"])
+    return out
+
+def pick_announced(anns):
+    c = [a for a in anns if a.get("amt")]
+    if not c:
+        return None
+    # спершу не оцінкові, потім за пріоритетом бірж (Binance першою), потім найсвіжіші
+    return sorted(c, key=lambda a: (bool(a["amt"].get("approx")), EX_ORDER.get(a["ex"], 9), -(a.get("ts") or 0)))[0]
+
+ANNOUNCED_LOG = {}
+
+def apply_announced(ev, anns, sym=""):
+    """Якщо біржа назвала суму, ставимо її в таблицю. Торішня сума лишається в ev["base"] як орієнтир."""
+    ev = revert_announced(ev)
+    best = pick_announced(anns)
+    if not best:
+        return ev
+    r, price = best["amt"], ev.get("price")
+    cur = (ev.get("currency") or "USD").upper()
+    amt = lo = hi = None
+    if r.get("amount") and r.get("currency") == cur:
+        amt, lo, hi = r["amount"], r.get("min"), r.get("max")
+    elif r.get("pct") and price:
+        amt = round(price * r["pct"] / 100, 4)
+    if amt is None:
+        return ev
+    if price and amt / price * 100 > 60:
+        print(f"Сума з анонсу {best['ex']} для {sym} виглядає неправдоподібно ({amt} при ціні {price}), пропускаю")
+        return ev
+    old_amt, old_annual = ev.get("amount"), ev.get("annual")
+    annual, f = None, None
+    if old_amt and old_annual:
+        f = old_annual / old_amt
+    elif len(ev.get("basis") or []) >= 2:    # частоту беремо з інтервалу між минулими ex-датами
+        try:
+            ds = sorted(dt.date.fromisoformat(x) for x in ev["basis"])
+            gaps = sorted((b - a).days for a, b in zip(ds, ds[1:]))
+            f = 365 / gaps[len(gaps) // 2]
+        except Exception:
+            f = None
+    if f and 0.9 <= f <= 12.5 and abs(f - round(f)) < 0.2:
+        annual = amt * round(f)       # та сама частота виплат, що й раніше (раз на рік, квартал…); якщо частота невідома, прогноз на рік не вигадуємо
+    pc = lambda x: round(x / price * 100, 3) if (x and price) else None
+    base = {k: ev.get(k) for k in ("amount", "amountSource", "yield", "annual", "annualYield")}
+    ANNOUNCED_LOG[sym] = f"{best['ex']}: {lo}–{hi}" if hi else f"{best['ex']}: {amt}"
+    return {**ev, "base": base, "amount": round(amt, 4), "amountSource": "announced", "amountMin": lo, "amountMax": hi,
+            "announcedBy": best["ex"], "announcedUrl": best["url"], "announcedApprox": bool(r.get("approx")),
+            "annual": round(annual, 4) if annual else None, "yield": pc(amt), "yieldMin": pc(lo), "yieldMax": pc(hi),
+            "annualYield": round(annual / price * 100, 2) if (annual and price) else None}
+
+def fast_refresh(pol, where_for, ann_items, ann_failed, bdates, stale, today):
+    """Швидкий режим (кожні 30 хв): без Yahoo/Nasdaq/Massive. Бере події минулого повного запуску, оновлює
+    списки бірж, анонси та суми з анонсів. Файл не чіпає, якщо нічого не змінилося (щоб не плодити коміти)."""
+    path = P("site", "data.json")
+    try:
+        old = json.load(open(path))
+    except Exception:
+        print("Швидкий режим: немає site/data.json, потрібен повний запуск")
+        return False
+    events = []
+    for pe in old.get("events", []):
+        if pe.get("date", "") < today.isoformat():
+            continue
+        sym = pe["symbol"]
+        ev = revert_announced({k: v for k, v in pe.items() if k not in ("symbol", "yahoo", "exchanges", "announcements")})
+        bd = bdates.get(sym)
+        if ev.get("estimated") and bd and bd >= today.isoformat():
+            ev = {**ev, "date": bd, "estimated": False, "dateSource": "binance"}
+        ann = match_announcements(sym, ev["date"], ann_items)
+        ann += [x for x in pe.get("announcements", []) if x["ex"] in ann_failed and not any(x["ex"] == y["ex"] for y in ann)]
+        enrich_amounts(ann, sym, ev["date"], today)
+        if pick_announced(ann):      # ціну оновлюємо лише там, де є сума з анонсу, щоб % був свіжий
+            try:
+                p, _ = get_price(yf.Ticker(pe.get("yahoo") or sym), {})
+                if p:
+                    ev["price"] = float(p)
+            except Exception as e:
+                print("Швидкий режим: ціна", sym, "не оновилась:", str(e)[:60])
+        ev = apply_announced(ev, ann, sym)
+        events.append({"symbol": sym, "yahoo": pe.get("yahoo"), **ev, "exchanges": where_for(sym), "announcements": ann})
+    events.sort(key=lambda e: (e["date"], e["symbol"]))
+    core = {"events": events, "stale_exchanges": stale, "announcements_failed": ann_failed}
+    dump = lambda d: json.dumps(d, sort_keys=True, ensure_ascii=False)
+    if dump(core) == dump({k: old.get(k) for k in core}):
+        print("Швидкий режим: змін немає, файл не змінюю. Суми з анонсів:", ANNOUNCED_LOG or "немає")
+        return True
+    out = {**old, **core, "generated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+           "announce_diag": ANN_DIAG, "exchange_fields": FIELD_DIAG}
+    json.dump(out, open(path, "w"), ensure_ascii=False, indent=1)
+    print("Швидкий режим: файл оновлено, подій:", len(events), "| суми з анонсів:", ANNOUNCED_LOG or "немає")
+    return True
+
+
 def nasdaq_calendar(days=45):
     """Календар дивідендів Nasdaq (включно з ETF) — запасне джерело, коли Yahoo не дає ex-дату."""
     out, today = {}, dt.datetime.now(dt.timezone.utc).date()
@@ -641,6 +869,10 @@ def main():
         bdates = bstocks_dates(ann_items, today) if "Binance" not in skip else {}
     except Exception as e:
         print("Binance bStocks ПОМИЛКА:", repr(e)[:120]); bdates = {}
+    if FAST:
+        if fast_refresh(pol, where_for, ann_items, ann_failed, bdates, stale, today):
+            return
+        print("Швидкий режим неможливий, роблю повний запуск")
     nas_all = nasdaq_calendar(int(cfg.get("days_ahead", 45)))
     nas_all.update(massive_calendar(int(cfg.get("days_ahead", 45))))  # Massive має пріоритет над Nasdaq
     events, unmapped = [], []
@@ -689,10 +921,12 @@ def main():
             continue
         bd = bdates.get(sym)
         if ev and ev.get("estimated") and bd and bd >= today.isoformat():   # дата з анонсу Binance точніша за оцінку
-            ev = {**ev, "date": bd, "estimated": False, "dateSource": "binance", "basis": None}
+            ev = {**ev, "date": bd, "estimated": False, "dateSource": "binance"}
         ann = match_announcements(sym, ev["date"], ann_items)
         if sym in prev:   # біржа не відповіла цього разу, лишаємо анонси з минулого запуску
             ann += [x for x in prev[sym].get("announcements", []) if x["ex"] in ann_failed and not any(x["ex"] == y["ex"] for y in ann)]
+        enrich_amounts(ann, sym, ev["date"], today)
+        ev = apply_announced(ev, ann, sym)     # сума з анонсу біржі важливіша за торішню
         events.append({"symbol": sym, "yahoo": ysym, **ev, "exchanges": where_for(sym), "announcements": ann})
     if kept:
         print("Yahoo/Nasdaq збійнули, лишив минулі дані для:", ", ".join(kept))
@@ -728,7 +962,9 @@ def main():
            "kept_from_previous": kept, "diagnostics": diag, "announcements_failed": ann_failed, "announce_diag": ANN_DIAG,
            "exchange_fields": FIELD_DIAG}
     json.dump(out, open(P("site", "data.json"), "w"), ensure_ascii=False, indent=1)
-    print("Подій:", len(events))
+    print("Подій:", len(events), "| суми з анонсів:", ANNOUNCED_LOG or "немає")
+
+FAST = "--fast" in sys.argv or os.environ.get("MODE") == "fast"
 
 if __name__ == "__main__":
     main()

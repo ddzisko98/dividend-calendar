@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14 22:11 UTC",
+ "generated": "2026-12-15 13:00 UTC",
  "stale_exchanges": [],
  "policies": {
   "checked": "2026-12-13",
@@ -64,104 +64,6 @@
  },
  "events": [
   {
-   "symbol": "META",
-   "yahoo": "META",
-   "maybeEtf": false,
-   "estimated": false,
-   "basis": null,
-   "dateSource": "massive",
-   "date": "2026-12-14",
-   "name": "Meta Platforms, Inc.",
-   "currency": "USD",
-   "amount": 0.525,
-   "amountSource": "declared",
-   "annual": 2.1,
-   "price": 659.1400146484375,
-   "yield": 0.08,
-   "annualYield": 0.32,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "Bitget",
-     "pays": "yes"
-    },
-    {
-     "name": "Bybit",
-     "pays": "yes"
-    },
-    {
-     "name": "OKX",
-     "pays": "yes"
-    }
-   ],
-   "announcements": [
-    {
-     "ex": "Binance",
-     "title": "Binance Will Support the Cash Dividend Distribution of Meta Platforms, Inc. (META), iShares MSCI South Korea ETF (EWY), iShares MSCI Brazil ETF (EWZ), iShares MSCI Brazil Small-Cap ETF (EWZS), iShares",
-     "url": "https://www.binance.com/en/support/announcement/6aa342d0fc094247b161cb8624824485",
-     "ts": 0,
-     "kind": "bStocks"
-    },
-    {
-     "ex": "Bitget",
-     "title": "[Important] Bitget Announcement on Cash Dividend Settlement for METAUSDT Stock Perps latest_news",
-     "url": "https://www.bitget.com/en/support/articles/12560603902650",
-     "ts": 1796778005,
-     "kind": ""
-    }
-   ]
-  },
-  {
-   "symbol": "STRC",
-   "yahoo": "STRC",
-   "maybeEtf": false,
-   "estimated": false,
-   "basis": null,
-   "dateSource": "massive",
-   "date": "2026-12-14",
-   "name": "Strategy Inc - Variable Rate Se",
-   "currency": "USD",
-   "amount": 0.03,
-   "amountSource": "declared",
-   "annual": 12.0,
-   "price": 93.5199966430664,
-   "yield": 0.032,
-   "annualYield": 12.83,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "Bitget",
-     "pays": "yes"
-    },
-    {
-     "name": "OKX",
-     "pays": "yes"
-    }
-   ],
-   "announcements": [
-    {
-     "ex": "Bitget",
-     "title": "[Important] Bitget Announcement on Cash Dividend Settlement for STRCUSDT Stock Perps latest_news",
-     "url": "https://www.bitget.com/en/support/articles/12560603903086",
-     "ts": 1797233285,
-     "kind": ""
-    },
-    {
-     "ex": "Bitget",
-     "title": "[Important] Bitget Announcement on Cash Dividend Settlement for STRCUSDT Stock Perps latest_news",
-     "url": "https://www.bitget.com/en/support/articles/12560603903085",
-     "ts": 1797233275,
-     "kind": ""
-    }
-   ]
-  },
-  {
    "symbol": "ARTY",
    "yahoo": "ARTY",
    "maybeEtf": true,
@@ -193,6 +95,13 @@
     }
    ],
    "announcements": [
+    {
+     "ex": "Binance",
+     "title": "Updated Special Dividend Funding Amount of EWYUSDT, EWTUSDT and ARTYUSDT Perpetual Contracts Notice",
+     "url": "https://www.binance.com/en/support/announcement/a5c5119fe99245e08d5903f1a9e3073c",
+     "ts": 1797292842,
+     "kind": ""
+    },
     {
      "ex": "Binance",
      "title": "Notice of Updates on the Special Dividend Funding Amount of EWYUSDT, EWTUSDT and ARTYUSDT Perpetual Contracts",
@@ -294,6 +203,13 @@
      "url": "https://www.binance.com/en/support/announcement/6aa342d0fc094247b161cb8624824485",
      "ts": 0,
      "kind": "bStocks"
+    },
+    {
+     "ex": "Bitget",
+     "title": "[Important] Bitget Announcement on Cash Dividend Settlement for EWJUSDT Stock Perps latest_news",
+     "url": "https://www.bitget.com/en/support/articles/12560603903200",
+     "ts": 1797294445,
+     "kind": ""
     }
    ]
   },
@@ -335,6 +251,13 @@
    "announcements": [
     {
      "ex": "Binance",
+     "title": "Updated Special Dividend Funding Amount of EWYUSDT, EWTUSDT and ARTYUSDT Perpetual Contracts Notice",
+     "url": "https://www.binance.com/en/support/announcement/a5c5119fe99245e08d5903f1a9e3073c",
+     "ts": 1797292842,
+     "kind": ""
+    },
+    {
+     "ex": "Binance",
      "title": "Notice of Updates on the Special Dividend Funding Amount of EWYUSDT, EWTUSDT and ARTYUSDT Perpetual Contracts",
      "url": "https://www.binance.com/en/support/announcement/838676f930e840e5b8cb5ad4632dd30d",
      "ts": 0,
@@ -353,6 +276,13 @@
      "url": "https://www.binance.com/en/support/announcement/6aa342d0fc094247b161cb8624824485",
      "ts": 0,
      "kind": "bStocks"
+    },
+    {
+     "ex": "Bitget",
+     "title": "[Important] Bitget Announcement on Cash Dividend Settlement for EWTUSDT Stock Perps latest_news",
+     "url": "https://www.bitget.com/en/support/articles/12560603903195",
+     "ts": 1797294320,
+     "kind": ""
     }
    ]
   },
@@ -406,6 +336,13 @@
     }
    ],
    "announcements": [
+    {
+     "ex": "Binance",
+     "title": "Updated Special Dividend Funding Amount of EWYUSDT, EWTUSDT and ARTYUSDT Perpetual Contracts Notice",
+     "url": "https://www.binance.com/en/support/announcement/a5c5119fe99245e08d5903f1a9e3073c",
+     "ts": 1797292842,
+     "kind": ""
+    },
     {
      "ex": "Binance",
      "title": "Notice of Updates on the Special Dividend Funding Amount of EWYUSDT, EWTUSDT and ARTYUSDT Perpetual Contracts",
@@ -492,6 +429,13 @@
      "url": "https://www.binance.com/en/support/announcement/6aa342d0fc094247b161cb8624824485",
      "ts": 0,
      "kind": "bStocks"
+    },
+    {
+     "ex": "Bitget",
+     "title": "[Important] Bitget Announcement on Cash Dividend Settlement for EWZUSDT Stock Perps latest_news",
+     "url": "https://www.bitget.com/en/support/articles/12560603903197",
+     "ts": 1797294385,
+     "kind": ""
     }
    ]
   },
@@ -537,6 +481,13 @@
      "url": "https://www.binance.com/en/support/announcement/6aa342d0fc094247b161cb8624824485",
      "ts": 0,
      "kind": "bStocks"
+    },
+    {
+     "ex": "Bitget",
+     "title": "[Important] Bitget Announcement on Cash Dividend Settlement for EWZSUSDT Stock Perps latest_news",
+     "url": "https://www.bitget.com/en/support/articles/12560603903198",
+     "ts": 1797294405,
+     "kind": ""
     }
    ]
   },
@@ -582,6 +533,13 @@
      "url": "https://www.binance.com/en/support/announcement/6aa342d0fc094247b161cb8624824485",
      "ts": 0,
      "kind": "bStocks"
+    },
+    {
+     "ex": "Bitget",
+     "title": "[Important] Bitget Announcement on Cash Dividend Settlement for IWMUSDT Stock Perps latest_news",
+     "url": "https://www.bitget.com/en/support/articles/12560603903202",
+     "ts": 1797294530,
+     "kind": ""
     }
    ]
   },
@@ -619,15 +577,7 @@
      "pays": "yes"
     }
    ],
-   "announcements": [
-    {
-     "ex": "Bitget",
-     "title": "[Important] Bitget Announcement on Cash Dividend Settlement for GILDUSDT、MRKUSDT、STMUSDT Stock Perps latest_news",
-     "url": "https://www.bitget.com/en/support/articles/12560603902969",
-     "ts": 1797037205,
-     "kind": ""
-    }
-   ]
+   "announcements": []
   },
   {
    "symbol": "SOXX",
@@ -671,6 +621,13 @@
      "url": "https://www.binance.com/en/support/announcement/6aa342d0fc094247b161cb8624824485",
      "ts": 0,
      "kind": "bStocks"
+    },
+    {
+     "ex": "Bitget",
+     "title": "[Important] Bitget Announcement on Cash Dividend Settlement for SOXXUSDT Stock Perps latest_news",
+     "url": "https://www.bitget.com/en/support/articles/12560603903196",
+     "ts": 1797294355,
+     "kind": ""
     }
    ]
   },
@@ -704,15 +661,7 @@
      "pays": "yes"
     }
    ],
-   "announcements": [
-    {
-     "ex": "Bitget",
-     "title": "[Important] Bitget Announcement on Cash Dividend Settlement for GILDUSDT、MRKUSDT、STMUSDT Stock Perps latest_news",
-     "url": "https://www.bitget.com/en/support/articles/12560603902969",
-     "ts": 1797037205,
-     "kind": ""
-    }
-   ]
+   "announcements": []
   },
   {
    "symbol": "DIS",
@@ -748,15 +697,7 @@
      "pays": "yes"
     }
    ],
-   "announcements": [
-    {
-     "ex": "Bitget",
-     "title": "[Important] Bitget Announcement on Cash Dividend Settlement for DISUSDT Stock Perps latest_news",
-     "url": "https://www.bitget.com/en/support/articles/12560603902991",
-     "ts": 1797123605,
-     "kind": ""
-    }
-   ]
+   "announcements": []
   },
   {
    "symbol": "CRM",
@@ -799,13 +740,6 @@
      "url": "https://www.binance.com/en/support/announcement/6aa342d0fc094247b161cb8624824485",
      "ts": 0,
      "kind": "bStocks"
-    },
-    {
-     "ex": "Bitget",
-     "title": "[Important] Bitget Announcement on Cash Dividend Settlement for CRMUSDT Stock Perps latest_news",
-     "url": "https://www.bitget.com/en/support/articles/12560603903009",
-     "ts": 1797210005,
-     "kind": ""
     }
    ]
   },
@@ -2552,10 +2486,12 @@
    "код": "000000",
    "повідомлення": "None"
   },
+  "OKX:announcements-delistings": "напряму: HTTP Error 429: Too Many Requests | {\"msg\":\"Too Many Requests\",\"code\":\"50011\"}; проксі: HTT",
+  "OKX:trading-updates-us-aus": "напряму: HTTP Error 429: Too Many Requests | {\"msg\":\"Too Many Requests\",\"code\":\"50011\"}; проксі: HTT",
   "OKX категорії": {
    "announcements-new-listings": 80,
-   "announcements-delistings": 21,
-   "trading-updates-us-aus": 20,
+   "announcements-delistings": 20,
+   "trading-updates-us-aus": 0,
    "announcements-api": 8,
    "усі": 80
   }
@@ -2639,7 +2575,7 @@
    ],
    "маркер акції": {
     "None": 463,
-    "False": 187,
+    "False": 191,
     "True": 256
    }
   },
@@ -2693,6 +2629,11 @@
   }
  },
  "ann_meta": {
+  "https://www.binance.com/en/support/announcement/a5c5119fe99245e08d5903f1a9e3073c": {
+   "d": [
+    "2026-12-15"
+   ]
+  },
   "https://www.binance.com/en/support/announcement/838676f930e840e5b8cb5ad4632dd30d": {
    "d": [
     "2026-12-14"
@@ -2796,41 +2737,55 @@
     "2026-11-20"
    ]
   },
-  "https://www.bitget.com/en/support/articles/12560603903086": {
+  "https://www.bitget.com/en/support/articles/12560603903276": {
    "d": [
-    "2026-12-14",
+    "2026-12-15",
     "2026-12-16"
    ]
   },
-  "https://www.bitget.com/en/support/articles/12560603903085": {
+  "https://www.bitget.com/en/support/articles/12560603903203": {
    "d": [
-    "2026-12-14",
     "2026-12-15"
    ]
   },
-  "https://www.bitget.com/en/support/articles/12560603903009": {
+  "https://www.bitget.com/en/support/articles/12560603903202": {
    "d": [
-    "2026-12-14",
-    "2026-12-17"
-   ]
-  },
-  "https://www.bitget.com/en/support/articles/12560603902991": {
-   "d": [
-    "2026-12-13",
-    "2026-12-16"
-   ]
-  },
-  "https://www.bitget.com/en/support/articles/12560603902969": {
-   "d": [
-    "2026-12-12",
     "2026-12-15"
    ]
   },
-  "https://www.bitget.com/en/support/articles/12560603902650": {
+  "https://www.bitget.com/en/support/articles/12560603903201": {
    "d": [
-    "2026-12-09",
-    "2026-12-12",
-    "2026-12-14"
+    "2026-12-15"
+   ]
+  },
+  "https://www.bitget.com/en/support/articles/12560603903200": {
+   "d": [
+    "2026-12-15"
+   ]
+  },
+  "https://www.bitget.com/en/support/articles/12560603903199": {
+   "d": [
+    "2026-12-15"
+   ]
+  },
+  "https://www.bitget.com/en/support/articles/12560603903198": {
+   "d": [
+    "2026-12-15"
+   ]
+  },
+  "https://www.bitget.com/en/support/articles/12560603903197": {
+   "d": [
+    "2026-12-15"
+   ]
+  },
+  "https://www.bitget.com/en/support/articles/12560603903196": {
+   "d": [
+    "2026-12-15"
+   ]
+  },
+  "https://www.bitget.com/en/support/articles/12560603903195": {
+   "d": [
+    "2026-12-15"
    ]
   },
   "https://www.bitget.com/en/support/articles/12560603902997": {
@@ -2838,20 +2793,6 @@
     "2026-12-13",
     "2026-12-14",
     "2026-12-15"
-   ]
-  },
-  "https://www.bitget.com/en/support/articles/12560603902980": {
-   "d": [
-    "2026-12-12",
-    "2026-12-18",
-    "2026-12-19",
-    "2026-12-21",
-    "2026-12-24",
-    "2026-12-25",
-    "2026-12-28",
-    "2026-12-31",
-    "2027-01-01",
-    "2027-01-04"
    ]
   }
  }

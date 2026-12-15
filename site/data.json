@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15 13:00 UTC",
+ "generated": "2026-12-15 14:15 UTC",
  "stale_exchanges": [],
  "policies": {
   "checked": "2026-12-13",
@@ -68,21 +68,16 @@
    "yahoo": "ARTY",
    "maybeEtf": true,
    "estimated": false,
-   "basis": [
-    "2023-12-20",
-    "2024-06-11",
-    "2024-12-17",
-    "2026-06-15"
-   ],
-   "dateSource": "binance",
+   "basis": null,
+   "dateSource": "massive",
    "date": "2026-12-15",
    "name": "iShares Future AI & Tech ETF",
    "currency": "USD",
-   "amount": 0.043,
-   "amountSource": "estimate",
+   "amount": 7.47719,
+   "amountSource": "declared",
    "annual": null,
    "price": 58.040000915527344,
-   "yield": 0.074,
+   "yield": 12.883,
    "annualYield": null,
    "exchanges": [
     {
@@ -162,25 +157,60 @@
    "announcements": []
   },
   {
+   "symbol": "EIDO",
+   "yahoo": "EIDO",
+   "maybeEtf": true,
+   "estimated": false,
+   "basis": null,
+   "dateSource": "massive",
+   "date": "2026-12-15",
+   "name": "iShares MSCI Indonesia ETF",
+   "currency": "USD",
+   "amount": 0.225486,
+   "amountSource": "declared",
+   "annual": null,
+   "price": 10.15999984741211,
+   "yield": 2.219,
+   "annualYield": null,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
+    }
+   ],
+   "announcements": [
+    {
+     "ex": "Bitget",
+     "title": "[Important] Bitget Announcement on Cash Dividend Settlement for EIDOUSDT Stock Perps latest_news",
+     "url": "https://www.bitget.com/en/support/articles/12560603903201",
+     "ts": 1797294470,
+     "kind": ""
+    }
+   ]
+  },
+  {
    "symbol": "EWJ",
    "yahoo": "EWJ",
    "maybeEtf": true,
    "estimated": false,
-   "basis": [
-    "2024-12-17",
-    "2025-06-16",
-    "2025-12-16",
-    "2026-06-15"
-   ],
-   "dateSource": "binance",
+   "basis": null,
+   "dateSource": "massive",
    "date": "2026-12-15",
    "name": "iShares MSCI Japan Index Fund",
    "currency": "USD",
-   "amount": 0.501,
-   "amountSource": "estimate",
+   "amount": 0.348761,
+   "amountSource": "declared",
    "annual": null,
    "price": 86.36000061035156,
-   "yield": 0.58,
+   "yield": 0.404,
    "annualYield": null,
    "exchanges": [
     {
@@ -218,21 +248,16 @@
    "yahoo": "EWT",
    "maybeEtf": true,
    "estimated": false,
-   "basis": [
-    "2022-12-13",
-    "2023-12-20",
-    "2024-12-17",
-    "2025-12-16"
-   ],
-   "dateSource": "binance",
+   "basis": null,
+   "dateSource": "massive",
    "date": "2026-12-15",
    "name": "iShares MSCI Taiwan ETF",
    "currency": "USD",
-   "amount": 2.816,
-   "amountSource": "estimate",
+   "amount": 7.451998,
+   "amountSource": "declared",
    "annual": null,
    "price": 80.56999969482422,
-   "yield": 3.495,
+   "yield": 9.249,
    "annualYield": null,
    "exchanges": [
     {
@@ -253,7 +278,7 @@
      "ex": "Binance",
      "title": "Updated Special Dividend Funding Amount of EWYUSDT, EWTUSDT and ARTYUSDT Perpetual Contracts Notice",
      "url": "https://www.binance.com/en/support/announcement/a5c5119fe99245e08d5903f1a9e3073c",
-     "ts": 1797292842,
+     "ts": 0,
      "kind": ""
     },
     {
@@ -291,26 +316,21 @@
    "yahoo": "EWY",
    "maybeEtf": true,
    "estimated": false,
-   "basis": [
-    "2022-12-13",
-    "2023-12-20",
-    "2024-12-17",
-    "2025-12-16"
-   ],
-   "dateSource": "binance",
+   "basis": null,
+   "dateSource": "massive",
    "date": "2026-12-15",
    "name": "iShares MSCI South Korea ETF",
    "currency": "USD",
    "amount": 13.245,
    "amountSource": "announced",
-   "annual": 13.245,
+   "annual": null,
    "price": 139.47000122070312,
    "yield": 9.497,
-   "annualYield": 9.5,
+   "annualYield": null,
    "base": {
-    "amount": 2.037,
-    "amountSource": "estimate",
-    "yield": 1.461,
+    "amount": 16.081677,
+    "amountSource": "declared",
+    "yield": 11.531,
     "annual": null,
     "annualYield": null
    },
@@ -340,7 +360,7 @@
      "ex": "Binance",
      "title": "Updated Special Dividend Funding Amount of EWYUSDT, EWTUSDT and ARTYUSDT Perpetual Contracts Notice",
      "url": "https://www.binance.com/en/support/announcement/a5c5119fe99245e08d5903f1a9e3073c",
-     "ts": 1797292842,
+     "ts": 0,
      "kind": ""
     },
     {
@@ -365,13 +385,6 @@
      "kind": "bStocks"
     },
     {
-     "ex": "Bitget",
-     "title": "[Important] Bitget announcement on cash dividend settlement for EWYUSDT and other TradFi perpetual futures product_updates",
-     "url": "https://www.bitget.com/en/support/articles/12560603902997",
-     "ts": 1797136248,
-     "kind": ""
-    },
-    {
      "ex": "OKX",
      "title": "EWY: OKX to process the year-end distribution as a large cash dividend",
      "url": "https://www.okx.com/help/okx-to-process-the-ewy-year-end-distribution-as-a-large-cash-dividend-and-suspend-trading-in-affected-products",
@@ -392,21 +405,16 @@
    "yahoo": "EWZ",
    "maybeEtf": true,
    "estimated": false,
-   "basis": [
-    "2025-06-16",
-    "2025-12-16",
-    "2025-12-30",
-    "2026-06-15"
-   ],
-   "dateSource": "binance",
+   "basis": null,
+   "dateSource": "massive",
    "date": "2026-12-15",
    "name": "iShares MSCI Brazil ETF",
    "currency": "USD",
-   "amount": 0.331,
-   "amountSource": "estimate",
+   "amount": 0.968988,
+   "amountSource": "declared",
    "annual": 0.902,
    "price": 29.829999923706055,
-   "yield": 1.11,
+   "yield": 3.248,
    "annualYield": 3.02,
    "exchanges": [
     {
@@ -444,21 +452,16 @@
    "yahoo": "EWZS",
    "maybeEtf": true,
    "estimated": false,
-   "basis": [
-    "2025-06-16",
-    "2025-12-16",
-    "2025-12-30",
-    "2026-06-15"
-   ],
-   "dateSource": "binance",
+   "basis": null,
+   "dateSource": "massive",
    "date": "2026-12-15",
    "name": "iShares MSCI Brazil Small-Cap E",
    "currency": "USD",
-   "amount": 0.138,
-   "amountSource": "estimate",
+   "amount": 0.286769,
+   "amountSource": "declared",
    "annual": null,
    "price": 10.380000114440918,
-   "yield": 1.329,
+   "yield": 2.763,
    "annualYield": null,
    "exchanges": [
     {
@@ -496,21 +499,16 @@
    "yahoo": "IWM",
    "maybeEtf": true,
    "estimated": false,
-   "basis": [
-    "2025-12-16",
-    "2026-03-17",
-    "2026-06-15",
-    "2026-09-15"
-   ],
-   "dateSource": "binance",
+   "basis": null,
+   "dateSource": "massive",
    "date": "2026-12-15",
    "name": "iShares Russell 2000 Index Fund",
    "currency": "USD",
-   "amount": 0.75,
-   "amountSource": "estimate",
+   "amount": 1.054176,
+   "amountSource": "declared",
    "annual": 2.017,
    "price": 260.9200134277344,
-   "yield": 0.287,
+   "yield": 0.404,
    "annualYield": 0.77,
    "exchanges": [
     {
@@ -584,21 +582,16 @@
    "yahoo": "SOXX",
    "maybeEtf": true,
    "estimated": false,
-   "basis": [
-    "2025-12-16",
-    "2026-03-17",
-    "2026-06-15",
-    "2026-09-15"
-   ],
-   "dateSource": "binance",
+   "basis": null,
+   "dateSource": "massive",
    "date": "2026-12-15",
    "name": "iShares PHLX SOX Semiconductor ",
    "currency": "USD",
-   "amount": 0.108333,
-   "amountSource": "estimate",
+   "amount": 0.198086,
+   "amountSource": "declared",
    "annual": 3.135,
    "price": 129.36000061035156,
-   "yield": 0.084,
+   "yield": 0.153,
    "annualYield": 2.42,
    "exchanges": [
     {
@@ -658,6 +651,38 @@
     },
     {
      "name": "Bybit",
+     "pays": "yes"
+    }
+   ],
+   "announcements": []
+  },
+  {
+   "symbol": "STRC",
+   "yahoo": "STRC",
+   "maybeEtf": false,
+   "estimated": false,
+   "basis": null,
+   "dateSource": "massive",
+   "date": "2026-12-15",
+   "name": "Strategy Inc - Variable Rate Se",
+   "currency": "USD",
+   "amount": 0.04,
+   "amountSource": "declared",
+   "annual": 12.0,
+   "price": 93.5199966430664,
+   "yield": 0.043,
+   "annualYield": 12.83,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
      "pays": "yes"
     }
    ],
@@ -1486,7 +1511,7 @@
    "amount": 500.0,
    "amountSource": "estimate",
    "annual": 1350.0,
-   "price": 151600.0,
+   "price": 151400.0,
    "yield": 0.33,
    "annualYield": 0.89,
    "exchanges": [
@@ -1527,9 +1552,9 @@
    "amount": 2630.0,
    "amountSource": "estimate",
    "annual": 2630.0,
-   "price": 159600.0,
-   "yield": 1.648,
-   "annualYield": 1.65,
+   "price": 155900.0,
+   "yield": 1.687,
+   "annualYield": 1.69,
    "exchanges": [
     {
      "name": "Binance",
@@ -1641,9 +1666,9 @@
    "amount": 4601.0,
    "amountSource": "estimate",
    "annual": 18404.0,
-   "price": 175500.0,
-   "yield": 2.622,
-   "annualYield": 10.49,
+   "price": 171700.0,
+   "yield": 2.68,
+   "annualYield": 10.72,
    "exchanges": [
     {
      "name": "Binance",
@@ -1655,43 +1680,6 @@
     },
     {
      "name": "Bybit",
-     "pays": "yes"
-    },
-    {
-     "name": "OKX",
-     "pays": "yes"
-    }
-   ],
-   "announcements": []
-  },
-  {
-   "symbol": "EIDO",
-   "yahoo": "EIDO",
-   "maybeEtf": true,
-   "estimated": true,
-   "basis": [
-    "2025-06-16",
-    "2025-12-16",
-    "2025-12-30",
-    "2026-06-15"
-   ],
-   "dateSource": "estimate",
-   "date": "2026-12-30",
-   "name": "iShares MSCI Indonesia ETF",
-   "currency": "USD",
-   "amount": 0.228,
-   "amountSource": "estimate",
-   "annual": null,
-   "price": 10.15999984741211,
-   "yield": 2.244,
-   "annualYield": null,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "Bitget",
      "pays": "yes"
     },
     {
@@ -1891,19 +1879,14 @@
    "symbol": "ORCL",
    "yahoo": "ORCL",
    "maybeEtf": false,
-   "estimated": true,
-   "basis": [
-    "2026-01-09",
-    "2026-04-09",
-    "2026-07-10",
-    "2026-10-09"
-   ],
-   "dateSource": "estimate",
+   "estimated": false,
+   "basis": null,
+   "dateSource": "massive",
    "date": "2027-01-08",
    "name": "Oracle Corporation",
    "currency": "USD",
    "amount": 0.5,
-   "amountSource": "estimate",
+   "amountSource": "declared",
    "annual": 2.0,
    "price": 98.5999984741211,
    "yield": 0.507,
@@ -2135,6 +2118,88 @@
    "announcements": []
   },
   {
+   "symbol": "COST",
+   "yahoo": "COST",
+   "maybeEtf": false,
+   "estimated": true,
+   "basis": [
+    "2026-05-01",
+    "2026-07-24",
+    "2026-10-30",
+    "2026-11-24"
+   ],
+   "dateSource": "estimate",
+   "date": "2027-01-29",
+   "name": "Costco Wholesale Corporation",
+   "currency": "USD",
+   "amount": 30.0,
+   "amountSource": "estimate",
+   "annual": 5.88,
+   "price": 1036.56005859375,
+   "yield": 2.894,
+   "annualYield": 0.57,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "Bybit",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
+    }
+   ],
+   "announcements": []
+  },
+  {
+   "symbol": "TXN",
+   "yahoo": "TXN",
+   "maybeEtf": false,
+   "estimated": true,
+   "basis": [
+    "2026-01-30",
+    "2026-05-05",
+    "2026-07-31",
+    "2026-10-30"
+   ],
+   "dateSource": "estimate",
+   "date": "2027-01-29",
+   "name": "Texas Instruments Incorporated",
+   "currency": "USD",
+   "amount": 1.52,
+   "amountSource": "estimate",
+   "annual": 6.08,
+   "price": 261.8500061035156,
+   "yield": 0.58,
+   "annualYield": 2.32,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "Bybit",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
+    }
+   ],
+   "announcements": []
+  },
+  {
    "symbol": "AMGN",
    "yahoo": "AMGN",
    "maybeEtf": false,
@@ -2319,7 +2384,6 @@
   "COHR",
   "COIN",
   "COPPER",
-  "COST",
   "CRCL",
   "CRDO",
   "CRML",
@@ -2381,6 +2445,7 @@
   "MEDIATEK",
   "MEITUAN",
   "MELI",
+  "META",
   "MINIMAX",
   "MOONSHOT",
   "MP",
@@ -2445,7 +2510,6 @@
   "TSLA",
   "TTWO",
   "TWST",
-  "TXN",
   "UBER",
   "UNH",
   "UNITREE",
@@ -2472,7 +2536,7 @@
  ],
  "kept_from_previous": [],
  "diagnostics": {
-  "EWY": "price=139.47000122070312 ; nasdaq.symbol=None ; estimate=2026-12-16; історія виплат=['2022-12-13', '2023-12-20', '2024-12-17', '2025-12-16']"
+  "EWY": "price=139.47000122070312 ; massive date=2026-12-15"
  },
  "announcements_failed": [],
  "announce_diag": {
@@ -2486,12 +2550,10 @@
    "код": "000000",
    "повідомлення": "None"
   },
-  "OKX:announcements-delistings": "напряму: HTTP Error 429: Too Many Requests | {\"msg\":\"Too Many Requests\",\"code\":\"50011\"}; проксі: HTT",
-  "OKX:trading-updates-us-aus": "напряму: HTTP Error 429: Too Many Requests | {\"msg\":\"Too Many Requests\",\"code\":\"50011\"}; проксі: HTT",
   "OKX категорії": {
    "announcements-new-listings": 80,
-   "announcements-delistings": 20,
-   "trading-updates-us-aus": 0,
+   "announcements-delistings": 22,
+   "trading-updates-us-aus": 20,
    "announcements-api": 8,
    "усі": 80
   }
@@ -2785,13 +2847,6 @@
   },
   "https://www.bitget.com/en/support/articles/12560603903195": {
    "d": [
-    "2026-12-15"
-   ]
-  },
-  "https://www.bitget.com/en/support/articles/12560603902997": {
-   "d": [
-    "2026-12-13",
-    "2026-12-14",
     "2026-12-15"
    ]
   }

@@ -958,12 +958,15 @@ def yahoo_event(ysym, today, nas=None, trace=None, est_days=None):
         tr.append(f"nasdaq.amount={n3}")
         if n3 and n3.get("amount") and n3["date"] == d.isoformat():
             last, source = n3["amount"], "declared"
-    if not last:  # беремо останню виплату з історії
-        try:
-            hist = t.dividends
-            last = float(hist.iloc[-1]) if len(hist) else None
-        except Exception:
-            last = None
+    if not last:  # беремо останню виплату з історії (Yahoo іноді відмовляє, тому кілька спроб)
+        for attempt in range(3):
+            try:
+                hist = t.dividends
+                last = float(hist.iloc[-1]) if len(hist) else None
+                break
+            except Exception:
+                last = None
+                time.sleep(1.5 * (attempt + 1))
     annual = info.get("dividendRate") or info.get("trailingAnnualDividendRate") or (nas or {}).get("annual")
     basis = [x.isoformat() for x in hist_dates(t)[-4:]] if estimated else None
     return {"maybeEtf": bool(qt == "ETF" or info_failed), "estimated": estimated, "basis": basis, "dateSource": dsrc, "date": d.isoformat(), "name": info.get("shortName") or (nas or {}).get("name") or ysym,
@@ -1084,6 +1087,15 @@ def main():
         if not ev and failed and sym in prev and prev[sym].get("date", "") >= today.isoformat():
             ev = {k: v for k, v in prev[sym].items() if k not in ("symbol", "yahoo", "exchanges", "announcements")}
             kept.append(sym)
+        if ev and ev.get("amount") is None and sym in prev:
+            # Yahoo цього разу не дав суму (ліміти запитів): беремо з минулого запуску, щоб % не зникали з календаря
+            po = revert_announced({k: v for k, v in prev[sym].items() if k not in ("symbol", "yahoo", "exchanges", "announcements")})
+            if po.get("amount") is not None:
+                for k in ("amount", "amountSource", "annual", "yield", "annualYield"):
+                    ev[k] = po.get(k)
+                if ev.get("price") and po.get("amount"):
+                    ev["yield"] = round(po["amount"] / ev["price"] * 100, 3)
+                print("Суму для", sym, "взято з минулого запуску (Yahoo не відповів)")
         if not ev or (ev["yield"] or 0) < cfg.get("min_yield_percent", 1.0):
             continue
         bd = bdates.get(sym)
@@ -1133,6 +1145,9 @@ def main():
            "kept_from_previous": kept, "diagnostics": diag, "announcements_failed": ann_failed, "announce_diag": ANN_DIAG,
            "exchange_fields": FIELD_DIAG, "ann_meta": ANN_META}
     save_data(out)
+    noamt = [e["symbol"] for e in events if e.get("amount") is None]
+    if noamt:
+        print(f"УВАГА: {len(noamt)} подій без суми (Yahoo, ймовірно, обмежив запити):", ", ".join(noamt[:15]))
     print("Подій:", len(events), "| суми з анонсів:", ANNOUNCED_LOG or "немає")
 
 FAST = "--fast" in sys.argv or os.environ.get("MODE") == "fast"

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17 10:18 UTC",
+ "generated": "2026-12-17 16:54 UTC",
  "stale_exchanges": [],
  "policies": {
   "checked": "2026-12-13",
@@ -141,7 +141,22 @@
      "pays": "yes"
     }
    ],
-   "announcements": []
+   "announcements": [
+    {
+     "ex": "Bitget",
+     "title": "[Important] Bitget Announcement on Cash Dividend Settlement for STRCUSDT Stock Perps latest_news",
+     "url": "https://www.bitget.com/en/support/articles/12560603903619",
+     "ts": 1797515180,
+     "kind": ""
+    },
+    {
+     "ex": "Bitget",
+     "title": "[Important] Bitget Announcement on Cash Dividend Settlement for STRCUSDT Stock Perps latest_news",
+     "url": "https://www.bitget.com/en/support/articles/12560603903618",
+     "ts": 1797514805,
+     "kind": ""
+    }
+   ]
   },
   {
    "symbol": "SPY",
@@ -185,6 +200,13 @@
      "url": "https://www.binance.com/en/support/announcement/6aa342d0fc094247b161cb8624824485",
      "ts": 0,
      "kind": "bStocks"
+    },
+    {
+     "ex": "Bitget",
+     "title": "[Important] Bitget announces upcoming cash dividend settlements for SPYUSDT, QQQUSDT, and other TradFi perpetual futures product_updates",
+     "url": "https://www.bitget.com/en/support/articles/12560603903617",
+     "ts": 1797514638,
+     "kind": ""
     }
    ]
   },
@@ -374,7 +396,15 @@
      "pays": "yes"
     }
    ],
-   "announcements": []
+   "announcements": [
+    {
+     "ex": "Bitget",
+     "title": "[Important] Bitget announces upcoming cash dividend settlements for SPYUSDT, QQQUSDT, and other TradFi perpetual futures product_updates",
+     "url": "https://www.bitget.com/en/support/articles/12560603903617",
+     "ts": 1797514638,
+     "kind": ""
+    }
+   ]
   },
   {
    "symbol": "SMH",
@@ -2132,7 +2162,7 @@
     "upperFundingRate"
    ],
    "маркер акції": {
-    "None": 461,
+    "None": 460,
     "False": 193,
     "True": 257
    }
@@ -2288,6 +2318,19 @@
     "2026-11-20"
    ]
   },
+  "https://www.bitget.com/en/support/articles/12560603903619": {
+   "d": [
+    "2026-12-17",
+    "2026-12-19",
+    "2026-12-21"
+   ]
+  },
+  "https://www.bitget.com/en/support/articles/12560603903618": {
+   "d": [
+    "2026-12-17",
+    "2026-12-18"
+   ]
+  },
   "https://www.bitget.com/en/support/articles/12560603903327": {
    "d": [
     "2026-12-16",
@@ -2331,14 +2374,14 @@
     "2026-12-15"
    ]
   },
-  "https://www.bitget.com/en/support/articles/12560603903197": {
+  "https://www.bitget.com/en/support/articles/12560603903617": {
    "d": [
-    "2026-12-15"
-   ]
-  },
-  "https://www.bitget.com/en/support/articles/12560603903196": {
-   "d": [
-    "2026-12-15"
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-19",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23"
    ]
   }
  }

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17 22:27 UTC",
+ "generated": "2026-12-18 00:58 UTC",
  "stale_exchanges": [],
  "policies": {
   "checked": "2026-12-13",
@@ -64,133 +64,6 @@
  },
  "events": [
   {
-   "symbol": "CRM",
-   "yahoo": "CRM",
-   "maybeEtf": false,
-   "estimated": false,
-   "basis": null,
-   "dateSource": "massive",
-   "date": "2026-12-17",
-   "name": "Salesforce, Inc.",
-   "currency": "USD",
-   "amount": 0.44,
-   "amountSource": "declared",
-   "annual": 1.76,
-   "price": 159.24000549316406,
-   "yield": 0.276,
-   "annualYield": 1.11,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "Bitget",
-     "pays": "yes"
-    },
-    {
-     "name": "Bybit",
-     "pays": "yes"
-    },
-    {
-     "name": "OKX",
-     "pays": "yes"
-    }
-   ],
-   "announcements": [
-    {
-     "ex": "Binance",
-     "title": "Binance Will Support the Cash Dividend Distribution of Meta Platforms, Inc. (META), iShares MSCI South Korea ETF (EWY), iShares MSCI Brazil ETF (EWZ), iShares MSCI Brazil Small-Cap ETF (EWZS), iShares",
-     "url": "https://www.binance.com/en/support/announcement/6aa342d0fc094247b161cb8624824485",
-     "ts": 0,
-     "kind": "bStocks"
-    }
-   ]
-  },
-  {
-   "symbol": "STRC",
-   "yahoo": "STRC",
-   "maybeEtf": false,
-   "estimated": false,
-   "basis": null,
-   "dateSource": "massive",
-   "date": "2026-12-17",
-   "name": "Strategy Inc - Variable Rate Se",
-   "currency": "USD",
-   "amount": 0.03,
-   "amountSource": "declared",
-   "annual": 12.0,
-   "price": 94.44999694824219,
-   "yield": 0.032,
-   "annualYield": 12.71,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "Bitget",
-     "pays": "yes"
-    },
-    {
-     "name": "Bybit",
-     "pays": "yes"
-    },
-    {
-     "name": "OKX",
-     "pays": "yes"
-    }
-   ],
-   "announcements": [
-    {
-     "ex": "Bitget",
-     "title": "[Important] Bitget Announcement on Cash Dividend Settlement for STRCUSDT Stock Perps latest_news",
-     "url": "https://www.bitget.com/en/support/articles/12560603903619",
-     "ts": 1797515180,
-     "kind": ""
-    },
-    {
-     "ex": "Bitget",
-     "title": "[Important] Bitget Announcement on Cash Dividend Settlement for STRCUSDT Stock Perps latest_news",
-     "url": "https://www.bitget.com/en/support/articles/12560603903618",
-     "ts": 1797514805,
-     "kind": ""
-    }
-   ]
-  },
-  {
-   "symbol": "URNM",
-   "yahoo": "URNM",
-   "maybeEtf": true,
-   "estimated": false,
-   "basis": null,
-   "dateSource": "massive",
-   "date": "2026-12-17",
-   "name": "Sprott Uranium Miners ETF",
-   "currency": "USD",
-   "amount": 0.0003,
-   "amountSource": "declared",
-   "annual": null,
-   "price": 38.40999984741211,
-   "yield": 0.001,
-   "annualYield": null,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "Bitget",
-     "pays": "yes"
-    },
-    {
-     "name": "OKX",
-     "pays": "yes"
-    }
-   ],
-   "announcements": []
-  },
-  {
    "symbol": "SPY",
    "yahoo": "SPY",
    "maybeEtf": true,
@@ -232,6 +105,13 @@
      "url": "https://www.binance.com/en/support/announcement/6aa342d0fc094247b161cb8624824485",
      "ts": 0,
      "kind": "bStocks"
+    },
+    {
+     "ex": "Bitget",
+     "title": "[Important] Bitget Announcement on Cash Dividend Settlement for SPYUSDT Stock Perps latest_news",
+     "url": "https://www.bitget.com/en/support/articles/12560603903622",
+     "ts": 1797552430,
+     "kind": ""
     },
     {
      "ex": "Bitget",
@@ -2271,6 +2151,11 @@
     "2026-11-20"
    ]
   },
+  "https://www.bitget.com/en/support/articles/12560603903622": {
+   "d": [
+    "2026-12-18"
+   ]
+  },
   "https://www.bitget.com/en/support/articles/12560603903619": {
    "d": [
     "2026-12-17",
@@ -2318,11 +2203,6 @@
    ]
   },
   "https://www.bitget.com/en/support/articles/12560603903199": {
-   "d": [
-    "2026-12-15"
-   ]
-  },
-  "https://www.bitget.com/en/support/articles/12560603903198": {
    "d": [
     "2026-12-15"
    ]

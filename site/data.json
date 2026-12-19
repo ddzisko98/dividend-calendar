@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19 01:38 UTC",
+ "generated": "2026-12-19 14:02 UTC",
  "stale_exchanges": [],
  "policies": {
   "checked": "2026-12-13",
@@ -1939,9 +1939,10 @@
    "код": "000000",
    "повідомлення": "None"
   },
+  "OKX:announcements-delistings": "напряму: HTTP Error 429: Too Many Requests | {\"msg\":\"Too Many Requests\",\"code\":\"50011\"}; проксі: HTT",
   "OKX категорії": {
    "announcements-new-listings": 80,
-   "announcements-delistings": 22,
+   "announcements-delistings": 20,
    "trading-updates-us-aus": 20,
    "announcements-api": 8,
    "усі": 80
@@ -2025,8 +2026,8 @@
     "upperFundingRate"
    ],
    "маркер акції": {
-    "None": 460,
-    "False": 193,
+    "None": 458,
+    "False": 190,
     "True": 257
    }
   },
@@ -2233,11 +2234,6 @@
    ]
   },
   "https://www.bitget.com/en/support/articles/12560603903202": {
-   "d": [
-    "2026-12-15"
-   ]
-  },
-  "https://www.bitget.com/en/support/articles/12560603903201": {
    "d": [
     "2026-12-15"
    ]

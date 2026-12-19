@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18 13:17 UTC",
+ "generated": "2026-12-19 01:38 UTC",
  "stale_exchanges": [],
  "policies": {
   "checked": "2026-12-13",
@@ -63,148 +63,6 @@
   }
  },
  "events": [
-  {
-   "symbol": "SPY",
-   "yahoo": "SPY",
-   "maybeEtf": true,
-   "estimated": false,
-   "basis": null,
-   "dateSource": "massive",
-   "date": "2026-12-18",
-   "name": "State Street SPDR S&P 500 ETF T",
-   "currency": "USD",
-   "amount": 2.336525,
-   "amountSource": "declared",
-   "annual": 5.662,
-   "price": 719.1400146484375,
-   "yield": 0.325,
-   "annualYield": 0.79,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "Bitget",
-     "pays": "yes"
-    },
-    {
-     "name": "OKX",
-     "pays": "yes"
-    }
-   ],
-   "announcements": [
-    {
-     "ex": "Binance",
-     "title": "Binance Will Support the Cash Dividend Distribution of Meta Platforms, Inc. (META), iShares MSCI South Korea ETF (EWY), iShares MSCI Brazil ETF (EWZ), iShares MSCI Brazil Small-Cap ETF (EWZS), iShares",
-     "url": "https://www.binance.com/en/support/announcement/6aa342d0fc094247b161cb8624824485",
-     "ts": 0,
-     "kind": "bStocks"
-    },
-    {
-     "ex": "Bitget",
-     "title": "[Important] Bitget Announcement on Cash Dividend Settlement for SPYUSDT Stock Perps latest_news",
-     "url": "https://www.bitget.com/en/support/articles/12560603903622",
-     "ts": 1797552430,
-     "kind": ""
-    },
-    {
-     "ex": "Bitget",
-     "title": "[Important] Bitget announces upcoming cash dividend settlements for SPYUSDT, QQQUSDT, and other TradFi perpetual futures product_updates",
-     "url": "https://www.bitget.com/en/support/articles/12560603903617",
-     "ts": 1797514638,
-     "kind": ""
-    }
-   ]
-  },
-  {
-   "symbol": "STRC",
-   "yahoo": "STRC",
-   "maybeEtf": false,
-   "estimated": false,
-   "basis": null,
-   "dateSource": "massive",
-   "date": "2026-12-18",
-   "name": "Strategy Inc - Variable Rate Se",
-   "currency": "USD",
-   "amount": 0.09,
-   "amountSource": "declared",
-   "annual": 12.0,
-   "price": 94.44999694824219,
-   "yield": 0.095,
-   "annualYield": 12.71,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "Bitget",
-     "pays": "yes"
-    },
-    {
-     "name": "Bybit",
-     "pays": "yes"
-    },
-    {
-     "name": "OKX",
-     "pays": "yes"
-    }
-   ],
-   "announcements": [
-    {
-     "ex": "Bitget",
-     "title": "[Important] Bitget Announcement on Cash Dividend Settlement for STRCUSDT Stock Perps latest_news",
-     "url": "https://www.bitget.com/en/support/articles/12560603903619",
-     "ts": 1797515180,
-     "kind": ""
-    },
-    {
-     "ex": "Bitget",
-     "title": "[Important] Bitget Announcement on Cash Dividend Settlement for STRCUSDT Stock Perps latest_news",
-     "url": "https://www.bitget.com/en/support/articles/12560603903618",
-     "ts": 1797514805,
-     "kind": ""
-    }
-   ]
-  },
-  {
-   "symbol": "URNM",
-   "yahoo": "URNM",
-   "maybeEtf": true,
-   "estimated": true,
-   "basis": [
-    "2021-12-28",
-    "2023-12-14",
-    "2024-12-12",
-    "2025-12-18"
-   ],
-   "dateSource": "estimate",
-   "date": "2026-12-18",
-   "name": "Sprott Uranium Miners ETF",
-   "currency": "USD",
-   "amount": 1.743,
-   "amountSource": "estimate",
-   "annual": null,
-   "price": 38.40999984741211,
-   "yield": 4.538,
-   "annualYield": null,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "Bitget",
-     "pays": "yes"
-    },
-    {
-     "name": "OKX",
-     "pays": "yes"
-    }
-   ],
-   "announcements": []
-  },
   {
    "symbol": "AVGO",
    "yahoo": "AVGO",
@@ -464,6 +322,13 @@
      "url": "https://www.binance.com/en/support/announcement/496e3e0bfa5f4ea6b88ab4c739ca801b",
      "ts": 0,
      "kind": "bStocks"
+    },
+    {
+     "ex": "Bitget",
+     "title": "[Important] Bitget Announcement on Cash Dividend Settlement for STRCUSDT、GFSUSDT、VSTUSDT Stock Perps latest_news",
+     "url": "https://www.bitget.com/en/support/articles/12560603903757",
+     "ts": 1797642005,
+     "kind": ""
     }
    ]
   },
@@ -2325,6 +2190,12 @@
     "2026-11-20"
    ]
   },
+  "https://www.bitget.com/en/support/articles/12560603903757": {
+   "d": [
+    "2026-12-19",
+    "2026-12-22"
+   ]
+  },
   "https://www.bitget.com/en/support/articles/12560603903622": {
    "d": [
     "2026-12-18"
@@ -2367,11 +2238,6 @@
    ]
   },
   "https://www.bitget.com/en/support/articles/12560603903201": {
-   "d": [
-    "2026-12-15"
-   ]
-  },
-  "https://www.bitget.com/en/support/articles/12560603903200": {
    "d": [
     "2026-12-15"
    ]

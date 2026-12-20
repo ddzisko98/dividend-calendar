@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19 14:02 UTC",
+ "generated": "2026-12-20 06:08 UTC",
  "stale_exchanges": [],
  "policies": {
   "checked": "2026-12-13",
@@ -469,7 +469,15 @@
      "pays": "yes"
     }
    ],
-   "announcements": []
+   "announcements": [
+    {
+     "ex": "Bitget",
+     "title": "[Important] Bitget Announcement on Cash Dividend Settlement for STRCUSDT、STXSTOCKUSDT、DHRUSDT、PBRUSDT、MDTUSDT Stock Perps latest_news",
+     "url": "https://www.bitget.com/en/support/articles/12560603903774",
+     "ts": 1797728405,
+     "kind": ""
+    }
+   ]
   },
   {
    "symbol": "SOXL",
@@ -1939,10 +1947,9 @@
    "код": "000000",
    "повідомлення": "None"
   },
-  "OKX:announcements-delistings": "напряму: HTTP Error 429: Too Many Requests | {\"msg\":\"Too Many Requests\",\"code\":\"50011\"}; проксі: HTT",
   "OKX категорії": {
    "announcements-new-listings": 80,
-   "announcements-delistings": 20,
+   "announcements-delistings": 22,
    "trading-updates-us-aus": 20,
    "announcements-api": 8,
    "усі": 80
@@ -2191,6 +2198,12 @@
     "2026-11-20"
    ]
   },
+  "https://www.bitget.com/en/support/articles/12560603903774": {
+   "d": [
+    "2026-12-20",
+    "2026-12-23"
+   ]
+  },
   "https://www.bitget.com/en/support/articles/12560603903757": {
    "d": [
     "2026-12-19",
@@ -2229,11 +2242,6 @@
    ]
   },
   "https://www.bitget.com/en/support/articles/12560603903203": {
-   "d": [
-    "2026-12-15"
-   ]
-  },
-  "https://www.bitget.com/en/support/articles/12560603903202": {
    "d": [
     "2026-12-15"
    ]

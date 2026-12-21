@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20 06:08 UTC",
+ "generated": "2026-12-21 00:42 UTC",
  "stale_exchanges": [],
  "policies": {
   "checked": "2026-12-13",
@@ -76,8 +76,8 @@
    "amount": 0.72,
    "amountSource": "declared",
    "annual": 2.88,
-   "price": 389.04998779296875,
-   "yield": 0.185,
+   "price": 391.04998779296875,
+   "yield": 0.184,
    "annualYield": 0.74,
    "exchanges": [
     {
@@ -132,8 +132,8 @@
    "amount": 1.05,
    "amountSource": "estimate",
    "annual": 1.05,
-   "price": 83.58000183105469,
-   "yield": 1.256,
+   "price": 83.63999938964844,
+   "yield": 1.255,
    "annualYield": 1.26,
    "exchanges": [
     {
@@ -169,9 +169,9 @@
    "amount": 0.751,
    "amountSource": "estimate",
    "annual": 1.77,
-   "price": 667.3900146484375,
-   "yield": 0.113,
-   "annualYield": 0.27,
+   "price": 677.9000244140625,
+   "yield": 0.111,
+   "annualYield": 0.26,
    "exchanges": [
     {
      "name": "Binance",
@@ -221,8 +221,8 @@
    "amount": 1.105,
    "amountSource": "estimate",
    "annual": null,
-   "price": 468.2799987792969,
-   "yield": 0.236,
+   "price": 470.6099853515625,
+   "yield": 0.235,
    "annualYield": null,
    "exchanges": [
     {
@@ -249,6 +249,71 @@
    ]
   },
   {
+   "symbol": "STRC",
+   "yahoo": "STRC",
+   "maybeEtf": false,
+   "estimated": false,
+   "basis": null,
+   "dateSource": "massive",
+   "date": "2026-12-21",
+   "name": "Strategy Inc - Variable Rate Se",
+   "currency": "USD",
+   "amount": 0.03,
+   "amountSource": "declared",
+   "annual": 12.0,
+   "price": 95.08000183105469,
+   "yield": 0.032,
+   "annualYield": 12.62,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "Bybit",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
+    }
+   ],
+   "announcements": [
+    {
+     "ex": "Bitget",
+     "title": "[Important] Bitget Announcement on Cash Dividend Settlement for STRCUSDT、STXSTOCKUSDT、DHRUSDT、PBRUSDT、MDTUSDT Stock Perps latest_news",
+     "url": "https://www.bitget.com/en/support/articles/12560603903774",
+     "ts": 1797728405,
+     "kind": ""
+    },
+    {
+     "ex": "Bitget",
+     "title": "[Important] Bitget Announcement on Cash Dividend Settlement for STRCUSDT、GFSUSDT、VSTUSDT Stock Perps latest_news",
+     "url": "https://www.bitget.com/en/support/articles/12560603903757",
+     "ts": 1797642005,
+     "kind": ""
+    },
+    {
+     "ex": "Bitget",
+     "title": "[Important] Bitget Announcement on Cash Dividend Settlement for STRCUSDT Stock Perps latest_news",
+     "url": "https://www.bitget.com/en/support/articles/12560603903619",
+     "ts": 1797515180,
+     "kind": ""
+    },
+    {
+     "ex": "Bitget",
+     "title": "[Important] Bitget Announcement on Cash Dividend Settlement for STRCUSDT Stock Perps latest_news",
+     "url": "https://www.bitget.com/en/support/articles/12560603903618",
+     "ts": 1797514805,
+     "kind": ""
+    }
+   ]
+  },
+  {
    "symbol": "GDX",
    "yahoo": "GDX",
    "maybeEtf": true,
@@ -266,8 +331,8 @@
    "amount": 0.633,
    "amountSource": "estimate",
    "annual": null,
-   "price": 77.26000213623047,
-   "yield": 0.819,
+   "price": 77.06999969482422,
+   "yield": 0.821,
    "annualYield": null,
    "exchanges": [
     {
@@ -424,8 +489,8 @@
    "amount": 0.0057,
    "amountSource": "estimate",
    "annual": null,
-   "price": 7.03000020980835,
-   "yield": 0.081,
+   "price": 6.489999771118164,
+   "yield": 0.088,
    "annualYield": null,
    "exchanges": [
     {
@@ -456,9 +521,9 @@
    "amount": 0.72,
    "amountSource": "declared",
    "annual": 2.88,
-   "price": 93.38999938964844,
-   "yield": 0.771,
-   "annualYield": 3.08,
+   "price": 93.20999908447266,
+   "yield": 0.772,
+   "annualYield": 3.09,
    "exchanges": [
     {
      "name": "Binance",
@@ -497,8 +562,8 @@
    "amount": 0.093,
    "amountSource": "estimate",
    "annual": null,
-   "price": 45.099998474121094,
-   "yield": 0.206,
+   "price": 45.27000045776367,
+   "yield": 0.205,
    "annualYield": null,
    "exchanges": [
     {
@@ -534,8 +599,8 @@
    "amount": 0.436,
    "amountSource": "estimate",
    "annual": null,
-   "price": 32.290000915527344,
-   "yield": 1.35,
+   "price": 32.470001220703125,
+   "yield": 1.343,
    "annualYield": null,
    "exchanges": [
     {
@@ -571,8 +636,8 @@
    "amount": 0.473,
    "amountSource": "estimate",
    "annual": null,
-   "price": 41.349998474121094,
-   "yield": 1.144,
+   "price": 39.459999084472656,
+   "yield": 1.199,
    "annualYield": null,
    "exchanges": [
     {
@@ -616,8 +681,8 @@
    "amount": 0.351,
    "amountSource": "estimate",
    "annual": null,
-   "price": 28.600000381469727,
-   "yield": 1.227,
+   "price": 28.709999084472656,
+   "yield": 1.223,
    "annualYield": null,
    "exchanges": [
     {
@@ -653,8 +718,8 @@
    "amount": 0.156,
    "amountSource": "estimate",
    "annual": null,
-   "price": 51.5099983215332,
-   "yield": 0.303,
+   "price": 53.880001068115234,
+   "yield": 0.29,
    "annualYield": null,
    "exchanges": [
     {
@@ -698,8 +763,8 @@
    "amount": 0.071,
    "amountSource": "estimate",
    "annual": null,
-   "price": 9.130000114440918,
-   "yield": 0.778,
+   "price": 9.949999809265137,
+   "yield": 0.714,
    "annualYield": null,
    "exchanges": [
     {
@@ -735,8 +800,8 @@
    "amount": 0.473,
    "amountSource": "estimate",
    "annual": null,
-   "price": 52.290000915527344,
-   "yield": 0.905,
+   "price": 51.189998626708984,
+   "yield": 0.924,
    "annualYield": null,
    "exchanges": [
     {
@@ -768,8 +833,8 @@
    "amount": 0.227,
    "amountSource": "estimate",
    "annual": null,
-   "price": 39.150001525878906,
-   "yield": 0.58,
+   "price": 39.04999923706055,
+   "yield": 0.581,
    "annualYield": null,
    "exchanges": [
     {
@@ -801,9 +866,9 @@
    "amount": 500.0,
    "amountSource": "estimate",
    "annual": 1350.0,
-   "price": 161700.0,
-   "yield": 0.309,
-   "annualYield": 0.83,
+   "price": 178700.0,
+   "yield": 0.28,
+   "annualYield": 0.76,
    "exchanges": [
     {
      "name": "Binance",
@@ -837,8 +902,8 @@
    "amount": 0.15,
    "amountSource": "declared",
    "annual": 0.6,
-   "price": 859.8099975585938,
-   "yield": 0.017,
+   "price": 806.3699951171875,
+   "yield": 0.019,
    "annualYield": 0.07,
    "exchanges": [
     {
@@ -878,9 +943,9 @@
    "amount": 2630.0,
    "amountSource": "estimate",
    "annual": 2630.0,
-   "price": 150900.0,
-   "yield": 1.743,
-   "annualYield": 1.74,
+   "price": 154500.0,
+   "yield": 1.702,
+   "annualYield": 1.7,
    "exchanges": [
     {
      "name": "Binance",
@@ -918,8 +983,8 @@
    "amount": 0.846,
    "amountSource": "estimate",
    "annual": null,
-   "price": 4.980000019073486,
-   "yield": 16.988,
+   "price": 4.730000019073486,
+   "yield": 17.886,
    "annualYield": null,
    "exchanges": [
     {
@@ -955,9 +1020,9 @@
    "amount": 4601.0,
    "amountSource": "estimate",
    "annual": 18404.0,
-   "price": 178100.0,
-   "yield": 2.583,
-   "annualYield": 10.33,
+   "price": 179200.0,
+   "yield": 2.568,
+   "annualYield": 10.27,
    "exchanges": [
     {
      "name": "Binance",
@@ -996,8 +1061,8 @@
    "amount": 0.032,
    "amountSource": "estimate",
    "annual": null,
-   "price": 12.210000038146973,
-   "yield": 0.262,
+   "price": 12.100000381469727,
+   "yield": 0.264,
    "annualYield": null,
    "exchanges": [
     {
@@ -1028,9 +1093,9 @@
    "amount": 0.42,
    "amountSource": "declared",
    "annual": 1.68,
-   "price": 125.22000122070312,
-   "yield": 0.335,
-   "annualYield": 1.34,
+   "price": 130.97000122070312,
+   "yield": 0.321,
+   "annualYield": 1.28,
    "exchanges": [
     {
      "name": "Binance",
@@ -1064,9 +1129,9 @@
    "amount": 1.65,
    "amountSource": "declared",
    "annual": 6.6,
-   "price": 300.8999938964844,
-   "yield": 0.548,
-   "annualYield": 2.19,
+   "price": 304.2300109863281,
+   "yield": 0.542,
+   "annualYield": 2.17,
    "exchanges": [
     {
      "name": "Binance",
@@ -1100,7 +1165,7 @@
    "amount": 0.06,
    "amountSource": "declared",
    "annual": 0.24,
-   "price": 176.69000244140625,
+   "price": 175.1999969482422,
    "yield": 0.034,
    "annualYield": 0.14,
    "exchanges": [
@@ -1136,9 +1201,9 @@
    "amount": 0.5,
    "amountSource": "declared",
    "annual": 2.0,
-   "price": 120.01000213623047,
-   "yield": 0.417,
-   "annualYield": 1.67,
+   "price": 120.45999908447266,
+   "yield": 0.415,
+   "annualYield": 1.66,
    "exchanges": [
     {
      "name": "Binance",
@@ -1172,9 +1237,9 @@
    "amount": 1.0,
    "amountSource": "declared",
    "annual": 4.0,
-   "price": 805.2000122070312,
-   "yield": 0.124,
-   "annualYield": 0.5,
+   "price": 817.6599731445312,
+   "yield": 0.122,
+   "annualYield": 0.49,
    "exchanges": [
     {
      "name": "Binance",
@@ -1208,9 +1273,9 @@
    "amount": 1.71,
    "amountSource": "declared",
    "annual": 6.84,
-   "price": 213.97999572753906,
-   "yield": 0.799,
-   "annualYield": 3.2,
+   "price": 222.14999389648438,
+   "yield": 0.77,
+   "annualYield": 3.08,
    "exchanges": [
     {
      "name": "Binance",
@@ -1240,8 +1305,8 @@
    "amount": 1.82,
    "amountSource": "declared",
    "annual": 6.92,
-   "price": 284.8800048828125,
-   "yield": 0.639,
+   "price": 285.1700134277344,
+   "yield": 0.638,
    "annualYield": 2.43,
    "exchanges": [
     {
@@ -1276,9 +1341,9 @@
    "amount": 0.63,
    "amountSource": "declared",
    "annual": 2.52,
-   "price": 349.760009765625,
-   "yield": 0.18,
-   "annualYield": 0.72,
+   "price": 354.25,
+   "yield": 0.178,
+   "annualYield": 0.71,
    "exchanges": [
     {
      "name": "Binance",
@@ -1312,9 +1377,9 @@
    "amount": 0.53,
    "amountSource": "declared",
    "annual": 2.12,
-   "price": 94.25,
-   "yield": 0.562,
-   "annualYield": 2.25,
+   "price": 95.19999694824219,
+   "yield": 0.557,
+   "annualYield": 2.23,
    "exchanges": [
     {
      "name": "Binance",
@@ -1340,8 +1405,8 @@
    "amount": 1.63,
    "amountSource": "declared",
    "annual": 6.52,
-   "price": 569.6400146484375,
-   "yield": 0.286,
+   "price": 571.1099853515625,
+   "yield": 0.285,
    "annualYield": 1.14,
    "exchanges": [
     {
@@ -1368,9 +1433,9 @@
    "amount": 0.43,
    "amountSource": "declared",
    "annual": 1.72,
-   "price": 26.010000228881836,
-   "yield": 1.653,
-   "annualYield": 6.61,
+   "price": 25.790000915527344,
+   "yield": 1.667,
+   "annualYield": 6.67,
    "exchanges": [
     {
      "name": "Binance",
@@ -1409,9 +1474,9 @@
    "amount": 30.0,
    "amountSource": "estimate",
    "annual": 5.88,
-   "price": 1019.7000122070312,
-   "yield": 2.942,
-   "annualYield": 0.58,
+   "price": 1041.02001953125,
+   "yield": 2.882,
+   "annualYield": 0.56,
    "exchanges": [
     {
      "name": "Binance",
@@ -1450,9 +1515,50 @@
    "amount": 1.52,
    "amountSource": "estimate",
    "annual": 6.08,
-   "price": 290.8800048828125,
-   "yield": 0.523,
-   "annualYield": 2.09,
+   "price": 299.8999938964844,
+   "yield": 0.507,
+   "annualYield": 2.03,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "Bybit",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
+    }
+   ],
+   "announcements": []
+  },
+  {
+   "symbol": "BX",
+   "yahoo": "BX",
+   "maybeEtf": false,
+   "estimated": true,
+   "basis": [
+    "2026-02-09",
+    "2026-05-04",
+    "2026-08-03",
+    "2026-11-02"
+   ],
+   "dateSource": "estimate",
+   "date": "2027-02-02",
+   "name": "Blackstone Inc.",
+   "currency": "USD",
+   "amount": 1.12,
+   "amountSource": "estimate",
+   "annual": 5.06,
+   "price": 113.66999816894531,
+   "yield": 0.985,
+   "annualYield": 4.45,
    "exchanges": [
     {
      "name": "Binance",
@@ -1486,9 +1592,9 @@
    "amount": 2.52,
    "amountSource": "last",
    "annual": 10.56,
-   "price": 471.95001220703125,
-   "yield": 0.534,
-   "annualYield": 2.24,
+   "price": 475.5400085449219,
+   "yield": 0.53,
+   "annualYield": 2.22,
    "exchanges": [
     {
      "name": "Binance",
@@ -1522,9 +1628,9 @@
    "amount": 1.73,
    "amountSource": "last",
    "annual": 7.96,
-   "price": 1325.0,
-   "yield": 0.131,
-   "annualYield": 0.6,
+   "price": 1315.0,
+   "yield": 0.132,
+   "annualYield": 0.61,
    "exchanges": [
     {
      "name": "Binance",
@@ -1558,9 +1664,9 @@
    "amount": 0.98,
    "amountSource": "last",
    "annual": 3.92,
-   "price": 439.20001220703125,
-   "yield": 0.223,
-   "annualYield": 0.89,
+   "price": 452.1499938964844,
+   "yield": 0.217,
+   "annualYield": 0.87,
    "exchanges": [
     {
      "name": "Binance",
@@ -1594,8 +1700,8 @@
    "amount": 0.53,
    "amountSource": "last",
    "annual": 2.12,
-   "price": 326.57000732421875,
-   "yield": 0.162,
+   "price": 328.260009765625,
+   "yield": 0.161,
    "annualYield": 0.65,
    "exchanges": [
     {
@@ -1630,9 +1736,9 @@
    "amount": 1.06,
    "amountSource": "last",
    "annual": 4.03,
-   "price": 357.07000732421875,
-   "yield": 0.297,
-   "annualYield": 1.13,
+   "price": 355.05999755859375,
+   "yield": 0.299,
+   "annualYield": 1.14,
    "exchanges": [
     {
      "name": "Binance",
@@ -1666,9 +1772,9 @@
    "amount": 0.09,
    "amountSource": "last",
    "annual": 0.36,
-   "price": 46.47999954223633,
-   "yield": 0.194,
-   "annualYield": 0.77,
+   "price": 47.06999969482422,
+   "yield": 0.191,
+   "annualYield": 0.76,
    "exchanges": [
     {
      "name": "Binance",
@@ -1698,9 +1804,9 @@
    "amount": 1.0,
    "amountSource": "last",
    "annual": 2.0,
-   "price": 126.37000274658203,
-   "yield": 0.791,
-   "annualYield": 1.58,
+   "price": 129.1199951171875,
+   "yield": 0.774,
+   "annualYield": 1.55,
    "exchanges": [
     {
      "name": "Binance",
@@ -1754,7 +1860,6 @@
   "BRKB",
   "BSP",
   "BWET",
-  "BX",
   "BYD",
   "BZ",
   "CBRS",
@@ -1896,6 +2001,7 @@
   "SONY",
   "SOXX",
   "SPCX",
+  "SPY",
   "STXX",
   "TEAM",
   "TEM",
@@ -1907,6 +2013,7 @@
   "UBER",
   "UNH",
   "UNITREE",
+  "URNM",
   "USAR",
   "USDBRL",
   "USDEX",
@@ -1929,11 +2036,12 @@
   "ZS"
  ],
  "kept_from_previous": [
+  "VST",
   "XBI",
   "XLE"
  ],
  "diagnostics": {
-  "EWY": "price=128.77999877929688 ; nasdaq.symbol=None ; estimate=None; історія виплат=['2023-12-20', '2024-12-17', '2025-12-16', '2026-12-15']"
+  "EWY": "price=125.37999725341797 ; nasdaq.symbol=None ; estimate=None; історія виплат=['2023-12-20', '2024-12-17', '2025-12-16', '2026-12-15']"
  },
  "announcements_failed": [],
  "announce_diag": {

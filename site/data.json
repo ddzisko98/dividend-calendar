@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21 00:42 UTC",
+ "generated": "2026-12-21 11:05 UTC",
  "stale_exchanges": [],
  "policies": {
   "checked": "2026-12-13",
@@ -152,25 +152,48 @@
    "announcements": []
   },
   {
+   "symbol": "GDX",
+   "yahoo": "GDX",
+   "maybeEtf": true,
+   "estimated": false,
+   "basis": null,
+   "dateSource": "massive",
+   "date": "2026-12-21",
+   "name": "VanEck Gold Miners ETF",
+   "currency": "USD",
+   "amount": 0.8077,
+   "amountSource": "declared",
+   "annual": null,
+   "price": 77.06999969482422,
+   "yield": 1.048,
+   "annualYield": null,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    }
+   ],
+   "announcements": []
+  },
+  {
    "symbol": "QQQ",
    "yahoo": "QQQ",
    "maybeEtf": true,
    "estimated": false,
-   "basis": [
-    "2025-12-22",
-    "2026-03-23",
-    "2026-06-22",
-    "2026-09-21"
-   ],
-   "dateSource": "binance",
+   "basis": null,
+   "dateSource": "massive",
    "date": "2026-12-21",
    "name": "Invesco QQQ Trust, Series 1",
    "currency": "USD",
-   "amount": 0.751,
-   "amountSource": "estimate",
+   "amount": 1.18121,
+   "amountSource": "declared",
    "annual": 1.77,
    "price": 677.9000244140625,
-   "yield": 0.111,
+   "yield": 0.174,
    "annualYield": 0.26,
    "exchanges": [
     {
@@ -208,21 +231,16 @@
    "yahoo": "SMH",
    "maybeEtf": true,
    "estimated": false,
-   "basis": [
-    "2022-12-19",
-    "2023-12-18",
-    "2024-12-23",
-    "2025-12-22"
-   ],
-   "dateSource": "binance",
+   "basis": null,
+   "dateSource": "massive",
    "date": "2026-12-21",
    "name": "VanEck Semiconductor ETF",
    "currency": "USD",
-   "amount": 1.105,
-   "amountSource": "estimate",
+   "amount": 1.2419,
+   "amountSource": "declared",
    "annual": null,
    "price": 470.6099853515625,
-   "yield": 0.235,
+   "yield": 0.264,
    "annualYield": null,
    "exchanges": [
     {
@@ -314,26 +332,21 @@
    ]
   },
   {
-   "symbol": "GDX",
-   "yahoo": "GDX",
+   "symbol": "XLE",
+   "yahoo": "XLE",
    "maybeEtf": true,
-   "estimated": true,
-   "basis": [
-    "2022-12-19",
-    "2023-12-18",
-    "2024-12-23",
-    "2025-12-22"
-   ],
-   "dateSource": "estimate",
-   "date": "2026-12-22",
-   "name": "VanEck Gold Miners ETF",
+   "estimated": false,
+   "basis": null,
+   "dateSource": "massive",
+   "date": "2026-12-21",
+   "name": "State Street Energy Select Sect",
    "currency": "USD",
-   "amount": 0.633,
-   "amountSource": "estimate",
-   "annual": null,
-   "price": 77.06999969482422,
-   "yield": 0.821,
-   "annualYield": null,
+   "amount": 0.398053,
+   "amountSource": "declared",
+   "annual": 2.16,
+   "price": 60.04999923706055,
+   "yield": 0.663,
+   "annualYield": 3.6,
    "exchanges": [
     {
      "name": "Binance",
@@ -341,6 +354,10 @@
     },
     {
      "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
      "pays": "yes"
     }
    ],
@@ -359,9 +376,9 @@
    "amount": 0.231,
    "amountSource": "declared",
    "annual": 0.92,
-   "price": 135.5,
-   "yield": 0.17,
-   "annualYield": 0.68,
+   "price": 139.86000061035156,
+   "yield": 0.165,
+   "annualYield": 0.66,
    "exchanges": [
     {
      "name": "Binance",
@@ -415,46 +432,9 @@
    "amount": 0.138,
    "amountSource": "estimate",
    "annual": null,
-   "price": 160.52000427246094,
-   "yield": 0.086,
+   "price": 158.42999267578125,
+   "yield": 0.087,
    "annualYield": null,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "Bitget",
-     "pays": "yes"
-    },
-    {
-     "name": "OKX",
-     "pays": "yes"
-    }
-   ],
-   "announcements": []
-  },
-  {
-   "symbol": "XLE",
-   "yahoo": "XLE",
-   "maybeEtf": true,
-   "estimated": true,
-   "basis": [
-    "2025-12-22",
-    "2026-03-23",
-    "2026-06-22",
-    "2026-09-21"
-   ],
-   "dateSource": "estimate",
-   "date": "2026-12-22",
-   "name": "State Street Energy Select Sect",
-   "currency": "USD",
-   "amount": 0.38,
-   "amountSource": "estimate",
-   "annual": 2.16,
-   "price": 57.189998626708984,
-   "yield": 0.664,
-   "annualYield": 3.78,
    "exchanges": [
     {
      "name": "Binance",
@@ -866,9 +846,9 @@
    "amount": 500.0,
    "amountSource": "estimate",
    "annual": 1350.0,
-   "price": 178700.0,
-   "yield": 0.28,
-   "annualYield": 0.76,
+   "price": 168600.0,
+   "yield": 0.297,
+   "annualYield": 0.8,
    "exchanges": [
     {
      "name": "Binance",
@@ -943,9 +923,9 @@
    "amount": 2630.0,
    "amountSource": "estimate",
    "annual": 2630.0,
-   "price": 154500.0,
-   "yield": 1.702,
-   "annualYield": 1.7,
+   "price": 156600.0,
+   "yield": 1.679,
+   "annualYield": 1.68,
    "exchanges": [
     {
      "name": "Binance",
@@ -1020,9 +1000,9 @@
    "amount": 4601.0,
    "amountSource": "estimate",
    "annual": 18404.0,
-   "price": 179200.0,
-   "yield": 2.568,
-   "annualYield": 10.27,
+   "price": 185600.0,
+   "yield": 2.479,
+   "annualYield": 9.92,
    "exchanges": [
     {
      "name": "Binance",
@@ -2035,11 +2015,7 @@
   "ZM",
   "ZS"
  ],
- "kept_from_previous": [
-  "VST",
-  "XBI",
-  "XLE"
- ],
+ "kept_from_previous": [],
  "diagnostics": {
   "EWY": "price=125.37999725341797 ; nasdaq.symbol=None ; estimate=None; історія виплат=['2023-12-20', '2024-12-17', '2025-12-16', '2026-12-15']"
  },
@@ -2190,7 +2166,7 @@
     "posLmtAmt"
    ],
    "маркер акції": {
-    "True": 259,
+    "True": 261,
     "False": 297
    }
   }
@@ -2347,11 +2323,6 @@
    "d": [
     "2026-12-15",
     "2026-12-16"
-   ]
-  },
-  "https://www.bitget.com/en/support/articles/12560603903203": {
-   "d": [
-    "2026-12-15"
    ]
   },
   "https://www.bitget.com/en/support/articles/12560603903617": {

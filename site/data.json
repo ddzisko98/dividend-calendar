@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21 11:05 UTC",
+ "generated": "2026-12-21 17:09 UTC",
  "stale_exchanges": [],
  "policies": {
   "checked": "2026-12-13",
@@ -2019,7 +2019,9 @@
  "diagnostics": {
   "EWY": "price=125.37999725341797 ; nasdaq.symbol=None ; estimate=None; історія виплат=['2023-12-20', '2024-12-17', '2025-12-16', '2026-12-15']"
  },
- "announcements_failed": [],
+ "announcements_failed": [
+  "Bybit"
+ ],
  "announce_diag": {
   "Binance:49": {
    "статей": 100,
@@ -2274,12 +2276,6 @@
     "2026-09-28",
     "2026-11-05",
     "2026-11-06"
-   ]
-  },
-  "https://announcements.bybit.com/en-US/article/rwa-earn-introduces-jpe-access-sbi-s-japan-high-dividend-equity-strategy--artae4e5d515b50/": {
-   "d": [
-    "2026-11-09",
-    "2026-11-20"
    ]
   },
   "https://www.bitget.com/en/support/articles/12560603903774": {

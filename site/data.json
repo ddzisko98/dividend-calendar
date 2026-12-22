@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22 06:34 UTC",
+ "generated": "2026-12-22 10:41 UTC",
  "stale_exchanges": [],
  "policies": {
   "checked": "2026-12-13",
@@ -100,6 +100,20 @@
    "announcements": [
     {
      "ex": "Bitget",
+     "title": "[Important] Bitget Announcement on Cash Dividend Settlement for STRCUSDT Stock Perps latest_news",
+     "url": "https://www.bitget.com/en/support/articles/12560603904036",
+     "ts": 1797935150,
+     "kind": ""
+    },
+    {
+     "ex": "Bitget",
+     "title": "[Important] Bitget Announcement on Cash Dividend Settlement for STRCUSDT Stock Perps latest_news",
+     "url": "https://www.bitget.com/en/support/articles/12560603904035",
+     "ts": 1797935135,
+     "kind": ""
+    },
+    {
+     "ex": "Bitget",
      "title": "[Important] Bitget Announcement on Cash Dividend Settlement for STRCUSDT、STXSTOCKUSDT、DHRUSDT、PBRUSDT、MDTUSDT Stock Perps latest_news",
      "url": "https://www.bitget.com/en/support/articles/12560603903774",
      "ts": 1797728405,
@@ -110,13 +124,6 @@
      "title": "[Important] Bitget Announcement on Cash Dividend Settlement for STRCUSDT、GFSUSDT、VSTUSDT Stock Perps latest_news",
      "url": "https://www.bitget.com/en/support/articles/12560603903757",
      "ts": 1797642005,
-     "kind": ""
-    },
-    {
-     "ex": "Bitget",
-     "title": "[Important] Bitget Announcement on Cash Dividend Settlement for STRCUSDT Stock Perps latest_news",
-     "url": "https://www.bitget.com/en/support/articles/12560603903619",
-     "ts": 1797515180,
      "kind": ""
     }
    ]
@@ -129,14 +136,14 @@
    "basis": null,
    "dateSource": "massive",
    "date": "2026-12-22",
-   "name": "VST",
+   "name": "Vistra Corp.",
    "currency": "USD",
    "amount": 0.231,
    "amountSource": "declared",
-   "annual": null,
+   "annual": 0.92,
    "price": 148.89999389648438,
    "yield": 0.155,
-   "annualYield": null,
+   "annualYield": 0.62,
    "exchanges": [
     {
      "name": "Binance",
@@ -484,6 +491,39 @@
    "announcements": []
   },
   {
+   "symbol": "TZA",
+   "yahoo": "TZA",
+   "maybeEtf": true,
+   "estimated": true,
+   "basis": [
+    "2025-12-23",
+    "2026-03-24",
+    "2026-06-23",
+    "2026-09-22"
+   ],
+   "dateSource": "estimate",
+   "date": "2026-12-23",
+   "name": "Direxion Small Cap Bear 3X ETF",
+   "currency": "USD",
+   "amount": 0.473,
+   "amountSource": "estimate",
+   "annual": null,
+   "price": 50.77000045776367,
+   "yield": 0.932,
+   "annualYield": null,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    }
+   ],
+   "announcements": []
+  },
+  {
    "symbol": "TBT",
    "yahoo": "TBT",
    "maybeEtf": true,
@@ -534,8 +574,8 @@
    "amount": 500.0,
    "amountSource": "estimate",
    "annual": 1350.0,
-   "price": 167500.0,
-   "yield": 0.299,
+   "price": 167600.0,
+   "yield": 0.298,
    "annualYield": 0.81,
    "exchanges": [
     {
@@ -591,7 +631,15 @@
      "pays": "yes"
     }
    ],
-   "announcements": []
+   "announcements": [
+    {
+     "ex": "Bitget",
+     "title": "[Important] Bitget Announcement on Cash Dividend Settlement for MUUSDT Stock Perps latest_news",
+     "url": "https://www.bitget.com/en/support/articles/12560603904032",
+     "ts": 1797935025,
+     "kind": ""
+    }
+   ]
   },
   {
    "symbol": "NAVER",
@@ -611,9 +659,9 @@
    "amount": 2630.0,
    "amountSource": "estimate",
    "annual": 2630.0,
-   "price": 156200.0,
-   "yield": 1.684,
-   "annualYield": 1.68,
+   "price": 155800.0,
+   "yield": 1.688,
+   "annualYield": 1.69,
    "exchanges": [
     {
      "name": "Binance",
@@ -688,9 +736,9 @@
    "amount": 4601.0,
    "amountSource": "estimate",
    "annual": 18404.0,
-   "price": 180300.0,
-   "yield": 2.552,
-   "annualYield": 10.21,
+   "price": 178900.0,
+   "yield": 2.572,
+   "annualYield": 10.29,
    "exchanges": [
     {
      "name": "Binance",
@@ -1145,6 +1193,47 @@
    "price": 1030.56005859375,
    "yield": 2.911,
    "annualYield": 0.57,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "Bybit",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
+    }
+   ],
+   "announcements": []
+  },
+  {
+   "symbol": "TXN",
+   "yahoo": "TXN",
+   "maybeEtf": false,
+   "estimated": true,
+   "basis": [
+    "2026-01-30",
+    "2026-05-05",
+    "2026-07-31",
+    "2026-10-30"
+   ],
+   "dateSource": "estimate",
+   "date": "2027-01-29",
+   "name": "Texas Instruments Incorporated",
+   "currency": "USD",
+   "amount": 1.52,
+   "amountSource": "estimate",
+   "annual": 6.08,
+   "price": 299.0299987792969,
+   "yield": 0.508,
+   "annualYield": 2.03,
    "exchanges": [
     {
      "name": "Binance",
@@ -1682,8 +1771,6 @@
   "TSMC",
   "TTWO",
   "TWST",
-  "TXN",
-  "TZA",
   "UBER",
   "UNH",
   "UNITREE",
@@ -1727,11 +1814,24 @@
    "код": "000000",
    "повідомлення": "None"
   },
+  "OKX:announcements-trading-updates": "напряму: HTTP Error 429: Too Many Requests | {\"msg\":\"Too Many Requests\",\"code\":\"50011\"}; проксі: HTT",
+  "OKX:announcements-deposit-withdrawal-suspension-resumption": "напряму: HTTP Error 429: Too Many Requests | {\"msg\":\"Too Many Requests\",\"code\":\"50011\"}; проксі: HTT",
+  "OKX:announcements-web3": "напряму: HTTP Error 429: Too Many Requests | {\"msg\":\"Too Many Requests\",\"code\":\"50011\"}; проксі: HTT",
+  "OKX:announcements-earn-and-loan": "напряму: HTTP Error 429: Too Many Requests | {\"msg\":\"Too Many Requests\",\"code\":\"50011\"}; проксі: HTT",
+  "OKX:announcements-others": "напряму: HTTP Error 429: Too Many Requests | {\"msg\":\"Too Many Requests\",\"code\":\"50011\"}; проксі: HTT",
   "OKX категорії": {
    "announcements-new-listings": 80,
    "announcements-delistings": 22,
-   "trading-updates-us-aus": 20,
-   "announcements-api": 8,
+   "latest-events": 70,
+   "announcements-trading-updates": 20,
+   "announcements-deposit-withdrawal-suspension-resumption": 0,
+   "announcements-p2p-trading": 80,
+   "announcements-web3": 20,
+   "announcements-earn-and-loan": 0,
+   "announcements-jumpstart": 10,
+   "announcements-api": 11,
+   "announcements-okb-buy-back-burn": 11,
+   "announcements-others": 40,
    "усі": 80
   }
  },
@@ -1978,6 +2078,103 @@
     "2026-11-20"
    ]
   },
+  "https://www.okx.com/help/notice-on-the-handling-of-samsung-electronics-year-end-cash-dividend-event": {
+   "d": [
+    "2017-01-01",
+    "2026-11-22",
+    "2026-12-22",
+    "2026-12-31"
+   ]
+  },
+  "https://www.okx.com/help/ewy-corporate-action-update-post-only-phase": {
+   "d": [
+    "2017-01-01",
+    "2026-11-25",
+    "2026-12-15"
+   ]
+  },
+  "https://www.okx.com/help/ewt-corporate-action-update-post-only-phase": {
+   "d": [
+    "2017-01-01",
+    "2026-12-15"
+   ]
+  },
+  "https://www.okx.com/help/okx-to-process-the-ewt-year-end-distribution-as-a-large-cash-dividend-and-suspend-trading-in-affected-products": {
+   "d": [
+    "2017-01-01",
+    "2026-12-14",
+    "2026-12-15"
+   ]
+  },
+  "https://www.okx.com/help/okx-to-process-the-ewy-year-end-distribution-as-a-large-cash-dividend-and-suspend-trading-in-affected-products": {
+   "d": [
+    "2017-01-01",
+    "2026-12-14",
+    "2026-12-15"
+   ]
+  },
+  "https://www.okx.com/help/cyph-corporate-action-update-post-only-phase": {
+   "d": [
+    "2017-01-01",
+    "2026-12-08",
+    "2026-12-11"
+   ]
+  },
+  "https://www.okx.com/help/snxx-corporate-action-update-post-only-phase": {
+   "d": [
+    "2017-01-01",
+    "2026-11-25",
+    "2026-12-08"
+   ]
+  },
+  "https://www.okx.com/help/tradfi-small-cash-dividend-event-handling-for-perp-and-xperp": {
+   "d": [
+    "2017-01-01",
+    "2026-11-30",
+    "2026-12-02",
+    "2026-12-07"
+   ]
+  },
+  "https://www.bitget.com/en/support/articles/12560603904036": {
+   "d": [
+    "2026-12-22",
+    "2026-12-25",
+    "2026-12-28"
+   ]
+  },
+  "https://www.bitget.com/en/support/articles/12560603904035": {
+   "d": [
+    "2026-12-22",
+    "2026-12-24"
+   ]
+  },
+  "https://www.bitget.com/en/support/articles/12560603904034": {
+   "d": [
+    "2026-12-22",
+    "2026-12-25",
+    "2026-12-28"
+   ]
+  },
+  "https://www.bitget.com/en/support/articles/12560603904033": {
+   "d": [
+    "2026-12-22",
+    "2026-12-25",
+    "2026-12-28"
+   ]
+  },
+  "https://www.bitget.com/en/support/articles/12560603904032": {
+   "d": [
+    "2026-12-22",
+    "2026-12-25",
+    "2026-12-28"
+   ]
+  },
+  "https://www.bitget.com/en/support/articles/12560603904031": {
+   "d": [
+    "2026-12-22",
+    "2026-12-23"
+   ]
+  },
   "https://www.bitget.com/en/support/articles/12560603903774": {
    "d": [
     "2026-12-20",
@@ -1988,37 +2185,6 @@
    "d": [
     "2026-12-19",
     "2026-12-22"
-   ]
-  },
-  "https://www.bitget.com/en/support/articles/12560603903622": {
-   "d": [
-    "2026-12-18"
-   ]
-  },
-  "https://www.bitget.com/en/support/articles/12560603903619": {
-   "d": [
-    "2026-12-17",
-    "2026-12-19",
-    "2026-12-21"
-   ]
-  },
-  "https://www.bitget.com/en/support/articles/12560603903618": {
-   "d": [
-    "2026-12-17",
-    "2026-12-18"
-   ]
-  },
-  "https://www.bitget.com/en/support/articles/12560603903327": {
-   "d": [
-    "2026-12-16",
-    "2026-12-19",
-    "2026-12-21"
-   ]
-  },
-  "https://www.bitget.com/en/support/articles/12560603903276": {
-   "d": [
-    "2026-12-15",
-    "2026-12-16"
    ]
   }
  }

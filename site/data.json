@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21 21:22 UTC",
+ "generated": "2026-12-22 02:56 UTC",
  "stale_exchanges": [],
  "policies": {
   "checked": "2026-12-13",
@@ -64,216 +64,13 @@
  },
  "events": [
   {
-   "symbol": "AVGO",
-   "yahoo": "AVGO",
-   "maybeEtf": false,
-   "estimated": false,
-   "basis": null,
-   "dateSource": "massive",
-   "date": "2026-12-21",
-   "name": "Broadcom Inc.",
-   "currency": "USD",
-   "amount": 0.72,
-   "amountSource": "declared",
-   "annual": 2.88,
-   "price": 399.7900085449219,
-   "yield": 0.18,
-   "annualYield": 0.72,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "Bitget",
-     "pays": "yes"
-    },
-    {
-     "name": "Bybit",
-     "pays": "yes"
-    },
-    {
-     "name": "OKX",
-     "pays": "yes"
-    }
-   ],
-   "announcements": [
-    {
-     "ex": "Binance",
-     "title": "Binance Will Support the Cash Dividend Distribution of Invesco QQQ Trust (QQQ), VanEck Semiconductor ETF (SMH), Broadcom Inc. (AVGO), Vistra Corp. (VST), Seagate Technology Holdings plc (STX), ProShar",
-     "url": "https://www.binance.com/en/support/announcement/496e3e0bfa5f4ea6b88ab4c739ca801b",
-     "ts": 0,
-     "kind": "bStocks"
-    },
-    {
-     "ex": "Bitget",
-     "title": "[Important] Bitget Announcement on Cash Dividend Settlement for AVGOUSDT Stock Perps latest_news",
-     "url": "https://www.bitget.com/en/support/articles/12560603903327",
-     "ts": 1797382805,
-     "kind": ""
-    }
-   ]
-  },
-  {
-   "symbol": "BABA",
-   "yahoo": "BABA",
-   "maybeEtf": false,
-   "estimated": true,
-   "basis": [
-    "2023-12-20",
-    "2024-06-13",
-    "2025-06-12",
-    "2026-06-11"
-   ],
-   "dateSource": "estimate",
-   "date": "2026-12-21",
-   "name": "Alibaba Group Holding Limited",
-   "currency": "USD",
-   "amount": 1.05,
-   "amountSource": "estimate",
-   "annual": 1.05,
-   "price": 84.72000122070312,
-   "yield": 1.239,
-   "annualYield": 1.24,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "Bitget",
-     "pays": "yes"
-    },
-    {
-     "name": "Bybit",
-     "pays": "yes"
-    }
-   ],
-   "announcements": []
-  },
-  {
-   "symbol": "GDX",
-   "yahoo": "GDX",
-   "maybeEtf": true,
-   "estimated": false,
-   "basis": null,
-   "dateSource": "massive",
-   "date": "2026-12-21",
-   "name": "VanEck Gold Miners ETF",
-   "currency": "USD",
-   "amount": 0.8077,
-   "amountSource": "declared",
-   "annual": null,
-   "price": 76.47000122070312,
-   "yield": 1.056,
-   "annualYield": null,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "Bitget",
-     "pays": "yes"
-    }
-   ],
-   "announcements": []
-  },
-  {
-   "symbol": "QQQ",
-   "yahoo": "QQQ",
-   "maybeEtf": true,
-   "estimated": false,
-   "basis": null,
-   "dateSource": "massive",
-   "date": "2026-12-21",
-   "name": "Invesco QQQ Trust, Series 1",
-   "currency": "USD",
-   "amount": 1.18121,
-   "amountSource": "declared",
-   "annual": 1.77,
-   "price": 677.989990234375,
-   "yield": 0.174,
-   "annualYield": 0.26,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "Bitget",
-     "pays": "yes"
-    },
-    {
-     "name": "OKX",
-     "pays": "yes"
-    }
-   ],
-   "announcements": [
-    {
-     "ex": "Binance",
-     "title": "Binance Will Support the Cash Dividend Distribution of Invesco QQQ Trust (QQQ), VanEck Semiconductor ETF (SMH), Broadcom Inc. (AVGO), Vistra Corp. (VST), Seagate Technology Holdings plc (STX), ProShar",
-     "url": "https://www.binance.com/en/support/announcement/496e3e0bfa5f4ea6b88ab4c739ca801b",
-     "ts": 0,
-     "kind": "bStocks"
-    },
-    {
-     "ex": "Bitget",
-     "title": "[Important] Bitget announces upcoming cash dividend settlements for SPYUSDT, QQQUSDT, and other TradFi perpetual futures product_updates",
-     "url": "https://www.bitget.com/en/support/articles/12560603903617",
-     "ts": 1797514638,
-     "kind": ""
-    }
-   ]
-  },
-  {
-   "symbol": "SMH",
-   "yahoo": "SMH",
-   "maybeEtf": true,
-   "estimated": false,
-   "basis": null,
-   "dateSource": "massive",
-   "date": "2026-12-21",
-   "name": "VanEck Semiconductor ETF",
-   "currency": "USD",
-   "amount": 1.2419,
-   "amountSource": "declared",
-   "annual": null,
-   "price": 465.92999267578125,
-   "yield": 0.267,
-   "annualYield": null,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "Bitget",
-     "pays": "yes"
-    },
-    {
-     "name": "OKX",
-     "pays": "yes"
-    }
-   ],
-   "announcements": [
-    {
-     "ex": "Binance",
-     "title": "Binance Will Support the Cash Dividend Distribution of Invesco QQQ Trust (QQQ), VanEck Semiconductor ETF (SMH), Broadcom Inc. (AVGO), Vistra Corp. (VST), Seagate Technology Holdings plc (STX), ProShar",
-     "url": "https://www.binance.com/en/support/announcement/496e3e0bfa5f4ea6b88ab4c739ca801b",
-     "ts": 0,
-     "kind": "bStocks"
-    }
-   ]
-  },
-  {
    "symbol": "STRC",
    "yahoo": "STRC",
    "maybeEtf": false,
    "estimated": false,
    "basis": null,
    "dateSource": "massive",
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "name": "Strategy Inc - Variable Rate Se",
    "currency": "USD",
    "amount": 0.03,
@@ -321,47 +118,8 @@
      "url": "https://www.bitget.com/en/support/articles/12560603903619",
      "ts": 1797515180,
      "kind": ""
-    },
-    {
-     "ex": "Bitget",
-     "title": "[Important] Bitget Announcement on Cash Dividend Settlement for STRCUSDT Stock Perps latest_news",
-     "url": "https://www.bitget.com/en/support/articles/12560603903618",
-     "ts": 1797514805,
-     "kind": ""
     }
    ]
-  },
-  {
-   "symbol": "XLE",
-   "yahoo": "XLE",
-   "maybeEtf": true,
-   "estimated": false,
-   "basis": null,
-   "dateSource": "massive",
-   "date": "2026-12-21",
-   "name": "State Street Energy Select Sect",
-   "currency": "USD",
-   "amount": 0.398053,
-   "amountSource": "declared",
-   "annual": 2.16,
-   "price": 60.540000915527344,
-   "yield": 0.658,
-   "annualYield": 3.57,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "Bitget",
-     "pays": "yes"
-    },
-    {
-     "name": "OKX",
-     "pays": "yes"
-    }
-   ],
-   "announcements": []
   },
   {
    "symbol": "VST",
@@ -371,14 +129,14 @@
    "basis": null,
    "dateSource": "massive",
    "date": "2026-12-22",
-   "name": "Vistra Corp.",
+   "name": "VST",
    "currency": "USD",
    "amount": 0.231,
    "amountSource": "declared",
-   "annual": 0.92,
+   "annual": null,
    "price": 148.89999389648438,
    "yield": 0.155,
-   "annualYield": 0.62,
+   "annualYield": null,
    "exchanges": [
     {
      "name": "Binance",
@@ -413,43 +171,6 @@
      "kind": ""
     }
    ]
-  },
-  {
-   "symbol": "XBI",
-   "yahoo": "XBI",
-   "maybeEtf": true,
-   "estimated": true,
-   "basis": [
-    "2025-06-23",
-    "2025-09-22",
-    "2025-12-22",
-    "2026-06-22"
-   ],
-   "dateSource": "estimate",
-   "date": "2026-12-22",
-   "name": "State Street SPDR S&P Biotech E",
-   "currency": "USD",
-   "amount": 0.138,
-   "amountSource": "estimate",
-   "annual": null,
-   "price": 158.1199951171875,
-   "yield": 0.087,
-   "annualYield": null,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "Bitget",
-     "pays": "yes"
-    },
-    {
-     "name": "OKX",
-     "pays": "yes"
-    }
-   ],
-   "announcements": []
   },
   {
    "symbol": "KORU",
@@ -542,7 +263,7 @@
    "amount": 0.093,
    "amountSource": "estimate",
    "annual": null,
-   "price": 44.22999954223633,
+   "price": 44.2400016784668,
    "yield": 0.21,
    "annualYield": null,
    "exchanges": [
@@ -579,8 +300,8 @@
    "amount": 0.436,
    "amountSource": "estimate",
    "annual": null,
-   "price": 33.209999084472656,
-   "yield": 1.313,
+   "price": 33.150001525878906,
+   "yield": 1.315,
    "annualYield": null,
    "exchanges": [
     {
@@ -763,39 +484,6 @@
    "announcements": []
   },
   {
-   "symbol": "TZA",
-   "yahoo": "TZA",
-   "maybeEtf": true,
-   "estimated": true,
-   "basis": [
-    "2025-12-23",
-    "2026-03-24",
-    "2026-06-23",
-    "2026-09-22"
-   ],
-   "dateSource": "estimate",
-   "date": "2026-12-23",
-   "name": "Direxion Small Cap Bear 3X ETF",
-   "currency": "USD",
-   "amount": 0.473,
-   "amountSource": "estimate",
-   "annual": null,
-   "price": 50.77000045776367,
-   "yield": 0.932,
-   "annualYield": null,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "Bitget",
-     "pays": "yes"
-    }
-   ],
-   "announcements": []
-  },
-  {
    "symbol": "TBT",
    "yahoo": "TBT",
    "maybeEtf": true,
@@ -846,9 +534,9 @@
    "amount": 500.0,
    "amountSource": "estimate",
    "annual": 1350.0,
-   "price": 161700.0,
-   "yield": 0.309,
-   "annualYield": 0.83,
+   "price": 167500.0,
+   "yield": 0.299,
+   "annualYield": 0.81,
    "exchanges": [
     {
      "name": "Binance",
@@ -923,9 +611,9 @@
    "amount": 2630.0,
    "amountSource": "estimate",
    "annual": 2630.0,
-   "price": 150900.0,
-   "yield": 1.743,
-   "annualYield": 1.74,
+   "price": 156200.0,
+   "yield": 1.684,
+   "annualYield": 1.68,
    "exchanges": [
     {
      "name": "Binance",
@@ -1000,9 +688,9 @@
    "amount": 4601.0,
    "amountSource": "estimate",
    "annual": 18404.0,
-   "price": 178100.0,
-   "yield": 2.583,
-   "annualYield": 10.33,
+   "price": 180300.0,
+   "yield": 2.552,
+   "annualYield": 10.21,
    "exchanges": [
     {
      "name": "Binance",
@@ -1041,8 +729,8 @@
    "amount": 0.032,
    "amountSource": "estimate",
    "annual": null,
-   "price": 11.824999809265137,
-   "yield": 0.271,
+   "price": 11.829999923706055,
+   "yield": 0.27,
    "annualYield": null,
    "exchanges": [
     {
@@ -1181,7 +869,7 @@
    "amount": 0.5,
    "amountSource": "declared",
    "annual": 2.0,
-   "price": 121.01000213623047,
+   "price": 120.9800033569336,
    "yield": 0.413,
    "annualYield": 1.65,
    "exchanges": [
@@ -1217,7 +905,7 @@
    "amount": 1.0,
    "amountSource": "declared",
    "annual": 4.0,
-   "price": 821.969970703125,
+   "price": 822.1699829101562,
    "yield": 0.122,
    "annualYield": 0.49,
    "exchanges": [
@@ -1253,7 +941,7 @@
    "amount": 1.71,
    "amountSource": "declared",
    "annual": 6.84,
-   "price": 218.74000549316406,
+   "price": 218.7100067138672,
    "yield": 0.782,
    "annualYield": 3.13,
    "exchanges": [
@@ -1285,8 +973,8 @@
    "amount": 1.82,
    "amountSource": "declared",
    "annual": 6.92,
-   "price": 287.260009765625,
-   "yield": 0.634,
+   "price": 287.3299865722656,
+   "yield": 0.633,
    "annualYield": 2.41,
    "exchanges": [
     {
@@ -1321,7 +1009,7 @@
    "amount": 0.63,
    "amountSource": "declared",
    "annual": 2.52,
-   "price": 355.44500732421875,
+   "price": 355.67999267578125,
    "yield": 0.177,
    "annualYield": 0.71,
    "exchanges": [
@@ -1357,7 +1045,7 @@
    "amount": 0.53,
    "amountSource": "declared",
    "annual": 2.12,
-   "price": 94.5,
+   "price": 94.52999877929688,
    "yield": 0.561,
    "annualYield": 2.24,
    "exchanges": [
@@ -1385,7 +1073,7 @@
    "amount": 1.63,
    "amountSource": "declared",
    "annual": 6.52,
-   "price": 581.489990234375,
+   "price": 581.4400024414062,
    "yield": 0.28,
    "annualYield": 1.12,
    "exchanges": [
@@ -1478,26 +1166,26 @@
    "announcements": []
   },
   {
-   "symbol": "TXN",
-   "yahoo": "TXN",
+   "symbol": "BX",
+   "yahoo": "BX",
    "maybeEtf": false,
    "estimated": true,
    "basis": [
-    "2026-01-30",
-    "2026-05-05",
-    "2026-07-31",
-    "2026-10-30"
+    "2026-02-09",
+    "2026-05-04",
+    "2026-08-03",
+    "2026-11-02"
    ],
    "dateSource": "estimate",
-   "date": "2027-01-29",
-   "name": "Texas Instruments Incorporated",
+   "date": "2027-02-02",
+   "name": "Blackstone Inc.",
    "currency": "USD",
-   "amount": 1.52,
+   "amount": 1.12,
    "amountSource": "estimate",
-   "annual": 6.08,
-   "price": 299.0299987792969,
-   "yield": 0.508,
-   "annualYield": 2.03,
+   "annual": 5.06,
+   "price": 115.61000061035156,
+   "yield": 0.969,
+   "annualYield": 4.38,
    "exchanges": [
     {
      "name": "Binance",
@@ -1519,26 +1207,26 @@
    "announcements": []
   },
   {
-   "symbol": "BX",
-   "yahoo": "BX",
+   "symbol": "ASML",
+   "yahoo": "ASML",
    "maybeEtf": false,
    "estimated": true,
    "basis": [
-    "2026-02-09",
-    "2026-05-04",
-    "2026-08-03",
-    "2026-11-02"
+    "2026-02-10",
+    "2026-04-27",
+    "2026-07-28",
+    "2026-10-27"
    ],
    "dateSource": "estimate",
-   "date": "2027-02-02",
-   "name": "Blackstone Inc.",
+   "date": "2027-02-05",
+   "name": "ASML Holding N.V. - New York Re",
    "currency": "USD",
-   "amount": 1.12,
+   "amount": 2.096,
    "amountSource": "estimate",
-   "annual": 5.06,
-   "price": 115.5999984741211,
-   "yield": 0.969,
-   "annualYield": 4.38,
+   "annual": 9.31,
+   "price": 1408.56005859375,
+   "yield": 0.149,
+   "annualYield": 0.66,
    "exchanges": [
     {
      "name": "Binance",
@@ -1784,7 +1472,7 @@
    "amount": 1.0,
    "amountSource": "last",
    "annual": 2.0,
-   "price": 130.66000366210938,
+   "price": 130.72999572753906,
    "yield": 0.765,
    "annualYield": 1.53,
    "exchanges": [
@@ -1828,9 +1516,10 @@
   "ARM",
   "ARTY",
   "ASE",
-  "ASML",
   "ASTS",
+  "AVGO",
   "AXTI",
+  "BABA",
   "BAC",
   "BBX",
   "BE",
@@ -1880,6 +1569,7 @@
   "FRHC",
   "FTNT",
   "FWDI",
+  "GDX",
   "GIGADEV",
   "GLW",
   "GME",
@@ -1957,6 +1647,7 @@
   "PYPL",
   "QCOM",
   "QNTX",
+  "QQQ",
   "RAM",
   "RBLX",
   "RDDT",
@@ -1972,6 +1663,7 @@
   "SKHY",
   "SKUU",
   "SMCI",
+  "SMH",
   "SMR",
   "SNDK",
   "SNOW",
@@ -1990,6 +1682,8 @@
   "TSMC",
   "TTWO",
   "TWST",
+  "TXN",
+  "TZA",
   "UBER",
   "UNH",
   "UNITREE",
@@ -2006,6 +1700,8 @@
   "WMT",
   "XAG",
   "XAU",
+  "XBI",
+  "XLE",
   "XOM",
   "XPD",
   "XPT",
@@ -2017,7 +1713,7 @@
  ],
  "kept_from_previous": [],
  "diagnostics": {
-  "EWY": "price=127.19000244140625 ; nasdaq.symbol=None ; estimate=None; історія виплат=['2023-12-20', '2024-12-17', '2025-12-16', '2026-12-15']"
+  "EWY": "price=127.41000366210938 ; nasdaq.symbol=None ; estimate=None; історія виплат=['2023-12-20', '2024-12-17', '2025-12-16', '2026-12-15']"
  },
  "announcements_failed": [],
  "announce_diag": {

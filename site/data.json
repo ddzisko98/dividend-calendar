@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22 10:41 UTC",
+ "generated": "2026-12-22 14:33 UTC",
  "stale_exchanges": [],
  "policies": {
   "checked": "2026-12-13",
@@ -118,13 +118,6 @@
      "url": "https://www.bitget.com/en/support/articles/12560603903774",
      "ts": 1797728405,
      "kind": ""
-    },
-    {
-     "ex": "Bitget",
-     "title": "[Important] Bitget Announcement on Cash Dividend Settlement for STRCUSDT、GFSUSDT、VSTUSDT Stock Perps latest_news",
-     "url": "https://www.bitget.com/en/support/articles/12560603903757",
-     "ts": 1797642005,
-     "kind": ""
     }
    ]
   },
@@ -169,13 +162,6 @@
      "url": "https://www.binance.com/en/support/announcement/496e3e0bfa5f4ea6b88ab4c739ca801b",
      "ts": 0,
      "kind": "bStocks"
-    },
-    {
-     "ex": "Bitget",
-     "title": "[Important] Bitget Announcement on Cash Dividend Settlement for STRCUSDT、GFSUSDT、VSTUSDT Stock Perps latest_news",
-     "url": "https://www.bitget.com/en/support/articles/12560603903757",
-     "ts": 1797642005,
-     "kind": ""
     }
    ]
   },
@@ -1802,7 +1788,9 @@
  "diagnostics": {
   "EWY": "price=127.41000366210938 ; nasdaq.symbol=None ; estimate=None; історія виплат=['2023-12-20', '2024-12-17', '2025-12-16', '2026-12-15']"
  },
- "announcements_failed": [],
+ "announcements_failed": [
+  "Bybit"
+ ],
  "announce_diag": {
   "Binance:49": {
    "статей": 100,
@@ -1814,24 +1802,11 @@
    "код": "000000",
    "повідомлення": "None"
   },
-  "OKX:announcements-trading-updates": "напряму: HTTP Error 429: Too Many Requests | {\"msg\":\"Too Many Requests\",\"code\":\"50011\"}; проксі: HTT",
-  "OKX:announcements-deposit-withdrawal-suspension-resumption": "напряму: HTTP Error 429: Too Many Requests | {\"msg\":\"Too Many Requests\",\"code\":\"50011\"}; проксі: HTT",
-  "OKX:announcements-web3": "напряму: HTTP Error 429: Too Many Requests | {\"msg\":\"Too Many Requests\",\"code\":\"50011\"}; проксі: HTT",
-  "OKX:announcements-earn-and-loan": "напряму: HTTP Error 429: Too Many Requests | {\"msg\":\"Too Many Requests\",\"code\":\"50011\"}; проксі: HTT",
-  "OKX:announcements-others": "напряму: HTTP Error 429: Too Many Requests | {\"msg\":\"Too Many Requests\",\"code\":\"50011\"}; проксі: HTT",
   "OKX категорії": {
    "announcements-new-listings": 80,
    "announcements-delistings": 22,
-   "latest-events": 70,
-   "announcements-trading-updates": 20,
-   "announcements-deposit-withdrawal-suspension-resumption": 0,
-   "announcements-p2p-trading": 80,
-   "announcements-web3": 20,
-   "announcements-earn-and-loan": 0,
-   "announcements-jumpstart": 10,
-   "announcements-api": 11,
-   "announcements-okb-buy-back-burn": 11,
-   "announcements-others": 40,
+   "trading-updates-us-aus": 20,
+   "announcements-api": 8,
    "усі": 80
   }
  },
@@ -2072,69 +2047,6 @@
     "2026-11-06"
    ]
   },
-  "https://announcements.bybit.com/en-US/article/rwa-earn-introduces-jpe-access-sbi-s-japan-high-dividend-equity-strategy--artae4e5d515b50/": {
-   "d": [
-    "2026-11-09",
-    "2026-11-20"
-   ]
-  },
-  "https://www.okx.com/help/notice-on-the-handling-of-samsung-electronics-year-end-cash-dividend-event": {
-   "d": [
-    "2017-01-01",
-    "2026-11-22",
-    "2026-12-22",
-    "2026-12-31"
-   ]
-  },
-  "https://www.okx.com/help/ewy-corporate-action-update-post-only-phase": {
-   "d": [
-    "2017-01-01",
-    "2026-11-25",
-    "2026-12-15"
-   ]
-  },
-  "https://www.okx.com/help/ewt-corporate-action-update-post-only-phase": {
-   "d": [
-    "2017-01-01",
-    "2026-12-15"
-   ]
-  },
-  "https://www.okx.com/help/okx-to-process-the-ewt-year-end-distribution-as-a-large-cash-dividend-and-suspend-trading-in-affected-products": {
-   "d": [
-    "2017-01-01",
-    "2026-12-14",
-    "2026-12-15"
-   ]
-  },
-  "https://www.okx.com/help/okx-to-process-the-ewy-year-end-distribution-as-a-large-cash-dividend-and-suspend-trading-in-affected-products": {
-   "d": [
-    "2017-01-01",
-    "2026-12-14",
-    "2026-12-15"
-   ]
-  },
-  "https://www.okx.com/help/cyph-corporate-action-update-post-only-phase": {
-   "d": [
-    "2017-01-01",
-    "2026-12-08",
-    "2026-12-11"
-   ]
-  },
-  "https://www.okx.com/help/snxx-corporate-action-update-post-only-phase": {
-   "d": [
-    "2017-01-01",
-    "2026-11-25",
-    "2026-12-08"
-   ]
-  },
-  "https://www.okx.com/help/tradfi-small-cash-dividend-event-handling-for-perp-and-xperp": {
-   "d": [
-    "2017-01-01",
-    "2026-11-30",
-    "2026-12-02",
-    "2026-12-07"
-   ]
-  },
   "https://www.bitget.com/en/support/articles/12560603904036": {
    "d": [
     "2026-12-22",
@@ -2179,12 +2091,6 @@
    "d": [
     "2026-12-20",
     "2026-12-23"
-   ]
-  },
-  "https://www.bitget.com/en/support/articles/12560603903757": {
-   "d": [
-    "2026-12-19",
-    "2026-12-22"
    ]
   }
  }

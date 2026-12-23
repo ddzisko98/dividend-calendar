@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23 01:40 UTC",
+ "generated": "2026-12-23 10:39 UTC",
  "stale_exchanges": [],
  "policies": {
   "checked": "2026-12-13",
@@ -63,6 +63,38 @@
   }
  },
  "events": [
+  {
+   "symbol": "BITO",
+   "yahoo": "BITO",
+   "maybeEtf": true,
+   "estimated": false,
+   "basis": null,
+   "dateSource": "massive",
+   "date": "2026-12-23",
+   "name": "ProShares Bitcoin ETF",
+   "currency": "USD",
+   "amount": 0.031322,
+   "amountSource": "declared",
+   "annual": null,
+   "price": null,
+   "yield": null,
+   "annualYield": null,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "no"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
+    }
+   ],
+   "announcements": []
+  },
   {
    "symbol": "KORU",
    "yahoo": "KORU",
@@ -207,18 +239,13 @@
    "yahoo": "SQQQ",
    "maybeEtf": true,
    "estimated": false,
-   "basis": [
-    "2025-12-24",
-    "2026-03-25",
-    "2026-06-24",
-    "2026-09-23"
-   ],
-   "dateSource": "binance",
+   "basis": null,
+   "dateSource": "massive",
    "date": "2026-12-23",
    "name": "ProShares UltraPro Short QQQ",
    "currency": "USD",
-   "amount": 0.473,
-   "amountSource": "estimate",
+   "amount": 0.713313,
+   "amountSource": "declared",
    "annual": null,
    "price": null,
    "yield": null,
@@ -306,6 +333,34 @@
    ]
   },
   {
+   "symbol": "TBT",
+   "yahoo": "TBT",
+   "maybeEtf": true,
+   "estimated": false,
+   "basis": null,
+   "dateSource": "massive",
+   "date": "2026-12-23",
+   "name": "ProShares UltraShort Lehman 20 ",
+   "currency": "USD",
+   "amount": 0.394498,
+   "amountSource": "declared",
+   "annual": null,
+   "price": null,
+   "yield": null,
+   "annualYield": null,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    }
+   ],
+   "announcements": []
+  },
+  {
    "symbol": "TMF",
    "yahoo": "TMF",
    "maybeEtf": true,
@@ -347,18 +402,13 @@
    "yahoo": "TQQQ",
    "maybeEtf": true,
    "estimated": false,
-   "basis": [
-    "2025-12-24",
-    "2026-03-25",
-    "2026-06-24",
-    "2026-09-23"
-   ],
-   "dateSource": "binance",
+   "basis": null,
+   "dateSource": "massive",
    "date": "2026-12-23",
    "name": "ProShares UltraPro QQQ",
    "currency": "USD",
-   "amount": 0.156,
-   "amountSource": "estimate",
+   "amount": 0.194707,
+   "amountSource": "declared",
    "annual": null,
    "price": null,
    "yield": null,
@@ -465,6 +515,43 @@
    "announcements": []
   },
   {
+   "symbol": "XBI",
+   "yahoo": "XBI",
+   "maybeEtf": true,
+   "estimated": true,
+   "basis": [
+    "2025-06-23",
+    "2025-09-22",
+    "2025-12-22",
+    "2026-06-22"
+   ],
+   "dateSource": "estimate",
+   "date": "2026-12-23",
+   "name": "State Street SPDR S&P Biotech E",
+   "currency": "USD",
+   "amount": 0.138,
+   "amountSource": "estimate",
+   "annual": null,
+   "price": null,
+   "yield": null,
+   "annualYield": null,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
+    }
+   ],
+   "announcements": []
+  },
+  {
    "symbol": "LGELECTRONICS",
    "yahoo": "066570.KS",
    "maybeEtf": false,
@@ -482,7 +569,7 @@
    "amount": 500.0,
    "amountSource": "estimate",
    "annual": 1350.0,
-   "price": 168200.0,
+   "price": 168500.0,
    "yield": 0.297,
    "annualYield": 0.8,
    "exchanges": [
@@ -559,9 +646,9 @@
    "amount": 2630.0,
    "amountSource": "estimate",
    "annual": 2630.0,
-   "price": 157100.0,
-   "yield": 1.674,
-   "annualYield": 1.67,
+   "price": 156800.0,
+   "yield": 1.677,
+   "annualYield": 1.68,
    "exchanges": [
     {
      "name": "Binance",
@@ -636,9 +723,9 @@
    "amount": 4601.0,
    "amountSource": "estimate",
    "annual": 18404.0,
-   "price": 183200.0,
-   "yield": 2.511,
-   "annualYield": 10.05,
+   "price": 180800.0,
+   "yield": 2.545,
+   "annualYield": 10.18,
    "exchanges": [
     {
      "name": "Binance",
@@ -650,43 +737,6 @@
     },
     {
      "name": "Bybit",
-     "pays": "yes"
-    },
-    {
-     "name": "OKX",
-     "pays": "yes"
-    }
-   ],
-   "announcements": []
-  },
-  {
-   "symbol": "BITO",
-   "yahoo": "BITO",
-   "maybeEtf": true,
-   "estimated": true,
-   "basis": [
-    "2026-09-01",
-    "2026-10-01",
-    "2026-11-02",
-    "2026-12-01"
-   ],
-   "dateSource": "estimate",
-   "date": "2026-12-31",
-   "name": "ProShares Bitcoin ETF",
-   "currency": "USD",
-   "amount": 0.032,
-   "amountSource": "estimate",
-   "annual": null,
-   "price": null,
-   "yield": null,
-   "annualYield": null,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "no"
-    },
-    {
-     "name": "Bitget",
      "pays": "yes"
     },
     {
@@ -1664,7 +1714,6 @@
   "SPCX",
   "SPY",
   "STXX",
-  "TBT",
   "TEAM",
   "TEM",
   "TER",
@@ -1689,7 +1738,6 @@
   "WMT",
   "XAG",
   "XAU",
-  "XBI",
   "XLE",
   "XOM",
   "XPD",
@@ -1704,7 +1752,9 @@
  "diagnostics": {
   "EWY": "price=nan ; nasdaq.symbol=None ; estimate=None; історія виплат=['2023-12-20', '2024-12-17', '2025-12-16', '2026-12-15']"
  },
- "announcements_failed": [],
+ "announcements_failed": [
+  "Bitget"
+ ],
  "announce_diag": {
   "Binance:49": {
    "статей": 100,
@@ -1803,8 +1853,8 @@
    ],
    "маркер акції": {
     "None": 458,
-    "False": 190,
-    "True": 257
+    "False": 191,
+    "True": 259
    }
   },
   "OKX": {
@@ -1965,63 +2015,6 @@
    "d": [
     "2026-11-09",
     "2026-11-20"
-   ]
-  },
-  "https://www.bitget.com/en/support/articles/12560603904069": {
-   "d": [
-    "2026-12-23"
-   ]
-  },
-  "https://www.bitget.com/en/support/articles/12560603904068": {
-   "d": [
-    "2026-12-23"
-   ]
-  },
-  "https://www.bitget.com/en/support/articles/12560603904067": {
-   "d": [
-    "2026-12-23"
-   ]
-  },
-  "https://www.bitget.com/en/support/articles/12560603904066": {
-   "d": [
-    "2026-12-23"
-   ]
-  },
-  "https://www.bitget.com/en/support/articles/12560603904065": {
-   "d": [
-    "2026-12-23"
-   ]
-  },
-  "https://www.bitget.com/en/support/articles/12560603904064": {
-   "d": [
-    "2026-12-23"
-   ]
-  },
-  "https://www.bitget.com/en/support/articles/12560603904036": {
-   "d": [
-    "2026-12-22",
-    "2026-12-25",
-    "2026-12-28"
-   ]
-  },
-  "https://www.bitget.com/en/support/articles/12560603904035": {
-   "d": [
-    "2026-12-22",
-    "2026-12-24"
-   ]
-  },
-  "https://www.bitget.com/en/support/articles/12560603904034": {
-   "d": [
-    "2026-12-22",
-    "2026-12-25",
-    "2026-12-28"
-   ]
-  },
-  "https://www.bitget.com/en/support/articles/12560603904033": {
-   "d": [
-    "2026-12-22",
-    "2026-12-25",
-    "2026-12-28"
    ]
   }
  }

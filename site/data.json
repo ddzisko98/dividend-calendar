@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22 19:39 UTC",
+ "generated": "2026-12-23 00:43 UTC",
  "stale_exchanges": [],
  "policies": {
   "checked": "2026-12-13",
@@ -64,108 +64,6 @@
  },
  "events": [
   {
-   "symbol": "STRC",
-   "yahoo": "STRC",
-   "maybeEtf": false,
-   "estimated": false,
-   "basis": null,
-   "dateSource": "massive",
-   "date": "2026-12-22",
-   "name": "Strategy Inc - Variable Rate Se",
-   "currency": "USD",
-   "amount": 0.03,
-   "amountSource": "declared",
-   "annual": 12.0,
-   "price": 97.84500122070312,
-   "yield": 0.031,
-   "annualYield": 12.26,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "Bitget",
-     "pays": "yes"
-    },
-    {
-     "name": "Bybit",
-     "pays": "yes"
-    },
-    {
-     "name": "OKX",
-     "pays": "yes"
-    }
-   ],
-   "announcements": [
-    {
-     "ex": "Bitget",
-     "title": "[Important] Bitget Announcement on Cash Dividend Settlement for STRCUSDT Stock Perps latest_news",
-     "url": "https://www.bitget.com/en/support/articles/12560603904036",
-     "ts": 1797935150,
-     "kind": ""
-    },
-    {
-     "ex": "Bitget",
-     "title": "[Important] Bitget Announcement on Cash Dividend Settlement for STRCUSDT Stock Perps latest_news",
-     "url": "https://www.bitget.com/en/support/articles/12560603904035",
-     "ts": 1797935135,
-     "kind": ""
-    },
-    {
-     "ex": "Bitget",
-     "title": "[Important] Bitget Announcement on Cash Dividend Settlement for STRCUSDT、STXSTOCKUSDT、DHRUSDT、PBRUSDT、MDTUSDT Stock Perps latest_news",
-     "url": "https://www.bitget.com/en/support/articles/12560603903774",
-     "ts": 1797728405,
-     "kind": ""
-    }
-   ]
-  },
-  {
-   "symbol": "VST",
-   "yahoo": "VST",
-   "maybeEtf": false,
-   "estimated": false,
-   "basis": null,
-   "dateSource": "massive",
-   "date": "2026-12-22",
-   "name": "Vistra Corp.",
-   "currency": "USD",
-   "amount": 0.231,
-   "amountSource": "declared",
-   "annual": 0.92,
-   "price": 147.5749969482422,
-   "yield": 0.157,
-   "annualYield": 0.62,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "Bitget",
-     "pays": "yes"
-    },
-    {
-     "name": "Bybit",
-     "pays": "yes"
-    },
-    {
-     "name": "OKX",
-     "pays": "yes"
-    }
-   ],
-   "announcements": [
-    {
-     "ex": "Binance",
-     "title": "Binance Will Support the Cash Dividend Distribution of Invesco QQQ Trust (QQQ), VanEck Semiconductor ETF (SMH), Broadcom Inc. (AVGO), Vistra Corp. (VST), Seagate Technology Holdings plc (STX), ProShar",
-     "url": "https://www.binance.com/en/support/announcement/496e3e0bfa5f4ea6b88ab4c739ca801b",
-     "ts": 0,
-     "kind": "bStocks"
-    }
-   ]
-  },
-  {
    "symbol": "KORU",
    "yahoo": "KORU",
    "maybeEtf": true,
@@ -228,15 +126,7 @@
      "pays": "yes"
     }
    ],
-   "announcements": [
-    {
-     "ex": "Bitget",
-     "title": "[Important] Bitget Announcement on Cash Dividend Settlement for STRCUSDT、STXSTOCKUSDT、DHRUSDT、PBRUSDT、MDTUSDT Stock Perps latest_news",
-     "url": "https://www.bitget.com/en/support/articles/12560603903774",
-     "ts": 1797728405,
-     "kind": ""
-    }
-   ]
+   "announcements": []
   },
   {
    "symbol": "SOXL",
@@ -354,6 +244,13 @@
      "url": "https://www.binance.com/en/support/announcement/496e3e0bfa5f4ea6b88ab4c739ca801b",
      "ts": 0,
      "kind": "bStocks"
+    },
+    {
+     "ex": "Bitget",
+     "title": "[Important] Bitget Announcement on Cash Dividend Settlement for SQQQUSDT Stock Perps latest_news",
+     "url": "https://www.bitget.com/en/support/articles/12560603904065",
+     "ts": 1797984200,
+     "kind": ""
     }
    ]
   },
@@ -436,6 +333,13 @@
      "url": "https://www.binance.com/en/support/announcement/496e3e0bfa5f4ea6b88ab4c739ca801b",
      "ts": 0,
      "kind": "bStocks"
+    },
+    {
+     "ex": "Bitget",
+     "title": "[Important] Bitget Announcement on Cash Dividend Settlement for TQQQUSDT Stock Perps latest_news",
+     "url": "https://www.bitget.com/en/support/articles/12560603904064",
+     "ts": 1797984170,
+     "kind": ""
     }
    ]
   },
@@ -540,7 +444,15 @@
      "pays": "yes"
     }
    ],
-   "announcements": []
+   "announcements": [
+    {
+     "ex": "Bitget",
+     "title": "[Important] Bitget Announcement on Cash Dividend Settlement for TBTUSDT Stock Perps latest_news",
+     "url": "https://www.bitget.com/en/support/articles/12560603904067",
+     "ts": 1797985170,
+     "kind": ""
+    }
+   ]
   },
   {
    "symbol": "LGELECTRONICS",
@@ -617,15 +529,7 @@
      "pays": "yes"
     }
    ],
-   "announcements": [
-    {
-     "ex": "Bitget",
-     "title": "[Important] Bitget Announcement on Cash Dividend Settlement for MUUSDT Stock Perps latest_news",
-     "url": "https://www.bitget.com/en/support/articles/12560603904032",
-     "ts": 1797935025,
-     "kind": ""
-    }
-   ]
+   "announcements": []
   },
   {
    "symbol": "NAVER",
@@ -2051,6 +1955,36 @@
     "2026-11-20"
    ]
   },
+  "https://www.bitget.com/en/support/articles/12560603904069": {
+   "d": [
+    "2026-12-23"
+   ]
+  },
+  "https://www.bitget.com/en/support/articles/12560603904068": {
+   "d": [
+    "2026-12-23"
+   ]
+  },
+  "https://www.bitget.com/en/support/articles/12560603904067": {
+   "d": [
+    "2026-12-23"
+   ]
+  },
+  "https://www.bitget.com/en/support/articles/12560603904066": {
+   "d": [
+    "2026-12-23"
+   ]
+  },
+  "https://www.bitget.com/en/support/articles/12560603904065": {
+   "d": [
+    "2026-12-23"
+   ]
+  },
+  "https://www.bitget.com/en/support/articles/12560603904064": {
+   "d": [
+    "2026-12-23"
+   ]
+  },
   "https://www.bitget.com/en/support/articles/12560603904036": {
    "d": [
     "2026-12-22",
@@ -2076,25 +2010,6 @@
     "2026-12-22",
     "2026-12-25",
     "2026-12-28"
-   ]
-  },
-  "https://www.bitget.com/en/support/articles/12560603904032": {
-   "d": [
-    "2026-12-22",
-    "2026-12-25",
-    "2026-12-28"
-   ]
-  },
-  "https://www.bitget.com/en/support/articles/12560603904031": {
-   "d": [
-    "2026-12-22",
-    "2026-12-23"
-   ]
-  },
-  "https://www.bitget.com/en/support/articles/12560603903774": {
-   "d": [
-    "2026-12-20",
-    "2026-12-23"
    ]
   }
  }

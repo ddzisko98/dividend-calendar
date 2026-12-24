@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24 07:19 UTC",
+ "generated": "2026-12-24 10:53 UTC",
  "stale_exchanges": [],
  "policies": {
   "checked": "2026-12-13",
@@ -76,9 +76,9 @@
    "amount": 0.12,
    "amountSource": "declared",
    "annual": 12.0,
-   "price": null,
-   "yield": null,
-   "annualYield": null,
+   "price": 98.45999908447266,
+   "yield": 0.122,
+   "annualYield": 12.19,
    "exchanges": [
     {
      "name": "Binance",
@@ -94,72 +94,6 @@
     },
     {
      "name": "OKX",
-     "pays": "yes"
-    }
-   ],
-   "announcements": []
-  },
-  {
-   "symbol": "TBT",
-   "yahoo": "TBT",
-   "maybeEtf": true,
-   "estimated": true,
-   "basis": [
-    "2025-12-24",
-    "2026-03-25",
-    "2026-06-24",
-    "2026-09-23"
-   ],
-   "dateSource": "estimate",
-   "date": "2026-12-24",
-   "name": "ProShares UltraShort Lehman 20 ",
-   "currency": "USD",
-   "amount": 0.227,
-   "amountSource": "estimate",
-   "annual": null,
-   "price": null,
-   "yield": null,
-   "annualYield": null,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "Bitget",
-     "pays": "yes"
-    }
-   ],
-   "announcements": []
-  },
-  {
-   "symbol": "MDT",
-   "yahoo": "MDT",
-   "maybeEtf": false,
-   "estimated": true,
-   "basis": [
-    "2025-12-26",
-    "2026-03-27",
-    "2026-06-26",
-    "2026-09-25"
-   ],
-   "dateSource": "estimate",
-   "date": "2026-12-25",
-   "name": "Medtronic plc.",
-   "currency": "USD",
-   "amount": 0.72,
-   "amountSource": "estimate",
-   "annual": 2.88,
-   "price": null,
-   "yield": null,
-   "annualYield": null,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "Bitget",
      "pays": "yes"
     }
    ],
@@ -183,9 +117,9 @@
    "amount": 500.0,
    "amountSource": "estimate",
    "annual": 1350.0,
-   "price": 175200.0,
-   "yield": 0.285,
-   "annualYield": 0.77,
+   "price": 177800.0,
+   "yield": 0.281,
+   "annualYield": 0.76,
    "exchanges": [
     {
      "name": "Binance",
@@ -219,9 +153,9 @@
    "amount": 0.15,
    "amountSource": "declared",
    "annual": 0.6,
-   "price": null,
-   "yield": null,
-   "annualYield": null,
+   "price": 771.030029296875,
+   "yield": 0.019,
+   "annualYield": 0.08,
    "exchanges": [
     {
      "name": "Binance",
@@ -260,9 +194,9 @@
    "amount": 2630.0,
    "amountSource": "estimate",
    "annual": 2630.0,
-   "price": 160200.0,
-   "yield": 1.642,
-   "annualYield": 1.64,
+   "price": 158500.0,
+   "yield": 1.659,
+   "annualYield": 1.66,
    "exchanges": [
     {
      "name": "Binance",
@@ -300,8 +234,8 @@
    "amount": 0.846,
    "amountSource": "estimate",
    "annual": null,
-   "price": null,
-   "yield": null,
+   "price": 4.71999979019165,
+   "yield": 17.924,
    "annualYield": null,
    "exchanges": [
     {
@@ -337,9 +271,9 @@
    "amount": 4601.0,
    "amountSource": "estimate",
    "annual": 18404.0,
-   "price": 182900.0,
-   "yield": 2.516,
-   "annualYield": 10.06,
+   "price": 183700.0,
+   "yield": 2.505,
+   "annualYield": 10.02,
    "exchanges": [
     {
      "name": "Binance",
@@ -351,43 +285,6 @@
     },
     {
      "name": "Bybit",
-     "pays": "yes"
-    },
-    {
-     "name": "OKX",
-     "pays": "yes"
-    }
-   ],
-   "announcements": []
-  },
-  {
-   "symbol": "BITO",
-   "yahoo": "BITO",
-   "maybeEtf": true,
-   "estimated": true,
-   "basis": [
-    "2026-09-01",
-    "2026-10-01",
-    "2026-11-02",
-    "2026-12-01"
-   ],
-   "dateSource": "estimate",
-   "date": "2026-12-31",
-   "name": "ProShares Bitcoin ETF",
-   "currency": "USD",
-   "amount": 0.032,
-   "amountSource": "estimate",
-   "annual": null,
-   "price": null,
-   "yield": null,
-   "annualYield": null,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "no"
-    },
-    {
-     "name": "Bitget",
      "pays": "yes"
     },
     {
@@ -410,9 +307,9 @@
    "amount": 0.42,
    "amountSource": "declared",
    "annual": 1.68,
-   "price": null,
-   "yield": null,
-   "annualYield": null,
+   "price": 131.08999633789062,
+   "yield": 0.32,
+   "annualYield": 1.28,
    "exchanges": [
     {
      "name": "Binance",
@@ -446,9 +343,9 @@
    "amount": 1.65,
    "amountSource": "declared",
    "annual": 6.6,
-   "price": null,
-   "yield": null,
-   "annualYield": null,
+   "price": 308.989990234375,
+   "yield": 0.534,
+   "annualYield": 2.14,
    "exchanges": [
     {
      "name": "Binance",
@@ -482,9 +379,9 @@
    "amount": 0.06,
    "amountSource": "declared",
    "annual": 0.24,
-   "price": null,
-   "yield": null,
-   "annualYield": null,
+   "price": 164.5800018310547,
+   "yield": 0.036,
+   "annualYield": 0.15,
    "exchanges": [
     {
      "name": "Binance",
@@ -518,9 +415,9 @@
    "amount": 0.5,
    "amountSource": "declared",
    "annual": 2.0,
-   "price": null,
-   "yield": null,
-   "annualYield": null,
+   "price": 117.81999969482422,
+   "yield": 0.424,
+   "annualYield": 1.7,
    "exchanges": [
     {
      "name": "Binance",
@@ -554,9 +451,9 @@
    "amount": 1.0,
    "amountSource": "declared",
    "annual": 4.0,
-   "price": null,
-   "yield": null,
-   "annualYield": null,
+   "price": 814.77001953125,
+   "yield": 0.123,
+   "annualYield": 0.49,
    "exchanges": [
     {
      "name": "Binance",
@@ -590,9 +487,9 @@
    "amount": 1.71,
    "amountSource": "declared",
    "annual": 6.84,
-   "price": null,
-   "yield": null,
-   "annualYield": null,
+   "price": 223.88999938964844,
+   "yield": 0.764,
+   "annualYield": 3.06,
    "exchanges": [
     {
      "name": "Binance",
@@ -622,9 +519,9 @@
    "amount": 1.82,
    "amountSource": "declared",
    "annual": 6.92,
-   "price": null,
-   "yield": null,
-   "annualYield": null,
+   "price": 290.739990234375,
+   "yield": 0.626,
+   "annualYield": 2.38,
    "exchanges": [
     {
      "name": "Binance",
@@ -658,9 +555,9 @@
    "amount": 0.63,
    "amountSource": "declared",
    "annual": 2.52,
-   "price": null,
-   "yield": null,
-   "annualYield": null,
+   "price": 360.7699890136719,
+   "yield": 0.175,
+   "annualYield": 0.7,
    "exchanges": [
     {
      "name": "Binance",
@@ -694,9 +591,9 @@
    "amount": 0.53,
    "amountSource": "declared",
    "annual": 2.12,
-   "price": null,
-   "yield": null,
-   "annualYield": null,
+   "price": 95.80999755859375,
+   "yield": 0.553,
+   "annualYield": 2.21,
    "exchanges": [
     {
      "name": "Binance",
@@ -704,6 +601,43 @@
     },
     {
      "name": "Bitget",
+     "pays": "yes"
+    }
+   ],
+   "announcements": []
+  },
+  {
+   "symbol": "BITO",
+   "yahoo": "BITO",
+   "maybeEtf": true,
+   "estimated": true,
+   "basis": [
+    "2026-10-01",
+    "2026-11-02",
+    "2026-12-01",
+    "2026-12-23"
+   ],
+   "dateSource": "estimate",
+   "date": "2027-01-22",
+   "name": "ProShares Bitcoin ETF",
+   "currency": "USD",
+   "amount": 0.031,
+   "amountSource": "estimate",
+   "annual": null,
+   "price": 12.449999809265137,
+   "yield": 0.249,
+   "annualYield": null,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "no"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
      "pays": "yes"
     }
    ],
@@ -722,9 +656,9 @@
    "amount": 1.63,
    "amountSource": "declared",
    "annual": 6.52,
-   "price": null,
-   "yield": null,
-   "annualYield": null,
+   "price": 586.4000244140625,
+   "yield": 0.278,
+   "annualYield": 1.11,
    "exchanges": [
     {
      "name": "Binance",
@@ -750,9 +684,9 @@
    "amount": 0.43,
    "amountSource": "declared",
    "annual": 1.72,
-   "price": null,
-   "yield": null,
-   "annualYield": null,
+   "price": 26.450000762939453,
+   "yield": 1.626,
+   "annualYield": 6.5,
    "exchanges": [
     {
      "name": "Binance",
@@ -791,9 +725,9 @@
    "amount": 30.0,
    "amountSource": "estimate",
    "annual": 5.88,
-   "price": null,
-   "yield": null,
-   "annualYield": null,
+   "price": 1046.5699462890625,
+   "yield": 2.867,
+   "annualYield": 0.56,
    "exchanges": [
     {
      "name": "Binance",
@@ -832,9 +766,9 @@
    "amount": 1.52,
    "amountSource": "estimate",
    "annual": 6.08,
-   "price": null,
-   "yield": null,
-   "annualYield": null,
+   "price": 293.70001220703125,
+   "yield": 0.518,
+   "annualYield": 2.07,
    "exchanges": [
     {
      "name": "Binance",
@@ -873,9 +807,9 @@
    "amount": 1.12,
    "amountSource": "estimate",
    "annual": 5.06,
-   "price": null,
-   "yield": null,
-   "annualYield": null,
+   "price": 113.54000091552734,
+   "yield": 0.986,
+   "annualYield": 4.46,
    "exchanges": [
     {
      "name": "Binance",
@@ -914,9 +848,9 @@
    "amount": 2.096,
    "amountSource": "estimate",
    "annual": 9.31,
-   "price": null,
-   "yield": null,
-   "annualYield": null,
+   "price": 1365.010009765625,
+   "yield": 0.154,
+   "annualYield": 0.68,
    "exchanges": [
     {
      "name": "Binance",
@@ -950,9 +884,9 @@
    "amount": 2.52,
    "amountSource": "last",
    "annual": 10.56,
-   "price": null,
-   "yield": null,
-   "annualYield": null,
+   "price": 473.8800048828125,
+   "yield": 0.532,
+   "annualYield": 2.23,
    "exchanges": [
     {
      "name": "Binance",
@@ -986,9 +920,9 @@
    "amount": 1.73,
    "amountSource": "last",
    "annual": 7.96,
-   "price": null,
-   "yield": null,
-   "annualYield": null,
+   "price": 1329.22998046875,
+   "yield": 0.13,
+   "annualYield": 0.6,
    "exchanges": [
     {
      "name": "Binance",
@@ -1022,9 +956,9 @@
    "amount": 0.98,
    "amountSource": "last",
    "annual": 3.92,
-   "price": null,
-   "yield": null,
-   "annualYield": null,
+   "price": 460.2099914550781,
+   "yield": 0.213,
+   "annualYield": 0.85,
    "exchanges": [
     {
      "name": "Binance",
@@ -1058,9 +992,9 @@
    "amount": 0.53,
    "amountSource": "last",
    "annual": 2.12,
-   "price": null,
-   "yield": null,
-   "annualYield": null,
+   "price": 302.1199951171875,
+   "yield": 0.175,
+   "annualYield": 0.7,
    "exchanges": [
     {
      "name": "Binance",
@@ -1094,9 +1028,9 @@
    "amount": 1.06,
    "amountSource": "last",
    "annual": 4.03,
-   "price": null,
-   "yield": null,
-   "annualYield": null,
+   "price": 349.8500061035156,
+   "yield": 0.303,
+   "annualYield": 1.15,
    "exchanges": [
     {
      "name": "Binance",
@@ -1130,9 +1064,9 @@
    "amount": 0.09,
    "amountSource": "last",
    "annual": 0.36,
-   "price": null,
-   "yield": null,
-   "annualYield": null,
+   "price": 45.279998779296875,
+   "yield": 0.199,
+   "annualYield": 0.8,
    "exchanges": [
     {
      "name": "Binance",
@@ -1162,9 +1096,9 @@
    "amount": 1.0,
    "amountSource": "last",
    "annual": 2.0,
-   "price": null,
-   "yield": null,
-   "annualYield": null,
+   "price": 134.94000244140625,
+   "yield": 0.741,
+   "annualYield": 1.48,
    "exchanges": [
     {
      "name": "Binance",
@@ -1298,6 +1232,7 @@
   "MARA",
   "MCD",
   "MDB",
+  "MDT",
   "MEDIATEK",
   "MEITUAN",
   "MELI",
@@ -1369,6 +1304,7 @@
   "SPY",
   "SQQQ",
   "STXX",
+  "TBT",
   "TEAM",
   "TEM",
   "TER",
@@ -1410,7 +1346,7 @@
  ],
  "kept_from_previous": [],
  "diagnostics": {
-  "EWY": "price=nan ; nasdaq.symbol=None ; estimate=None; історія виплат=['2023-12-20', '2024-12-17', '2025-12-16', '2026-12-15']"
+  "EWY": "price=127.33999633789062 ; nasdaq.symbol=None ; estimate=None; історія виплат=['2023-12-20', '2024-12-17', '2025-12-16', '2026-12-15']"
  },
  "announcements_failed": [
   "Bitget"
@@ -1426,13 +1362,27 @@
    "код": "000000",
    "повідомлення": "None"
   },
-  "OKX:announcements-delistings": "напряму: HTTP Error 429: Too Many Requests | {\"msg\":\"Too Many Requests\",\"code\":\"50011\"}; проксі: HTT",
+  "OKX:latest-events": "напряму: HTTP Error 429: Too Many Requests | {\"msg\":\"Too Many Requests\",\"code\":\"50011\"}; проксі: HTT",
+  "OKX:announcements-deposit-withdrawal-suspension-resumption": "напряму: HTTP Error 429: Too Many Requests | {\"msg\":\"Too Many Requests\",\"code\":\"50011\"}; проксі: HTT",
+  "OKX:announcements-p2p-trading": "напряму: HTTP Error 429: Too Many Requests | {\"msg\":\"Too Many Requests\",\"code\":\"50011\"}; проксі: HTT",
+  "OKX:announcements-earn-and-loan": "напряму: HTTP Error 429: Too Many Requests | {\"msg\":\"Too Many Requests\",\"code\":\"50011\"}; проксі: HTT",
+  "OKX:announcements-jumpstart": "напряму: HTTP Error 429: Too Many Requests | {\"msg\":\"Too Many Requests\",\"code\":\"50011\"}; проксі: HTT",
+  "OKX:announcements-others": "напряму: HTTP Error 429: Too Many Requests | {\"msg\":\"Too Many Requests\",\"code\":\"50011\"}; проксі: HTT",
+  "OKX:усі": "напряму: HTTP Error 429: Too Many Requests | {\"msg\":\"Too Many Requests\",\"code\":\"50011\"}; проксі: HTT",
   "OKX категорії": {
    "announcements-new-listings": 80,
-   "announcements-delistings": 20,
-   "trading-updates-us-aus": 20,
-   "announcements-api": 8,
-   "усі": 80
+   "announcements-delistings": 23,
+   "latest-events": 0,
+   "announcements-trading-updates": 80,
+   "announcements-deposit-withdrawal-suspension-resumption": 20,
+   "announcements-p2p-trading": 0,
+   "announcements-web3": 80,
+   "announcements-earn-and-loan": 20,
+   "announcements-jumpstart": 0,
+   "announcements-api": 11,
+   "announcements-okb-buy-back-burn": 11,
+   "announcements-others": 60,
+   "усі": 0
   }
  },
  "exchange_fields": {
@@ -1515,8 +1465,8 @@
     "upperFundingRate"
    ],
    "маркер акції": {
-    "None": 458,
-    "False": 191,
+    "None": 456,
+    "False": 189,
     "True": 259
    }
   },
@@ -1687,6 +1637,63 @@
    "d": [
     "2026-11-09",
     "2026-11-20"
+   ]
+  },
+  "https://www.okx.com/help/notice-on-the-handling-of-samsung-electronics-year-end-cash-dividend-event": {
+   "d": [
+    "2017-01-01",
+    "2026-11-22",
+    "2026-12-22",
+    "2026-12-31"
+   ]
+  },
+  "https://www.okx.com/help/ewy-corporate-action-update-post-only-phase": {
+   "d": [
+    "2017-01-01",
+    "2026-12-15"
+   ]
+  },
+  "https://www.okx.com/help/ewt-corporate-action-update-post-only-phase": {
+   "d": [
+    "2017-01-01",
+    "2026-12-15",
+    "2026-12-24"
+   ]
+  },
+  "https://www.okx.com/help/okx-to-process-the-ewt-year-end-distribution-as-a-large-cash-dividend-and-suspend-trading-in-affected-products": {
+   "d": [
+    "2017-01-01",
+    "2026-12-14",
+    "2026-12-15"
+   ]
+  },
+  "https://www.okx.com/help/okx-to-process-the-ewy-year-end-distribution-as-a-large-cash-dividend-and-suspend-trading-in-affected-products": {
+   "d": [
+    "2017-01-01",
+    "2026-12-14",
+    "2026-12-15",
+    "2026-12-24"
+   ]
+  },
+  "https://www.okx.com/help/cyph-corporate-action-update-post-only-phase": {
+   "d": [
+    "2017-01-01",
+    "2026-12-08",
+    "2026-12-11"
+   ]
+  },
+  "https://www.okx.com/help/snxx-corporate-action-update-post-only-phase": {
+   "d": [
+    "2017-01-01",
+    "2026-12-08"
+   ]
+  },
+  "https://www.okx.com/help/tradfi-small-cash-dividend-event-handling-for-perp-and-xperp": {
+   "d": [
+    "2017-01-01",
+    "2026-11-30",
+    "2026-12-02",
+    "2026-12-07"
    ]
   }
  }

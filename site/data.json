@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24 01:47 UTC",
+ "generated": "2026-12-24 07:19 UTC",
  "stale_exchanges": [],
  "policies": {
   "checked": "2026-12-13",
@@ -1426,9 +1426,10 @@
    "код": "000000",
    "повідомлення": "None"
   },
+  "OKX:announcements-delistings": "напряму: HTTP Error 429: Too Many Requests | {\"msg\":\"Too Many Requests\",\"code\":\"50011\"}; проксі: HTT",
   "OKX категорії": {
    "announcements-new-listings": 80,
-   "announcements-delistings": 22,
+   "announcements-delistings": 20,
    "trading-updates-us-aus": 20,
    "announcements-api": 8,
    "усі": 80
@@ -1490,6 +1491,7 @@
     "forbidUplWithdrawal",
     "fullName",
     "fundingInterval",
+    "isPLP",
     "isPreListing",
     "launchTime",
     "leverageFilter",
@@ -1502,6 +1504,7 @@
     "quoteCoin",
     "riskParameters",
     "settleCoin",
+    "speedBumpMs",
     "status",
     "symbol",
     "symbolId",
@@ -1567,6 +1570,15 @@
   }
  },
  "ann_meta": {
+  "https://www.binance.com/en/support/announcement/ef952ccde722471196cea042e987c0e3": {
+   "d": [
+    "2026-12-24",
+    "2026-12-26",
+    "2026-12-28",
+    "2026-12-29",
+    "2026-12-30"
+   ]
+  },
   "https://www.binance.com/en/support/announcement/496e3e0bfa5f4ea6b88ab4c739ca801b": {
    "d": [
     "2026-12-18",

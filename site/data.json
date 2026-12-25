@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24 19:09 UTC",
+ "generated": "2026-12-25 00:42 UTC",
  "stale_exchanges": [],
  "policies": {
   "checked": "2026-12-13",
@@ -63,42 +63,6 @@
   }
  },
  "events": [
-  {
-   "symbol": "STRC",
-   "yahoo": "STRC",
-   "maybeEtf": false,
-   "estimated": false,
-   "basis": null,
-   "dateSource": "massive",
-   "date": "2026-12-24",
-   "name": "Strategy Inc - Variable Rate Se",
-   "currency": "USD",
-   "amount": 0.12,
-   "amountSource": "declared",
-   "annual": 12.0,
-   "price": 98.76000213623047,
-   "yield": 0.122,
-   "annualYield": 12.15,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "Bitget",
-     "pays": "yes"
-    },
-    {
-     "name": "Bybit",
-     "pays": "yes"
-    },
-    {
-     "name": "OKX",
-     "pays": "yes"
-    }
-   ],
-   "announcements": []
-  },
   {
    "symbol": "LGELECTRONICS",
    "yahoo": "066570.KS",

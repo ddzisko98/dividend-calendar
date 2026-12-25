@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25 11:00 UTC",
+ "generated": "2026-12-25 19:02 UTC",
  "stale_exchanges": [],
  "policies": {
   "checked": "2026-12-13",
@@ -889,9 +889,9 @@
    "amount": 0.78,
    "amountSource": "estimate",
    "annual": 3.12,
-   "price": null,
-   "yield": null,
-   "annualYield": null,
+   "price": 447.4100036621094,
+   "yield": 0.174,
+   "annualYield": 0.7,
    "exchanges": [
     {
      "name": "Binance",
@@ -1383,9 +1383,7 @@
   "ZM",
   "ZS"
  ],
- "kept_from_previous": [
-  "V"
- ],
+ "kept_from_previous": [],
  "diagnostics": {
   "EWY": "price=126.69000244140625 ; nasdaq.symbol=None ; estimate=None; історія виплат=['2023-12-20', '2024-12-17', '2025-12-16', '2026-12-15']"
  },
@@ -1403,10 +1401,11 @@
    "код": "000000",
    "повідомлення": "None"
   },
+  "OKX:trading-updates-us-aus": "напряму: HTTP Error 429: Too Many Requests | {\"msg\":\"Too Many Requests\",\"code\":\"50011\"}; проксі: HTT",
   "OKX категорії": {
    "announcements-new-listings": 80,
    "announcements-delistings": 23,
-   "trading-updates-us-aus": 20,
+   "trading-updates-us-aus": 0,
    "announcements-api": 8,
    "усі": 80
   }

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26 01:04 UTC",
+ "generated": "2026-12-26 07:12 UTC",
  "stale_exchanges": [],
  "policies": {
   "checked": "2026-12-13",
@@ -1388,7 +1388,6 @@
   "EWY": "price=126.69000244140625 ; nasdaq.symbol=None ; estimate=None; історія виплат=['2023-12-20', '2024-12-17', '2025-12-16', '2026-12-15']"
  },
  "announcements_failed": [
-  "Bybit",
   "Bitget"
  ],
  "announce_diag": {
@@ -1402,14 +1401,12 @@
    "код": "000000",
    "повідомлення": "None"
   },
-  "OKX:announcements-delistings": "напряму: HTTP Error 429: Too Many Requests | {\"msg\":\"Too Many Requests\",\"code\":\"50011\"}; проксі: HTT",
-  "OKX:усі": "напряму: HTTP Error 429: Too Many Requests | {\"msg\":\"Too Many Requests\",\"code\":\"50011\"}; проксі: HTT",
   "OKX категорії": {
    "announcements-new-listings": 80,
-   "announcements-delistings": 20,
+   "announcements-delistings": 23,
    "trading-updates-us-aus": 20,
    "announcements-api": 8,
-   "усі": 60
+   "усі": 80
   }
  },
  "exchange_fields": {
@@ -1664,6 +1661,12 @@
     "2026-09-28",
     "2026-11-05",
     "2026-11-06"
+   ]
+  },
+  "https://announcements.bybit.com/en-US/article/rwa-earn-introduces-jpe-access-sbi-s-japan-high-dividend-equity-strategy--artae4e5d515b50/": {
+   "d": [
+    "2026-11-09",
+    "2026-11-20"
    ]
   }
  }

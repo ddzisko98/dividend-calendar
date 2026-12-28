@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28 12:05 UTC",
+ "generated": "2026-12-28 22:46 UTC",
  "stale_exchanges": [],
  "policies": {
   "checked": "2026-12-13",
@@ -64,47 +64,6 @@
  },
  "events": [
   {
-   "symbol": "LGELECTRONICS",
-   "yahoo": "066570.KS",
-   "maybeEtf": false,
-   "estimated": true,
-   "basis": [
-    "2025-03-28",
-    "2025-08-07",
-    "2026-03-30",
-    "2026-08-12"
-   ],
-   "dateSource": "estimate",
-   "date": "2026-12-28",
-   "name": "LGELECTRONICS",
-   "currency": "KRW",
-   "amount": 500.0,
-   "amountSource": "estimate",
-   "annual": 1350.0,
-   "price": 170000.0,
-   "yield": 0.294,
-   "annualYield": 0.79,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "Bitget",
-     "pays": "yes"
-    },
-    {
-     "name": "Bybit",
-     "pays": "yes"
-    },
-    {
-     "name": "OKX",
-     "pays": "yes"
-    }
-   ],
-   "announcements": []
-  },
-  {
    "symbol": "MU",
    "yahoo": "MU",
    "maybeEtf": false,
@@ -112,55 +71,14 @@
    "basis": null,
    "dateSource": "massive",
    "date": "2026-12-28",
-   "name": "Micron Technology, Inc.",
+   "name": "MU",
    "currency": "USD",
    "amount": 0.15,
    "amountSource": "declared",
-   "annual": 0.6,
-   "price": 760.1900024414062,
+   "annual": null,
+   "price": 746.260009765625,
    "yield": 0.02,
-   "annualYield": 0.08,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "Bitget",
-     "pays": "yes"
-    },
-    {
-     "name": "Bybit",
-     "pays": "yes"
-    },
-    {
-     "name": "OKX",
-     "pays": "yes"
-    }
-   ],
-   "announcements": []
-  },
-  {
-   "symbol": "NAVER",
-   "yahoo": "035420.KS",
-   "maybeEtf": false,
-   "estimated": true,
-   "basis": [
-    "2023-06-29",
-    "2023-12-27",
-    "2025-02-27",
-    "2026-02-26"
-   ],
-   "dateSource": "estimate",
-   "date": "2026-12-28",
-   "name": "NAVER",
-   "currency": "KRW",
-   "amount": 2630.0,
-   "amountSource": "estimate",
-   "annual": 2630.0,
-   "price": 154600.0,
-   "yield": 1.701,
-   "annualYield": 1.7,
+   "annualYield": null,
    "exchanges": [
     {
      "name": "Binance",
@@ -189,14 +107,14 @@
    "basis": null,
    "dateSource": "massive",
    "date": "2026-12-28",
-   "name": "Strategy Inc - Variable Rate Se",
+   "name": "STRC",
    "currency": "USD",
    "amount": 0.03,
    "amountSource": "declared",
-   "annual": 12.0,
-   "price": 98.76000213623047,
+   "annual": null,
+   "price": 98.66000366210938,
    "yield": 0.03,
-   "annualYield": 12.15,
+   "annualYield": null,
    "exchanges": [
     {
      "name": "Binance",
@@ -218,42 +136,6 @@
    "announcements": []
   },
   {
-   "symbol": "NVD",
-   "yahoo": "NVD",
-   "maybeEtf": true,
-   "estimated": true,
-   "basis": [
-    "2023-12-27",
-    "2024-12-27",
-    "2025-12-29"
-   ],
-   "dateSource": "estimate",
-   "date": "2026-12-29",
-   "name": "GraniteShares 2x Short NVDA Dai",
-   "currency": "USD",
-   "amount": 0.846,
-   "amountSource": "estimate",
-   "annual": null,
-   "price": 4.670000076293945,
-   "yield": 18.116,
-   "annualYield": null,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "Bitget",
-     "pays": "yes"
-    },
-    {
-     "name": "OKX",
-     "pays": "yes"
-    }
-   ],
-   "announcements": []
-  },
-  {
    "symbol": "CSCO",
    "yahoo": "CSCO",
    "maybeEtf": false,
@@ -261,14 +143,14 @@
    "basis": null,
    "dateSource": "massive",
    "date": "2027-01-04",
-   "name": "Cisco Systems, Inc.",
+   "name": "CSCO",
    "currency": "USD",
    "amount": 0.42,
    "amountSource": "declared",
-   "annual": 1.68,
-   "price": 133.22999572753906,
-   "yield": 0.315,
-   "annualYield": 1.26,
+   "annual": null,
+   "price": 132.1999969482422,
+   "yield": 0.318,
+   "annualYield": null,
    "exchanges": [
     {
      "name": "Binance",
@@ -297,14 +179,14 @@
    "basis": null,
    "dateSource": "massive",
    "date": "2027-01-06",
-   "name": "JP Morgan Chase & Co.",
+   "name": "JPM",
    "currency": "USD",
    "amount": 1.65,
    "amountSource": "declared",
-   "annual": 6.6,
-   "price": 311.5,
+   "annual": null,
+   "price": 311.4200134277344,
    "yield": 0.53,
-   "annualYield": 2.12,
+   "annualYield": null,
    "exchanges": [
     {
      "name": "Binance",
@@ -333,14 +215,14 @@
    "basis": null,
    "dateSource": "massive",
    "date": "2027-01-08",
-   "name": "Marvell Technology, Inc.",
+   "name": "MRVL",
    "currency": "USD",
    "amount": 0.06,
    "amountSource": "declared",
-   "annual": 0.24,
-   "price": 160.61000061035156,
+   "annual": null,
+   "price": 161.91000366210938,
    "yield": 0.037,
-   "annualYield": 0.15,
+   "annualYield": null,
    "exchanges": [
     {
      "name": "Binance",
@@ -369,14 +251,14 @@
    "basis": null,
    "dateSource": "massive",
    "date": "2027-01-08",
-   "name": "Oracle Corporation",
+   "name": "ORCL",
    "currency": "USD",
    "amount": 0.5,
    "amountSource": "declared",
-   "annual": 2.0,
-   "price": 120.04000091552734,
-   "yield": 0.417,
-   "annualYield": 1.67,
+   "annual": null,
+   "price": 117.70999908447266,
+   "yield": 0.425,
+   "annualYield": null,
    "exchanges": [
     {
      "name": "Binance",
@@ -405,14 +287,14 @@
    "basis": null,
    "dateSource": "massive",
    "date": "2027-01-12",
-   "name": "GE Vernova Inc.",
+   "name": "GEV",
    "currency": "USD",
    "amount": 1.0,
    "amountSource": "declared",
-   "annual": 4.0,
-   "price": 813.739990234375,
+   "annual": null,
+   "price": 816.0900268554688,
    "yield": 0.123,
-   "annualYield": 0.49,
+   "annualYield": null,
    "exchanges": [
     {
      "name": "Binance",
@@ -441,14 +323,14 @@
    "basis": null,
    "dateSource": "massive",
    "date": "2027-01-13",
-   "name": "Accenture plc",
+   "name": "ACN",
    "currency": "USD",
    "amount": 1.71,
    "amountSource": "declared",
-   "annual": 6.84,
-   "price": 225.75999450683594,
-   "yield": 0.757,
-   "annualYield": 3.03,
+   "annual": null,
+   "price": 227.4199981689453,
+   "yield": 0.752,
+   "annualYield": null,
    "exchanges": [
     {
      "name": "Binance",
@@ -473,14 +355,14 @@
    "basis": null,
    "dateSource": "massive",
    "date": "2027-01-15",
-   "name": "AbbVie Inc.",
+   "name": "ABBV",
    "currency": "USD",
    "amount": 1.82,
    "amountSource": "declared",
-   "annual": 6.92,
-   "price": 292.6199951171875,
-   "yield": 0.622,
-   "annualYield": 2.36,
+   "annual": null,
+   "price": 293.2099914550781,
+   "yield": 0.621,
+   "annualYield": null,
    "exchanges": [
     {
      "name": "Binance",
@@ -509,14 +391,14 @@
    "basis": null,
    "dateSource": "massive",
    "date": "2027-01-19",
-   "name": "Dell Technologies Inc.",
+   "name": "DELL",
    "currency": "USD",
    "amount": 0.63,
    "amountSource": "declared",
-   "annual": 2.52,
-   "price": 369.7099914550781,
-   "yield": 0.17,
-   "annualYield": 0.68,
+   "annual": null,
+   "price": 357.6300048828125,
+   "yield": 0.176,
+   "annualYield": null,
    "exchanges": [
     {
      "name": "Binance",
@@ -545,58 +427,21 @@
    "basis": null,
    "dateSource": "massive",
    "date": "2027-01-21",
-   "name": "Colgate-Palmolive Company",
+   "name": "CL",
    "currency": "USD",
    "amount": 0.53,
    "amountSource": "declared",
-   "annual": 2.12,
-   "price": 96.30999755859375,
-   "yield": 0.55,
-   "annualYield": 2.2,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "Bitget",
-     "pays": "yes"
-    }
-   ],
-   "announcements": []
-  },
-  {
-   "symbol": "BITO",
-   "yahoo": "BITO",
-   "maybeEtf": true,
-   "estimated": true,
-   "basis": [
-    "2026-10-01",
-    "2026-11-02",
-    "2026-12-01",
-    "2026-12-23"
-   ],
-   "dateSource": "estimate",
-   "date": "2027-01-22",
-   "name": "ProShares Bitcoin ETF",
-   "currency": "USD",
-   "amount": 0.031,
-   "amountSource": "estimate",
    "annual": null,
-   "price": 13.100000381469727,
-   "yield": 0.237,
+   "price": 95.72000122070312,
+   "yield": 0.554,
    "annualYield": null,
    "exchanges": [
     {
      "name": "Binance",
-     "pays": "no"
-    },
-    {
-     "name": "Bitget",
      "pays": "yes"
     },
     {
-     "name": "OKX",
+     "name": "Bitget",
      "pays": "yes"
     }
    ],
@@ -610,14 +455,14 @@
    "basis": null,
    "dateSource": "massive",
    "date": "2027-01-22",
-   "name": "Caterpillar, Inc.",
+   "name": "CAT",
    "currency": "USD",
    "amount": 1.63,
    "amountSource": "declared",
-   "annual": 6.52,
-   "price": 588.780029296875,
-   "yield": 0.277,
-   "annualYield": 1.11,
+   "annual": null,
+   "price": 586.3099975585938,
+   "yield": 0.278,
+   "annualYield": null,
    "exchanges": [
     {
      "name": "Binance",
@@ -638,590 +483,14 @@
    "basis": null,
    "dateSource": "massive",
    "date": "2027-01-22",
-   "name": "Pfizer, Inc.",
+   "name": "PFE",
    "currency": "USD",
    "amount": 0.43,
    "amountSource": "declared",
-   "annual": 1.72,
-   "price": 26.709999084472656,
-   "yield": 1.61,
-   "annualYield": 6.44,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "Bitget",
-     "pays": "yes"
-    },
-    {
-     "name": "Bybit",
-     "pays": "yes"
-    },
-    {
-     "name": "OKX",
-     "pays": "yes"
-    }
-   ],
-   "announcements": []
-  },
-  {
-   "symbol": "COST",
-   "yahoo": "COST",
-   "maybeEtf": false,
-   "estimated": true,
-   "basis": [
-    "2026-05-01",
-    "2026-07-24",
-    "2026-10-30",
-    "2026-11-24"
-   ],
-   "dateSource": "estimate",
-   "date": "2027-01-29",
-   "name": "Costco Wholesale Corporation",
-   "currency": "USD",
-   "amount": 30.0,
-   "amountSource": "estimate",
-   "annual": 5.88,
-   "price": 1051.81005859375,
-   "yield": 2.852,
-   "annualYield": 0.56,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "Bitget",
-     "pays": "yes"
-    },
-    {
-     "name": "Bybit",
-     "pays": "yes"
-    },
-    {
-     "name": "OKX",
-     "pays": "yes"
-    }
-   ],
-   "announcements": []
-  },
-  {
-   "symbol": "TXN",
-   "yahoo": "TXN",
-   "maybeEtf": false,
-   "estimated": true,
-   "basis": [
-    "2026-01-30",
-    "2026-05-05",
-    "2026-07-31",
-    "2026-10-30"
-   ],
-   "dateSource": "estimate",
-   "date": "2027-01-29",
-   "name": "Texas Instruments Incorporated",
-   "currency": "USD",
-   "amount": 1.52,
-   "amountSource": "estimate",
-   "annual": 6.08,
-   "price": 293.69000244140625,
-   "yield": 0.518,
-   "annualYield": 2.07,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "Bitget",
-     "pays": "yes"
-    },
-    {
-     "name": "Bybit",
-     "pays": "yes"
-    },
-    {
-     "name": "OKX",
-     "pays": "yes"
-    }
-   ],
-   "announcements": []
-  },
-  {
-   "symbol": "AAPL",
-   "yahoo": "AAPL",
-   "maybeEtf": false,
-   "estimated": true,
-   "basis": [
-    "2026-02-09",
-    "2026-05-11",
-    "2026-08-10",
-    "2026-11-12"
-   ],
-   "dateSource": "estimate",
-   "date": "2027-02-09",
-   "name": "Apple Inc.",
-   "currency": "USD",
-   "amount": 0.27,
-   "amountSource": "estimate",
-   "annual": 1.08,
-   "price": 345.6700134277344,
-   "yield": 0.078,
-   "annualYield": 0.31,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "Bitget",
-     "pays": "yes"
-    },
-    {
-     "name": "Bybit",
-     "pays": "yes"
-    },
-    {
-     "name": "OKX",
-     "pays": "yes"
-    }
-   ],
-   "announcements": []
-  },
-  {
-   "symbol": "BX",
-   "yahoo": "BX",
-   "maybeEtf": false,
-   "estimated": true,
-   "basis": [
-    "2026-02-09",
-    "2026-05-04",
-    "2026-08-03",
-    "2026-11-02"
-   ],
-   "dateSource": "estimate",
-   "date": "2027-02-09",
-   "name": "Blackstone Inc.",
-   "currency": "USD",
-   "amount": 1.12,
-   "amountSource": "estimate",
-   "annual": 5.06,
-   "price": 115.66999816894531,
-   "yield": 0.968,
-   "annualYield": 4.37,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "Bitget",
-     "pays": "yes"
-    },
-    {
-     "name": "Bybit",
-     "pays": "yes"
-    },
-    {
-     "name": "OKX",
-     "pays": "yes"
-    }
-   ],
-   "announcements": []
-  },
-  {
-   "symbol": "ASML",
-   "yahoo": "ASML",
-   "maybeEtf": false,
-   "estimated": true,
-   "basis": [
-    "2026-02-10",
-    "2026-04-27",
-    "2026-07-28",
-    "2026-10-27"
-   ],
-   "dateSource": "estimate",
-   "date": "2027-02-10",
-   "name": "ASML Holding N.V. - New York Re",
-   "currency": "USD",
-   "amount": 2.096,
-   "amountSource": "estimate",
-   "annual": 9.31,
-   "price": 1344.5400390625,
-   "yield": 0.156,
-   "annualYield": 0.69,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "Bitget",
-     "pays": "yes"
-    },
-    {
-     "name": "Bybit",
-     "pays": "yes"
-    },
-    {
-     "name": "OKX",
-     "pays": "yes"
-    }
-   ],
-   "announcements": []
-  },
-  {
-   "symbol": "IBM",
-   "yahoo": "IBM",
-   "maybeEtf": false,
-   "estimated": true,
-   "basis": [
-    "2026-02-10",
-    "2026-05-08",
-    "2026-08-10",
-    "2026-11-10"
-   ],
-   "dateSource": "estimate",
-   "date": "2027-02-10",
-   "name": "International Business Machines",
-   "currency": "USD",
-   "amount": 1.69,
-   "amountSource": "estimate",
-   "annual": 6.76,
-   "price": 284.5299987792969,
-   "yield": 0.594,
-   "annualYield": 2.38,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "Bitget",
-     "pays": "yes"
-    },
-    {
-     "name": "Bybit",
-     "pays": "yes"
-    },
-    {
-     "name": "OKX",
-     "pays": "yes"
-    }
-   ],
-   "announcements": []
-  },
-  {
-   "symbol": "KLAC",
-   "yahoo": "KLAC",
-   "maybeEtf": false,
-   "estimated": true,
-   "basis": [
-    "2026-02-17",
-    "2026-05-18",
-    "2026-08-17",
-    "2026-11-16"
-   ],
-   "dateSource": "estimate",
-   "date": "2027-02-10",
-   "name": "KLA Corporation",
-   "currency": "USD",
-   "amount": 0.23,
-   "amountSource": "estimate",
-   "annual": 0.92,
-   "price": 138.60000610351562,
-   "yield": 0.166,
-   "annualYield": 0.66,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "Bitget",
-     "pays": "yes"
-    },
-    {
-     "name": "Bybit",
-     "pays": "yes"
-    },
-    {
-     "name": "OKX",
-     "pays": "yes"
-    }
-   ],
-   "announcements": []
-  },
-  {
-   "symbol": "V",
-   "yahoo": "V",
-   "maybeEtf": false,
-   "estimated": true,
-   "basis": [
-    "2026-02-10",
-    "2026-05-12",
-    "2026-08-11",
-    "2026-11-10"
-   ],
-   "dateSource": "estimate",
-   "date": "2027-02-10",
-   "name": "Visa Inc.",
-   "currency": "USD",
-   "amount": 0.78,
-   "amountSource": "estimate",
-   "annual": 3.12,
-   "price": 447.4100036621094,
-   "yield": 0.174,
-   "annualYield": 0.7,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "Bitget",
-     "pays": "yes"
-    },
-    {
-     "name": "Bybit",
-     "pays": "yes"
-    },
-    {
-     "name": "OKX",
-     "pays": "yes"
-    }
-   ],
-   "announcements": []
-  },
-  {
-   "symbol": "AMGN",
-   "yahoo": "AMGN",
-   "maybeEtf": false,
-   "estimated": false,
-   "basis": null,
-   "dateSource": "yahoo",
-   "date": "2027-02-12",
-   "name": "Amgen Inc.",
-   "currency": "USD",
-   "amount": 2.52,
-   "amountSource": "last",
-   "annual": 10.56,
-   "price": 476.44000244140625,
-   "yield": 0.529,
-   "annualYield": 2.22,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "Bitget",
-     "pays": "yes"
-    },
-    {
-     "name": "Bybit",
-     "pays": "yes"
-    },
-    {
-     "name": "OKX",
-     "pays": "yes"
-    }
-   ],
-   "announcements": []
-  },
-  {
-   "symbol": "LLY",
-   "yahoo": "LLY",
-   "maybeEtf": false,
-   "estimated": false,
-   "basis": null,
-   "dateSource": "yahoo",
-   "date": "2027-02-12",
-   "name": "Eli Lilly and Company",
-   "currency": "USD",
-   "amount": 1.73,
-   "amountSource": "last",
-   "annual": 7.96,
-   "price": 1349.81005859375,
-   "yield": 0.128,
-   "annualYield": 0.59,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "Bitget",
-     "pays": "yes"
-    },
-    {
-     "name": "Bybit",
-     "pays": "yes"
-    },
-    {
-     "name": "OKX",
-     "pays": "yes"
-    }
-   ],
-   "announcements": []
-  },
-  {
-   "symbol": "MSFT",
-   "yahoo": "MSFT",
-   "maybeEtf": false,
-   "estimated": false,
-   "basis": null,
-   "dateSource": "yahoo",
-   "date": "2027-02-18",
-   "name": "Microsoft Corporation",
-   "currency": "USD",
-   "amount": 0.98,
-   "amountSource": "last",
-   "annual": 3.92,
-   "price": 466.6300048828125,
-   "yield": 0.21,
-   "annualYield": 0.84,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "Bitget",
-     "pays": "yes"
-    },
-    {
-     "name": "Bybit",
-     "pays": "yes"
-    },
-    {
-     "name": "OKX",
-     "pays": "yes"
-    }
-   ],
-   "announcements": []
-  },
-  {
-   "symbol": "AMAT",
-   "yahoo": "AMAT",
-   "maybeEtf": false,
-   "estimated": false,
-   "basis": null,
-   "dateSource": "yahoo",
-   "date": "2027-02-25",
-   "name": "Applied Materials, Inc.",
-   "currency": "USD",
-   "amount": 0.53,
-   "amountSource": "last",
-   "annual": 2.12,
-   "price": 297.5199890136719,
-   "yield": 0.178,
-   "annualYield": 0.71,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "Bitget",
-     "pays": "yes"
-    },
-    {
-     "name": "Bybit",
-     "pays": "yes"
-    },
-    {
-     "name": "OKX",
-     "pays": "yes"
-    }
-   ],
-   "announcements": []
-  },
-  {
-   "symbol": "TSM",
-   "yahoo": "TSM",
-   "maybeEtf": false,
-   "estimated": false,
-   "basis": null,
-   "dateSource": "yahoo",
-   "date": "2027-03-11",
-   "name": "Taiwan Semiconductor Manufactur",
-   "currency": "USD",
-   "amount": 1.06,
-   "amountSource": "last",
-   "annual": 4.03,
-   "price": 348.1099853515625,
-   "yield": 0.305,
-   "annualYield": 1.16,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "Bitget",
-     "pays": "yes"
-    },
-    {
-     "name": "Bybit",
-     "pays": "yes"
-    },
-    {
-     "name": "OKX",
-     "pays": "yes"
-    }
-   ],
-   "announcements": []
-  },
-  {
-   "symbol": "STM",
-   "yahoo": "STM",
-   "maybeEtf": false,
-   "estimated": false,
-   "basis": null,
-   "dateSource": "yahoo",
-   "date": "2027-03-16",
-   "name": "STMicroelectronics N.V.",
-   "currency": "USD",
-   "amount": 0.09,
-   "amountSource": "last",
-   "annual": 0.36,
-   "price": 44.83000183105469,
-   "yield": 0.201,
-   "annualYield": 0.8,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "Bitget",
-     "pays": "yes"
-    },
-    {
-     "name": "Bybit",
-     "pays": "yes"
-    }
-   ],
-   "announcements": []
-  },
-  {
-   "symbol": "DIS",
-   "yahoo": "DIS",
-   "maybeEtf": false,
-   "estimated": false,
-   "basis": null,
-   "dateSource": "yahoo",
-   "date": "2027-06-11",
-   "name": "Walt Disney Company (The)",
-   "currency": "USD",
-   "amount": 1.0,
-   "amountSource": "last",
-   "annual": 2.0,
-   "price": 136.27000427246094,
-   "yield": 0.734,
-   "annualYield": 1.47,
+   "annual": null,
+   "price": 26.719999313354492,
+   "yield": 1.609,
+   "annualYield": null,
    "exchanges": [
     {
      "name": "Binance",
@@ -1245,13 +514,16 @@
  ],
  "no_dividend_or_unmapped": [
   "AAOI",
+  "AAPL",
   "ADBE",
   "AGPU",
   "AKAM",
   "ALAB",
+  "AMAT",
   "AMC",
   "AMD",
   "AMDL",
+  "AMGN",
   "AMZN",
   "ANDD",
   "ANET",
@@ -1262,6 +534,7 @@
   "ARM",
   "ARTY",
   "ASE",
+  "ASML",
   "ASTS",
   "AVGO",
   "AXTI",
@@ -1269,12 +542,14 @@
   "BAC",
   "BBX",
   "BE",
+  "BITO",
   "BMNR",
   "BNC",
   "BOT",
   "BRKB",
   "BSP",
   "BWET",
+  "BX",
   "BYD",
   "BZ",
   "CBRS",
@@ -1284,6 +559,7 @@
   "COHR",
   "COIN",
   "COPPER",
+  "COST",
   "CRCL",
   "CRDO",
   "CRM",
@@ -1297,6 +573,7 @@
   "CYPH",
   "DAMD",
   "DDOG",
+  "DIS",
   "DJT",
   "DKNG",
   "DRAM",
@@ -1333,6 +610,7 @@
   "HUT",
   "IBIT",
   "IBKR",
+  "IBM",
   "IGV",
   "INTC",
   "INTW",
@@ -1342,11 +620,13 @@
   "IWM",
   "JD",
   "JNJ",
+  "KLAC",
   "KO",
   "KODEX200",
   "KORU",
   "KSTR",
   "LITE",
+  "LLY",
   "LRCX",
   "LYTE",
   "MARA",
@@ -1362,6 +642,7 @@
   "MP",
   "MRK",
   "MRNA",
+  "MSFT",
   "MSTR",
   "MSTU",
   "MUU",
@@ -1375,6 +656,7 @@
   "NOK",
   "NOW",
   "NU",
+  "NVD",
   "NVDA",
   "NVDL",
   "NVO",
@@ -1423,6 +705,7 @@
   "SPCX",
   "SPY",
   "SQQQ",
+  "STM",
   "STXX",
   "TBT",
   "TEAM",
@@ -1432,9 +715,11 @@
   "TQQQ",
   "TSLA",
   "TSLL",
+  "TSM",
   "TSMC",
   "TTWO",
   "TWST",
+  "TXN",
   "TZA",
   "UBER",
   "UNH",
@@ -1444,6 +729,7 @@
   "USDBRL",
   "USDEX",
   "UVXY",
+  "V",
   "VKTX",
   "VRT",
   "VST",
@@ -1465,7 +751,7 @@
  ],
  "kept_from_previous": [],
  "diagnostics": {
-  "EWY": "price=126.69000244140625 ; nasdaq.symbol=None ; estimate=None; історія виплат=['2023-12-20', '2024-12-17', '2025-12-16', '2026-12-15']"
+  "EWY": "price=124.95999908447266"
  },
  "announcements_failed": [
   "Bitget"
@@ -1481,12 +767,13 @@
    "код": "000000",
    "повідомлення": "None"
   },
+  "OKX:усі": "напряму: HTTP Error 429: Too Many Requests | {\"msg\":\"Too Many Requests\",\"code\":\"50011\"}; проксі: HTT",
   "OKX категорії": {
    "announcements-new-listings": 80,
    "announcements-delistings": 23,
    "trading-updates-us-aus": 20,
    "announcements-api": 8,
-   "усі": 80
+   "усі": 60
   }
  },
  "exchange_fields": {

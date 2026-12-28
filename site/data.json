@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28 01:34 UTC",
+ "generated": "2026-12-28 12:05 UTC",
  "stale_exchanges": [],
  "policies": {
   "checked": "2026-12-13",
@@ -81,9 +81,9 @@
    "amount": 500.0,
    "amountSource": "estimate",
    "annual": 1350.0,
-   "price": 173000.0,
-   "yield": 0.289,
-   "annualYield": 0.78,
+   "price": 170000.0,
+   "yield": 0.294,
+   "annualYield": 0.79,
    "exchanges": [
     {
      "name": "Binance",
@@ -158,9 +158,9 @@
    "amount": 2630.0,
    "amountSource": "estimate",
    "annual": 2630.0,
-   "price": 157900.0,
-   "yield": 1.666,
-   "annualYield": 1.67,
+   "price": 154600.0,
+   "yield": 1.701,
+   "annualYield": 1.7,
    "exchanges": [
     {
      "name": "Binance",
@@ -1730,22 +1730,6 @@
     "2026-11-16",
     "2026-11-18",
     "2026-11-19"
-   ]
-  },
-  "https://www.binance.com/en/support/announcement/f3b32b406278474ab27c02685b33540c": {
-   "d": [
-    "2026-11-06",
-    "2026-11-09",
-    "2026-11-10",
-    "2026-11-11",
-    "2026-11-12",
-    "2026-11-13"
-   ]
-  },
-  "https://announcements.bybit.com/en-US/article/rwa-earn-introduces-jpe-access-sbi-s-japan-high-dividend-equity-strategy--artae4e5d515b50/": {
-   "d": [
-    "2026-11-09",
-    "2026-11-20"
    ]
   }
  }

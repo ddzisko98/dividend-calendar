@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30 03:42 UTC",
+ "generated": "2026-12-30 07:02 UTC",
  "stale_exchanges": [],
  "policies": {
   "checked": "2026-12-13",
@@ -63,6 +63,42 @@
   }
  },
  "events": [
+  {
+   "symbol": "STRC",
+   "yahoo": "STRC",
+   "maybeEtf": false,
+   "estimated": false,
+   "basis": null,
+   "dateSource": "massive",
+   "date": "2026-12-30",
+   "name": "Strategy Inc - Variable Rate Se",
+   "currency": "USD",
+   "amount": 0.03,
+   "amountSource": "declared",
+   "annual": 12.0,
+   "price": 98.86000061035156,
+   "yield": 0.03,
+   "annualYield": 12.14,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "Bybit",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
+    }
+   ],
+   "announcements": []
+  },
   {
    "symbol": "CSCO",
    "yahoo": "CSCO",
@@ -1235,6 +1271,7 @@
   "JNJ",
   "KO",
   "KODEX200",
+  "KORU",
   "KSTR",
   "LITE",
   "LRCX",
@@ -1255,6 +1292,7 @@
   "MSTR",
   "MSTU",
   "MU",
+  "MUU",
   "MVLL",
   "NATGAS",
   "NBIS",
@@ -1265,7 +1303,9 @@
   "NOK",
   "NOW",
   "NU",
+  "NVD",
   "NVDA",
+  "NVDL",
   "NVO",
   "OKLO",
   "ONDS",
@@ -1298,6 +1338,7 @@
   "SKHY",
   "SKUU",
   "SMCI",
+  "SMH",
   "SMR",
   "SNDK",
   "SNOW",
@@ -1305,6 +1346,8 @@
   "SNXX",
   "SOFI",
   "SONY",
+  "SOXL",
+  "SOXS",
   "SOXX",
   "SPCX",
   "SPY",
@@ -1313,8 +1356,10 @@
   "TBT",
   "TEAM",
   "TEM",
+  "TMF",
   "TQQQ",
   "TSLA",
+  "TSLL",
   "TSMC",
   "TTWO",
   "TWST",
@@ -1345,7 +1390,9 @@
   "ZM",
   "ZS"
  ],
- "kept_from_previous": [],
+ "kept_from_previous": [
+  "XOM"
+ ],
  "diagnostics": {
   "EWY": "price=124.86000061035156 ; nasdaq.symbol=None ; estimate=None; історія виплат=['2023-12-20', '2024-12-17', '2025-12-16', '2026-12-15']"
  },
@@ -1363,10 +1410,11 @@
    "код": "000000",
    "повідомлення": "None"
   },
+  "OKX:trading-updates-us-aus": "напряму: HTTP Error 429: Too Many Requests | {\"msg\":\"Too Many Requests\",\"code\":\"50011\"}; проксі: HTT",
   "OKX категорії": {
    "announcements-new-listings": 80,
    "announcements-delistings": 23,
-   "trading-updates-us-aus": 20,
+   "trading-updates-us-aus": 0,
    "announcements-api": 8,
    "усі": 80
   }

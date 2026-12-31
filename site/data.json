@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30 23:58 UTC",
+ "generated": "2026-12-31 00:38 UTC",
  "stale_exchanges": [],
  "policies": {
   "checked": "2026-12-13",
@@ -63,114 +63,6 @@
   }
  },
  "events": [
-  {
-   "symbol": "DRAM",
-   "yahoo": "DRAM",
-   "maybeEtf": true,
-   "estimated": false,
-   "basis": null,
-   "dateSource": "massive",
-   "date": "2026-12-30",
-   "name": "Roundhill Memory ETF",
-   "currency": "USD",
-   "amount": 0.68624218,
-   "amountSource": "declared",
-   "annual": null,
-   "price": 37.689998626708984,
-   "yield": 1.821,
-   "annualYield": null,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "Bitget",
-     "pays": "yes"
-    },
-    {
-     "name": "OKX",
-     "pays": "yes"
-    }
-   ],
-   "announcements": [
-    {
-     "ex": "Binance",
-     "title": "Binance Will Support the Cash Dividend Distribution of MU, MVLL, INTW, SKDD, SKUU, NVDL, MUU, SOXS, KORU, SOXL, TMF, and DRAM via bStocks",
-     "url": "https://www.binance.com/en/support/announcement/ef952ccde722471196cea042e987c0e3",
-     "ts": 0,
-     "kind": "bStocks"
-    }
-   ]
-  },
-  {
-   "symbol": "LYTE",
-   "yahoo": "LYTE",
-   "maybeEtf": true,
-   "estimated": false,
-   "basis": null,
-   "dateSource": "massive",
-   "date": "2026-12-30",
-   "name": "Roundhill Photonics & Optics ET",
-   "currency": "USD",
-   "amount": 0.05742129,
-   "amountSource": "declared",
-   "annual": null,
-   "price": 14.369999885559082,
-   "yield": 0.4,
-   "annualYield": null,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "Bitget",
-     "pays": "yes"
-    },
-    {
-     "name": "OKX",
-     "pays": "yes"
-    }
-   ],
-   "announcements": []
-  },
-  {
-   "symbol": "STRC",
-   "yahoo": "STRC",
-   "maybeEtf": false,
-   "estimated": false,
-   "basis": null,
-   "dateSource": "massive",
-   "date": "2026-12-30",
-   "name": "Strategy Inc - Variable Rate Se",
-   "currency": "USD",
-   "amount": 0.03,
-   "amountSource": "declared",
-   "annual": 12.0,
-   "price": 99.20999908447266,
-   "yield": 0.03,
-   "annualYield": 12.1,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "Bitget",
-     "pays": "yes"
-    },
-    {
-     "name": "Bybit",
-     "pays": "yes"
-    },
-    {
-     "name": "OKX",
-     "pays": "yes"
-    }
-   ],
-   "announcements": []
-  },
   {
    "symbol": "CSCO",
    "yahoo": "CSCO",

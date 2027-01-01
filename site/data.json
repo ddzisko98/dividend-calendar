@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01 03:09 UTC",
+ "generated": "2027-01-01 07:28 UTC",
  "stale_exchanges": [],
  "policies": {
   "checked": "2026-12-13",
@@ -79,6 +79,42 @@
    "price": 134.30999755859375,
    "yield": 0.313,
    "annualYield": 1.25,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "Bybit",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
+    }
+   ],
+   "announcements": []
+  },
+  {
+   "symbol": "STRC",
+   "yahoo": "STRC",
+   "maybeEtf": false,
+   "estimated": false,
+   "basis": null,
+   "dateSource": "massive",
+   "date": "2027-01-04",
+   "name": "Strategy Inc - Variable Rate Se",
+   "currency": "USD",
+   "amount": 0.03,
+   "amountSource": "declared",
+   "annual": 12.0,
+   "price": 99.30000305175781,
+   "yield": 0.03,
+   "annualYield": 12.08,
    "exchanges": [
     {
      "name": "Binance",
@@ -747,47 +783,6 @@
    "announcements": []
   },
   {
-   "symbol": "KLAC",
-   "yahoo": "KLAC",
-   "maybeEtf": false,
-   "estimated": true,
-   "basis": [
-    "2026-02-17",
-    "2026-05-18",
-    "2026-08-17",
-    "2026-11-16"
-   ],
-   "dateSource": "estimate",
-   "date": "2027-02-10",
-   "name": "KLA Corporation",
-   "currency": "USD",
-   "amount": 0.23,
-   "amountSource": "estimate",
-   "annual": 0.92,
-   "price": 134.24000549316406,
-   "yield": 0.171,
-   "annualYield": 0.69,
-   "exchanges": [
-    {
-     "name": "Binance",
-     "pays": "yes"
-    },
-    {
-     "name": "Bitget",
-     "pays": "yes"
-    },
-    {
-     "name": "Bybit",
-     "pays": "yes"
-    },
-    {
-     "name": "OKX",
-     "pays": "yes"
-    }
-   ],
-   "announcements": []
-  },
-  {
    "symbol": "V",
    "yahoo": "V",
    "maybeEtf": false,
@@ -962,6 +957,47 @@
    "price": 163.72999572753906,
    "yield": 0.654,
    "annualYield": 2.61,
+   "exchanges": [
+    {
+     "name": "Binance",
+     "pays": "yes"
+    },
+    {
+     "name": "Bitget",
+     "pays": "yes"
+    },
+    {
+     "name": "Bybit",
+     "pays": "yes"
+    },
+    {
+     "name": "OKX",
+     "pays": "yes"
+    }
+   ],
+   "announcements": []
+  },
+  {
+   "symbol": "KLAC",
+   "yahoo": "KLAC",
+   "maybeEtf": false,
+   "estimated": true,
+   "basis": [
+    "2026-02-17",
+    "2026-05-18",
+    "2026-08-17",
+    "2026-11-16"
+   ],
+   "dateSource": "estimate",
+   "date": "2027-02-15",
+   "name": "KLA Corporation",
+   "currency": "USD",
+   "amount": 0.23,
+   "amountSource": "estimate",
+   "annual": 0.92,
+   "price": 134.24000549316406,
+   "yield": 0.171,
+   "annualYield": 0.69,
    "exchanges": [
     {
      "name": "Binance",
@@ -1396,10 +1432,9 @@
    "код": "000000",
    "повідомлення": "None"
   },
-  "OKX:announcements-delistings": "напряму: HTTP Error 429: Too Many Requests | {\"msg\":\"Too Many Requests\",\"code\":\"50011\"}; проксі: HTT",
   "OKX категорії": {
    "announcements-new-listings": 80,
-   "announcements-delistings": 20,
+   "announcements-delistings": 24,
    "trading-updates-us-aus": 21,
    "announcements-api": 8,
    "усі": 80

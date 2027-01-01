@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01 07:28 UTC",
+ "generated": "2027-01-01 17:47 UTC",
  "stale_exchanges": [],
  "policies": {
   "checked": "2026-12-13",
@@ -1520,8 +1520,8 @@
     "upperFundingRate"
    ],
    "маркер акції": {
-    "None": 454,
-    "False": 189,
+    "None": 450,
+    "False": 187,
     "True": 258
    }
   },
